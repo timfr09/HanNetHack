@@ -143,7 +143,6 @@ make stats
 ```bash
 cd ../..   # 저장소 루트
 LANG=ko_KR.UTF-8 ./src/nethack
-# 또는 심볼: LANG=ko_KR.UTF-8 ./src/nethack -symset:Korean
 ```
 
 설치 경로(`make install`)로 실행할 때는 `HACKDIR` 등은 루트 [README.md](../README.md) 및 `AGENTS.md`를 참고합니다.

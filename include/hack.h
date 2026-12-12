@@ -41,6 +41,7 @@
 #include "vision.h"
 #include "you.h"
 #include "i18n.h"
+#include "ko_input.h"
 
 #define TELL 1
 #define NOTELL 0

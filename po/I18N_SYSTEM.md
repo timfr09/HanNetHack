@@ -8,9 +8,10 @@ HanNetHack extends NetHack **5.0** with a comprehensive internationalization sys
 
 1. **gettext-style message catalog** - `_()` / `C_()` macros; runtime lookup via in-tree `mo_reader.c` (no `libintl` link)
 2. **Korean postposition system** - Automatic grammar handling for Korean language
-3. **Full-width character support** - Proper display of CJK characters in terminal
+3. **UTF-8 display width** - Proper CJK column width on TTY / Windows GUI (not map fullwidth symsets)
 4. **Runtime language switching** - Change language without restarting the game
 5. **Localized data files** - Translated help files, rumors, and game content
+6. **Korean input normalization** - Wish / genocide / polymorph prompts accept Korean names via a thin reverse-lookup layer (`ko_input.c`); stock parsers still see English keys
 
 ---
 
@@ -19,7 +20,7 @@ HanNetHack extends NetHack **5.0** with a comprehensive internationalization sys
 1. [Architecture](#1-architecture)
 2. [Core Components](#2-core-components)
 3. [Translation Macros](#3-translation-macros)
-4. [Korean Postposition System](#4-korean-postposition-system)
+4. [Korean Postposition System](#4-korean-postposition-system) (includes input normalization)
 5. [UTF-8 and Wide Character Support](#5-utf-8-and-wide-character-support)
 6. [Language Configuration](#6-language-configuration)
 7. [Locale Data Structure](#7-locale-data-structure)
@@ -73,11 +74,13 @@ HanNetHack extends NetHack **5.0** with a comprehensive internationalization sys
 HanNetHack/
 ├── include/
 │   ├── i18n.h              # Main i18n header (macros, declarations)
-│   └── ko_postpos.h        # Korean postposition header
+│   ├── ko_postpos.h        # Korean postposition header
+│   └── ko_input.h          # Korean player-input normalization
 ├── src/
 │   ├── i18n.c              # i18n implementation
 │   ├── ko_postpos.c        # Korean grammar processing
-│   └── obj_descr_i18n.c    # Object description markers
+│   ├── ko_input.c          # Wish/genocide/polymorph KO→EN rewrite
+│   └── obj_descr_i18n.c    # Object description markers (xgettext only)
 ├── po/
 │   ├── nethack.pot         # Translation template
 │   ├── ko_manual.po        # Korean translations (sole canonical source)
@@ -257,6 +260,25 @@ void ko_process_string(char *outbuf, size_t size, const char *input);
 // High-level processing with printf-style formatting
 char *process_korean_postpositions(char *buf, const char *format, ...);
 ```
+
+### Korean input normalization (`ko_input.c`)
+
+Stock parsers (`name_to_mon`, `readobjnam`) keep English keys. After `getlin()` on
+player-facing prompts, `ko_normalize_mon_input()` / `ko_normalize_wish_input()`
+rewrite Korean display names (and a few aliases) back to English using reverse
+lookups built from the active `.mo` catalog:
+
+| Prompt | Hook | Examples |
+|--------|------|----------|
+| Genocide | `ko_normalize_mon_input` | `거대 개미` → `giant ant`, `없음` → `none` |
+| Controlled polymorph | same | `랜덤` → `random` |
+| Wish | `ko_normalize_wish_input` | `축복받은 장검` → `blessed long sword` |
+
+`set_language()` calls `ko_input_invalidate_cache()` so maps rebuild after a
+language switch. English input and `OPTIONS=language:en` are no-ops.
+
+Map symbol sets `Korean` / `Emoji` (fullwidth 2-column glyphs) were removed; they
+broke tty layout. Message UTF-8 width handling above is unrelated and remains.
 
 ---
 

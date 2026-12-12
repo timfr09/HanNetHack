@@ -132,7 +132,7 @@ Differences from Upstream NetHack
 
 HanNetHack adds the following to the Windows build:
 
-  - i18n.c, mo_reader.c, and ko_postpos.c for Korean localization
+  - i18n.c, mo_reader.c, ko_postpos.c, and ko_input.c for Korean localization
   - Custom in-tree message catalog loader (no libintl link)
   - /utf-8 compiler flag for Korean string literals in source
   - DISABLE_WARNING_FORMAT / RESTORE_WARNING_FORMAT macros for MSVC

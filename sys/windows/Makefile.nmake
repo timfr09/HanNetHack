@@ -706,7 +706,7 @@ COREOBJTTY = \
 	$(OBJTTY)end.o      $(OBJTTY)engrave.o  $(OBJTTY)exper.o    $(OBJTTY)explode.o \
 	$(OBJTTY)extralev.o $(OBJTTY)files.o    $(OBJTTY)fountain.o $(OBJTTY)getpos.o \
 	$(OBJTTY)glyphs.o   $(OBJTTY)iactions.o $(OBJTTY)hack.o     $(OBJTTY)insight.o \
-	$(OBJTTY)i18n.o     $(OBJTTY)ko_postpos.o $(OBJTTY)mo_reader.o \
+	$(OBJTTY)i18n.o     $(OBJTTY)ko_postpos.o $(OBJTTY)ko_input.o $(OBJTTY)mo_reader.o \
 	$(OBJTTY)invent.o   $(OBJTTY)isaac64.o  $(OBJTTY)light.o    $(OBJTTY)lock.o \
 	$(OBJTTY)mail.o     $(OBJTTY)makemon.o  $(OBJTTY)mcastu.o   $(OBJTTY)mhitm.o \
 	$(OBJTTY)mhitu.o    $(OBJTTY)minion.o   $(OBJTTY)mklev.o    $(OBJTTY)mkmap.o \
@@ -770,7 +770,7 @@ COREOBJGUI = \
 	$(OBJGUI)end.o      $(OBJGUI)engrave.o  $(OBJGUI)exper.o    $(OBJGUI)explode.o \
 	$(OBJGUI)extralev.o $(OBJGUI)files.o    $(OBJGUI)fountain.o $(OBJGUI)getpos.o \
 	$(OBJGUI)glyphs.o   $(OBJGUI)iactions.o $(OBJGUI)hack.o     $(OBJGUI)insight.o \
-	$(OBJGUI)i18n.o     $(OBJGUI)ko_postpos.o $(OBJGUI)mo_reader.o \
+	$(OBJGUI)i18n.o     $(OBJGUI)ko_postpos.o $(OBJGUI)ko_input.o $(OBJGUI)mo_reader.o \
 	$(OBJGUI)invent.o   $(OBJGUI)isaac64.o  $(OBJGUI)light.o    $(OBJGUI)lock.o \
 	$(OBJGUI)mail.o     $(OBJGUI)makemon.o  $(OBJGUI)mcastu.o   $(OBJGUI)mhitm.o \
 	$(OBJGUI)mhitu.o    $(OBJGUI)minion.o   $(OBJGUI)mklev.o    $(OBJGUI)mkmap.o \
@@ -3196,6 +3196,7 @@ $(OBJTTY)iactions.o: iactions.c $(HACK_H)
 $(OBJTTY)insight.o: insight.c $(HACK_H)
 $(OBJTTY)i18n.o: i18n.c $(HACK_H) $(INCL)i18n.h $(INCL)dlb.h $(INCL)mo_reader.h
 $(OBJTTY)ko_postpos.o: ko_postpos.c $(HACK_H) $(INCL)ko_postpos.h
+$(OBJTTY)ko_input.o: ko_input.c $(HACK_H) $(INCL)ko_input.h $(INCL)i18n.h
 $(OBJTTY)mo_reader.o: mo_reader.c $(INCL)mo_reader.h
 $(OBJTTY)invent.o: invent.c $(HACK_H)
 $(OBJTTY)isaac64.o: isaac64.c $(CONFIG_H) $(INCL)isaac64.h
@@ -3581,6 +3582,7 @@ $(OBJGUI)iactions.o: iactions.c $(HACK_H)
 $(OBJGUI)insight.o: insight.c $(HACK_H)
 $(OBJGUI)i18n.o: i18n.c $(HACK_H) $(INCL)i18n.h $(INCL)dlb.h $(INCL)mo_reader.h
 $(OBJGUI)ko_postpos.o: ko_postpos.c $(HACK_H) $(INCL)ko_postpos.h
+$(OBJGUI)ko_input.o: ko_input.c $(HACK_H) $(INCL)ko_input.h $(INCL)i18n.h
 $(OBJGUI)mo_reader.o: mo_reader.c $(INCL)mo_reader.h
 $(OBJGUI)invent.o: invent.c $(HACK_H)
 $(OBJGUI)isaac64.o: isaac64.c $(CONFIG_H) $(INCL)isaac64.h

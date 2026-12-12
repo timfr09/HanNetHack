@@ -5110,6 +5110,7 @@ wiz_force_cham_form(struct monst *mon)
         monclass = 0;
         getlin(pprompt, buf);
         mungspaces(buf);
+        ko_normalize_mon_input(buf);
         /* for ESC, take form selected above (might be NON_PM) */
         if (*buf == '\033')
             break;

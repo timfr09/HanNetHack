@@ -2894,6 +2894,7 @@ do_genocide(
                            : _("'?' to see previous genocides"));
             getlin(promptbuf, buf);
             (void) mungspaces(buf);
+            ko_normalize_mon_input(buf);
             /* avoid 'such creatures do not exist' for empty input */
             if (!*buf) {
                 pline(_("%s."), (i + 1 < 5)

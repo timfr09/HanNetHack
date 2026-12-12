@@ -1787,6 +1787,7 @@ bless(struct obj *otmp)
         (void) stop_timer(FIG_TRANSFORM, obj_to_any(otmp));
     if (otmp->lamplit)
         maybe_adjust_light(otmp, old_light);
+    maybe_reset_magic_key(otmp);
     return;
 }
 
@@ -1804,6 +1805,7 @@ unbless(struct obj *otmp)
         otmp->owt = weight(otmp);
     if (otmp->lamplit)
         maybe_adjust_light(otmp, old_light);
+    maybe_reset_magic_key(otmp);
 }
 
 void
@@ -1842,6 +1844,7 @@ curse(struct obj *otmp)
     }
     if (otmp->lamplit)
         maybe_adjust_light(otmp, old_light);
+    maybe_reset_magic_key(otmp);
     return;
 }
 
@@ -1861,6 +1864,7 @@ uncurse(struct obj *otmp)
         (void) stop_timer(FIG_TRANSFORM, obj_to_any(otmp));
     if (otmp->lamplit)
         maybe_adjust_light(otmp, old_light);
+    maybe_reset_magic_key(otmp);
     return;
 }
 

@@ -18653,6 +18653,10 @@ msgstr "어떤 레벨 스크립트(.des)를 불러올까요?"
 msgid "Load which lua file?"
 msgstr "어떤 Lua 스크립트를 불러올까요?"
 
+#: ../src/wizcmds.c:459
+msgid "That file name is too long."
+msgstr "파일 이름이 너무 깁니다."
+
 #: ../src/lock.c:624
 msgid "Lock"
 msgstr "잠금"
@@ -22339,11 +22343,11 @@ msgstr "시도는 충분히 했다."
 #: ../src/apply.c:1619
 #, c-format
 msgid "That's in addition to the cost of %s %s, of course."
-msgstr "물론, 그것은 %s %s 비용에 추가된다."
+msgstr "물론 %1$s 값에 더해져요(%2$s)."
 
 #: ../src/apply.c:1760
 msgid "That's in addition to the cost of the potion, of course."
-msgstr "물론, 그것은 물약 비용에 추가된다."
+msgstr "물론 물약 값에 더해져요."
 
 #: ../src/dokick.c:393
 msgid "That's not enough, coward!"
@@ -23450,10 +23454,9 @@ msgstr "이것이 당신의 %s{을/를} 채웠다!"
 #: ../src/version.c:735
 msgid ""
 "This save or bones file does not match this program (upgrades change "
-"internal layouts). On Windows 3.7+, delete *.넷핵-saved-game under "
-"%LOCALAPPDATA%\\넷핵\\3.7\\ and bones bon* under "
-"%PROGRAMDATA%\\넷핵\\3.7\\ (HanNetHack: sys/windows/cleanup-incompatible-"
-"saves.cmd).\n"
+"internal layouts). On Windows 3.7+, delete *.NetHack-saved-game under "
+"%LOCALAPPDATA%\\NetHack\\3.7\\ and bones bon* under %PROGRAMDATA%"
+"\\NetHack\\3.7\\ (HanNetHack: sys/windows/cleanup-incompatible-saves.cmd).\n"
 msgstr ""
 "이 세이브나 bones는 지금 실행 중인 프로그램과 맞지 않습니다(내부 구조 변경). Windows 3.7+에서는 "
 "%%LOCALAPPDATA%%\\넷핵\\3.7\\ 안의 *.넷핵-saved-game과 "
@@ -27919,6 +27922,11 @@ msgstr "add_mon_to_reg: %s [#%u] already in region."
 #: ../src/shk.c:3365
 msgid "add_to_billobjs: obj not free"
 msgstr "add_to_billobjs: obj not free"
+
+#: ../src/shk.c:3421
+#, c-format
+msgid "add_to_billobjs: worn obj (%d: 0x%08lx)"
+msgstr "add_to_billobjs: worn obj (%d: 0x%08lx)"
 
 #: ../src/mkobj.c:2719
 #, c-format
@@ -52077,7 +52085,12 @@ msgstr "%s{을/를} 끈다."
 
 #: ../src/apply.c:1725
 msgid "snuff the lit potion."
-msgstr "켜진 물약을 끈다."
+msgstr "켜진 물약의 불을 끈다."
+
+#: ../src/apply.c:1737
+#, c-format
+msgid "snuff the %ld lit potions."
+msgstr "켜진 물약 %ld개의 불을 끈다."
 
 #: ../src/music.c:592
 msgid "soft"
@@ -54161,6 +54174,11 @@ msgstr "that's strange, unknown mintrap result!"
 #: ../src/trap.c:276 ../src/uhitm.c:1205 ../src/zap.c:5460
 msgid "the"
 msgstr "그"
+
+# [조합 조각] shk.c my_your() — 상점 주인이 자기 물건을 가리킬 때.
+# 호출부가 뒤에 공백을 붙이고 물건 이름이 이어진다. 예: "제 등불"
+msgid "my"
+msgstr "제"
 
 # 한국어에는 정관사가 없으므로 빈 문자열로 처리
 #: ../src/do_name.c:926 ../src/do_name.c:1031 ../src/do_name.c:1201

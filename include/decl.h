@@ -638,8 +638,7 @@ struct instance_globals_m {
 
     /* options.c */
     /* Allow the user to map incoming characters to various menu commands. */
-    char mapped_menu_cmds[MAX_MENU_MAPPED_CMDS + 1]; /* exported */
-    char mapped_menu_op[MAX_MENU_MAPPED_CMDS + 1];
+    struct menucmd_map mapped_menu_cmds[MAX_MENU_MAPPED_CMDS + 1]; /* exported */
 
     /* region.c */
     int max_regions;
@@ -676,9 +675,6 @@ struct instance_globals_n {
     /* mkmap.c */
     char *new_locations;
     int n_loc_filled;
-
-    /* options.c */
-    short n_menu_mapped;
 
     /* potion.c */
     boolean notonhead; /* for long worms */
@@ -924,6 +920,9 @@ struct instance_globals_s {
 
     /* vision.c */
     int seethru; /* 'bubble' debugging: clouds and water don't block light */
+
+    /* display.c */
+    long stored_4bit_valuemask, stored_4bit_removalmask;
 
     boolean havestate;
 };
@@ -1313,6 +1312,12 @@ struct const_globals {
     const struct monst zeromonst;  /* used to zero out a struct monst */
     const anything zeroany;        /* used to zero out union any */
     const NhRect zeroNhRect;       /* used to zero out NhRect */
+    const size_t coordxy_bits;     /* number of bits in coordxy type */
+    const coordxy coordxy_mask;    /* holds mask of coordxy type (all 1's) */
+    const size_t long_bits;        /* number of bits in long type */
+    const long long_mask;          /* holds mask of long type (all 1's) */
+    const size_t int_bits;         /* number of bits in int type */
+    const int int_mask;            /* holds mask of int type (all 1's) */
 };
 
 extern const struct const_globals cg;

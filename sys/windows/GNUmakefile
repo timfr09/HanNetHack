@@ -221,6 +221,7 @@ SRC     =../src
 SSYS    =../sys/share
 SNDSYS  =../sound/windsound
 MSWSYS  =../sys/windows
+UNIXSYS =../sys/unix
 TTY     =../win/tty
 MSWIN   =../win/win32
 WCHAIN  =../win/chain
@@ -1032,7 +1033,7 @@ else  # GIT_AVAILABLE no
 CURLLUASRC=http://www.lua.org/ftp/lua-5.4.8.tar.gz
 CURLLUADST=lua-5.4.8.tar.gz
 
-CURLPDCSRC=https://github.com/Bill-Gray/PDCursesMod/archive/refs/tags/v4.5.1.zip
+CURLPDCSRC=https://github.com/Bill-Gray/PDCursesMod/archive/refs/tags/v4.5.4.zip
 CURLPDCDST=$(PDCURSES).zip
 
 fetchpdcurses:
@@ -1478,6 +1479,9 @@ $(GAMEDIR)/NetHack.ko.txt: $(DOC)/nethack.ko.txt
 
 $(GAMEDIR)/record:
 	touch $@
+
+$(GAMEDIR)/sysconf.template: $(UNIXSYS)/sysconf $(MSWSYS)/sysconf-addons.txt
+	cat $(UNIXSYS)/sysconf $(MSWSYS)/sysconf-addons.txt >> $@
 
 $(GAMEDIR)/%: $(DAT)/%
 	cp $< $@

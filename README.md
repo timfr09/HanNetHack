@@ -1,6 +1,6 @@
 # HanNetHack — Korean NetHack
 
-![Version](https://img.shields.io/badge/version-5.0.1--ko.1-blue)
+![Version](https://img.shields.io/badge/version-5.0.1--ko.2-blue)
 ![License](https://img.shields.io/badge/license-NGPL-green)
 ![Translation](https://img.shields.io/badge/translation-WIP-yellow)
 ![Platform](https://img.shields.io/badge/platform-Linux%20%7C%20Windows-lightgrey)

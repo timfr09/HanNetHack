@@ -197,14 +197,14 @@ jobs:
 
             | File | Description |
             |---|---|
-            | `nethack-500-win-x64.zip` | Portable build — unzip anywhere and run `NetHackW.exe` (GUI) or `NetHack.exe` (console). |
-            | `nethack-500-win-x64-debugsymbols.zip` | Debug symbols (`.PDB`). Only needed for crash report analysis — regular players can ignore this. |
+            | `nethack-501-win-x64.zip` | Portable build — unzip anywhere and run `NetHackW.exe` (GUI) or `NetHack.exe` (console). |
+            | `nethack-501-win-x64-debugsymbols.zip` | Debug symbols (`.PDB`). Only needed for crash report analysis — regular players can ignore this. |
             | `SHA256SUMS.txt` | SHA-256 checksums for verifying downloads. |
 
             ### Verifying the download (PowerShell)
 
             ```powershell
-            Get-FileHash nethack-500-win-x64.zip -Algorithm SHA256
+            Get-FileHash nethack-501-win-x64.zip -Algorithm SHA256
             ```
 
             Compare the printed hash with the matching line in `SHA256SUMS.txt`.

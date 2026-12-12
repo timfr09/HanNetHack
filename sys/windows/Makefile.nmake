@@ -2431,12 +2431,21 @@ $(DAT)data: $(U)makedefs.exe $(DATABASE)
 # Korean encyclopedia + rnd tables: use the shared script so UTF-8 Hangul
 # survives (stale util/makedefs.exe would turn it into '#') and EN dat/
 # files are restored via mktemp+trap.
+# Prefer Git for Windows sh.exe — plain "sh" is often missing from PATH
+# after vcvars64.bat (CI runners still find Git's sh on PATH).
+!IF EXIST("C:\Program Files\Git\bin\sh.exe")
+SH_EXE=C:\Program Files\Git\bin\sh.exe
+!ELSEIF EXIST("C:\Program Files\Git\usr\bin\sh.exe")
+SH_EXE=C:\Program Files\Git\usr\bin\sh.exe
+!ELSE
+SH_EXE=sh
+!ENDIF
 $(DAT)locale\ko\data $(DAT)locale\ko\epitaph $(DAT)locale\ko\engrave $(DAT)locale\ko\bogusmon: \
 		$(DAT)locale\ko\data.base $(DAT)locale\ko\epitaph.txt \
 		$(DAT)locale\ko\engrave.txt $(DAT)locale\ko\bogusmon.txt \
 		$(U)makedefs.exe
 	@echo Building Korean locale data tables via ../scripts/build-locale-rnddata.sh
-	@sh ../scripts/build-locale-rnddata.sh
+	@"$(SH_EXE)" ../scripts/build-locale-rnddata.sh
 
 $(DAT)rumors: $(U)makedefs.exe $(DAT)rumors.tru   $(DAT)rumors.fal
 	$(U)makedefs -r

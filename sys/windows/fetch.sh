@@ -23,7 +23,7 @@ _tar() {
 
 case "${1:-}" in
 pdcursesmod)
-	CURLPDCSRC="https://github.com/Bill-Gray/PDCursesMod/archive/refs/tags/v4.4.0.zip"
+	CURLPDCSRC="https://github.com/Bill-Gray/PDCursesMod/archive/refs/tags/v4.5.4.zip"
 	CURLPDCDST="pdcursesmod.zip"
 
 	if [ ! -f lib/pdcursesmod/curses.h ]; then

@@ -1468,6 +1468,10 @@ decode_glyph(const char *str, int *glyph_ptr)
             } else
                 break;
         }
+        /* the glyph comes from player text and indexes glyphmap[]; reject
+           an out-of-range value so the caller renders literal text */
+        if (*glyph_ptr < 0 || *glyph_ptr >= MAX_GLYPH)
+            return 0;
         return retval;
     }
     return 0;

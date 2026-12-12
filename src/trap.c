@@ -562,7 +562,7 @@ maketrap(coordxy x, coordxy y, int typ)
 
         /*
          * some cases which can happen when digging
-         * down while phasing thru solid areas
+         * down while phasing through solid areas
          */
         } else if (lev->typ == STONE || lev->typ == SCORR) {
             (void) set_levltyp(x, y, CORR);
@@ -1915,7 +1915,7 @@ trapeffect_pit(
         } else if (u.umonnum == PM_PIT_VIPER || u.umonnum == PM_PIT_FIEND) {
             pline(_("How pitiful.  Isn't that the pits?"));
         }
-        if (relevant_spikes && wearing_iron_shoes(mtmp)) {
+        if (!u.usteed && (relevant_spikes && wearing_iron_shoes(mtmp))) {
             pline(_("%s protects you from the sharp iron spikes."), Yname2(uarmf));
             relevant_spikes = FALSE;
         } else if (relevant_spikes) {
@@ -5496,7 +5496,7 @@ try_disarm(
         && bad_rock(gy.youmonst.data, ttmp->tx, u.uy)) {
         if ((gi.invent && (inv_weight() + weight_cap() > WT_TOOMUCH_DIAGONAL))
             || bigmonst(gy.youmonst.data)) {
-            /* don't allow untrap if they can't get thru to it */
+            /* don't allow untrap if they can't get through to it */
             You(_("are unable to reach the %s!"), trapname(ttype, FALSE));
             return 0;
         }

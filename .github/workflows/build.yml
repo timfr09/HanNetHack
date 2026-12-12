@@ -144,6 +144,17 @@ jobs:
             exit /b 1
           )
 
+      # Upstream Makefile.nmake expects lib\pdcursesmod for curses (wincon/wingui).
+      # Without this, nmake fails: don't know how to make '..\lib\pdcursesmod\curses.h'
+      - name: Fetch PDCursesMod sources
+        shell: cmd
+        run: |
+          call sys\windows\fetch.cmd pdcursesmod
+          if not exist lib\pdcursesmod\curses.h (
+            echo ERROR: pdcursesmod fetch did not produce lib\pdcursesmod\curses.h
+            exit /b 1
+          )
+
       - name: Compile Korean catalog (ko_manual.po → nethack.mo)
         shell: pwsh
         run: |

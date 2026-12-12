@@ -533,7 +533,7 @@ HACKCSRC ?= allmain.c alloc.c apply.c artifact.c attrib.c ball.c bones.c \
 	   teleport.c timeout.c topten.c track.c trap.c u_init.c utf8map.c \
 	   uhitm.c vault.c version.c vision.c weapon.c were.c wield.c \
 	   windows.c wizard.c wizcmds.c worm.c worn.c write.c zap.c \
-	   i18n.c ko_postpos.c mo_reader.c
+	   i18n.c ko_postpos.c ko_input.c mo_reader.c
 
 # all operating-system-dependent .c (for dependencies and such)
 SYSCSRC ?= ../sys/share/pcmain.c ../sys/share/pcsys.c \
@@ -576,7 +576,7 @@ HACKINCL ?= align.h artifact.h artilist.h attrib.h botl.h \
 	savefile.h selvar.h sym.h rm.h sp_lev.h spell.h sndprocs.h \
 	seffects.h stairs.h sys.h tcap.h timeout.h tradstdc.h trap.h \
 	unixconf.h vision.h vmsconf.h wintty.h wincurs.h winX.h winprocs.h \
-	wintype.h you.h youprop.h weight.h i18n.h ko_postpos.h mo_reader.h
+	wintype.h you.h youprop.h weight.h i18n.h ko_postpos.h ko_input.h mo_reader.h
 
 HSOURCES ?= $(HACKINCL) dgn_file.h
 
@@ -633,7 +633,7 @@ HOBJ ?= $(TARGETPFX)allmain.o $(TARGETPFX)alloc.o \
 	$(TARGETPFX)were.o $(TARGETPFX)wield.o $(TARGETPFX)windows.o \
 	$(TARGETPFX)wizard.o $(TARGETPFX)wizcmds.o $(TARGETPFX)worm.o \
 	$(TARGETPFX)worn.o $(TARGETPFX)write.o $(TARGETPFX)zap.o \
-	$(TARGETPFX)i18n.o $(TARGETPFX)ko_postpos.o $(TARGETPFX)mo_reader.o \
+	$(TARGETPFX)i18n.o $(TARGETPFX)ko_postpos.o $(TARGETPFX)ko_input.o $(TARGETPFX)mo_reader.o \
 	$(REGEXOBJ) $(RANDOBJ) $(SYSOBJ) $(WINOBJ) \
 	$(HINTOBJ) $(SNDLIBOBJ) $(UUIDOBJ) \
 	$(TARGETPFX)version.o 

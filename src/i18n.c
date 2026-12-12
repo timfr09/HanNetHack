@@ -6,6 +6,7 @@
 #include "win32api.h"
 #endif
 #include "hack.h"
+#include "ko_input.h"
 #include <wchar.h>
 #include <wctype.h>
 #ifdef _MSC_VER
@@ -633,6 +634,9 @@ set_language(const char *lang)
     /* Load the message catalog via DLB.  Failure is not fatal -
      * nh_gettext will simply echo the English msgid back. */
     (void) load_catalog_for_lang(current_lang);
+
+    /* Korean input reverse maps depend on the active catalog. */
+    ko_input_invalidate_cache();
 }
 
 /*

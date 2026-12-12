@@ -261,9 +261,6 @@ static void status_sanity_check(void);
 #endif
 #ifdef ENHANCED_SYMBOLS
 void g_pututf8(uint8 *utf8str);
-#if defined(UNIX) || defined(VMS)
-void g_put_fullwidth_ascii(int ch);
-#endif
 #endif
 
 static boolean calling_from_update_inventory = FALSE;
@@ -2180,12 +2177,6 @@ tty_curs(
     }
 #endif
 
-    /* For fullwidth symbol sets (CJK), each map tile occupies 2 columns.
-     * Must multiply BEFORE adding offx, otherwise offx gets doubled too. */
-    if (window == WIN_MAP && gs.symset[gc.currentgraphics].fullwidth) {
-        x = x * 2;
-    }
-
     x += cw->offx;
     y += cw->offy;
 
@@ -3987,14 +3978,7 @@ g_putch(int in_ch)
 
 #if defined(ASCIIGRAPH)
     if (SYMHANDLING(H_UTF8)) {
-#if defined(UNIX) || defined(VMS)
-        /* For fullwidth symsets, convert all ASCII to fullwidth */
-        if (gs.symset[gc.currentgraphics].fullwidth
-            && ch >= 0x20 && ch <= 0x7E) {
-            g_put_fullwidth_ascii(ch);
-        } else
-#endif
-            (void) putchar(ch);
+        (void) putchar(ch);
     } else if (SYMHANDLING(H_IBM)
         /* for DECgraphics, lower-case letters with high bit set mean
            switch character set and render with high bit clear;
@@ -4050,42 +4034,6 @@ g_pututf8(uint8 *utf8str)
     return;
 }
 #endif /* ENHANCED_SYMBOLS */
-
-/*
- * Convert ASCII character to fullwidth and output as UTF-8.
- * Used when fullwidth symset is active to maintain consistent 2-column width.
- * ASCII 0x21-0x7E -> Fullwidth ASCII U+FF01-U+FF5E (add 0xFEE0)
- * Space 0x20 -> Ideographic Space U+3000
- */
-void
-g_put_fullwidth_ascii(int ch)
-{
-    uint8 utf8buf[4];
-    uint32 codepoint;
-
-    HUPSKIP();
-
-    if (ch == ' ' || ch == 0x20) {
-        codepoint = 0x3000;  /* Ideographic space */
-    } else if (ch >= 0x21 && ch <= 0x7E) {
-        codepoint = ch + 0xFEE0;  /* Fullwidth ASCII */
-    } else {
-        /* Non-printable ASCII, output as-is */
-        (void) putchar(ch);
-        return;
-    }
-
-    /* Encode as UTF-8 (U+3000 and U+FF00-FF5E are all 3-byte sequences) */
-    utf8buf[0] = 0xE0 | (codepoint >> 12);
-    utf8buf[1] = 0x80 | ((codepoint >> 6) & 0x3F);
-    utf8buf[2] = 0x80 | (codepoint & 0x3F);
-    utf8buf[3] = '\0';
-
-    /* Output 3-byte UTF-8 sequence */
-    (void) putchar(utf8buf[0]);
-    (void) putchar(utf8buf[1]);
-    (void) putchar(utf8buf[2]);
-}
 #endif /* UNIX || VMS */
 
 #ifdef CLIPPING
@@ -4238,15 +4186,7 @@ tty_print_glyph(
     }
 #endif
     if (!glyphdone) {
-#if (defined(UNIX) || defined(VMS)) && defined(ENHANCED_SYMBOLS)
-        /* For fullwidth symsets (Korean, Emoji, etc.), convert ASCII to
-           fullwidth ASCII to maintain consistent 2-column character width */
-        if (gs.symset[gc.currentgraphics].fullwidth && SYMHANDLING(H_UTF8)) {
-            g_put_fullwidth_ascii(ch);
-            char_width = 2;
-        } else
-#endif
-            g_putch(ch); /* print the character */
+        g_putch(ch); /* print the character */
     }
 
     if (inverse_on)

@@ -6411,6 +6411,7 @@ makewish(void)
     }
 
     (void) mungspaces(buf);
+    ko_normalize_wish_input(buf);
     if (buf[0] == '\033') {
         buf[0] = '\0';
     } else if (!strcmpi(buf, "help")) {

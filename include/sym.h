@@ -81,8 +81,7 @@ struct symsetentry {
     Bitfield(primary, 1);     /* restricted for use as primary set    */
     Bitfield(rogue, 1);       /* restricted for use as rogue lev set  */
     Bitfield(explicitly, 1);  /* explicit symset set                  */
-    Bitfield(fullwidth, 1);   /* symbols are 2-column wide (CJK)      */
-                              /* 3 free bits */
+                              /* 4 free bits */
 };
 
 /*

@@ -409,7 +409,7 @@ panic VA_DECL(const char *, str)
 
     gb.bot_disabled = TRUE;
     if (iflags.window_inited) {
-        raw_print("\r\nOops...");
+        raw_print(_("\r\nOops..."));
         wait_synch(); /* make sure all pending output gets flushed */
         if (soundprocs.sound_exit_nhsound)
             (*soundprocs.sound_exit_nhsound)("panic");
@@ -428,7 +428,7 @@ panic VA_DECL(const char *, str)
         raw_printf("Report the following error to \"%s\" or at \"%s\".",
                    DEVTEAM_EMAIL, DEVTEAM_URL);
     else if (program_state.something_worth_saving)
-        raw_print("\nError save file being written.\n");
+        raw_print(_("\nError save file being written.\n"));
 #else /* !NOTIFY_NETHACK_BUGS */
     if (!wizard) {
         const char *maybe_rebuild = !program_state.something_worth_saving

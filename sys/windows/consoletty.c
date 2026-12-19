@@ -2886,7 +2886,7 @@ check_font_widths(void)
                                         (LPARAM) &matching_log_font, 0);
 
     if (matching_log_font.lfHeight == 0) {
-        raw_print("Unable to enumerate system fonts\n");
+        raw_print(_("Unable to enumerate system fonts\n"));
         return FALSE;
     }
 
@@ -2898,7 +2898,7 @@ check_font_widths(void)
     HFONT console_font = CreateFontIndirectW(&console_font_log_font);
 
     if (console_font == NULL) {
-        raw_print("Unable to create console font\n");
+        raw_print(_("Unable to create console font\n"));
         return FALSE;
     }
 
@@ -2913,7 +2913,7 @@ check_font_widths(void)
     success = GetTextMetricsA(hDC, &tm);
 
     if (!success) {
-        raw_print("Unable to get console font text metrics\n");
+        raw_print(_("Unable to get console font text metrics\n"));
         goto clean_up;
     }
 
@@ -3009,7 +3009,7 @@ restore_original_console_font(void)
         BOOL success;
         if (console.WindowsTerminal) {
             if (wizard)
-                raw_print("Restoring original font, code page and locale\n");
+                raw_print(_("Restoring original font, code page and locale\n"));
 
             tmplocalestr = setlocale(LC_ALL, console.orig.localestr);
             if (tmplocalestr) {
@@ -3020,16 +3020,16 @@ restore_original_console_font(void)
             success = SetConsoleOutputCP(console.orig.code_page);
         } else {
             /* console.ConsoleAPI */
-            raw_print("Restoring original font and code page\n");
+            raw_print(_("Restoring original font and code page\n"));
             success = SetConsoleOutputCP(console.orig.code_page);
         }
         if (!success)
-            raw_print("Unable to restore original code page\n");
+            raw_print(_("Unable to restore original code page\n"));
 
         success = SetCurrentConsoleFontEx(console.hConOut, FALSE,
                                             &console.orig.font_info);
         if (!success)
-            raw_print("Unable to restore original font\n");
+            raw_print(_("Unable to restore original font\n"));
         console.font_changed = FALSE;
     }
 }
@@ -3366,7 +3366,7 @@ set_keyhandling_via_option(void)
                  0, ATR_NONE, clr,
                  legal_key_handling[i], MENU_ITEMFLAGS_NONE);
     }
-    end_menu(tmpwin, "Select windows console key handling:");
+    end_menu(tmpwin, _("Select windows console key handling:"));
     if (select_menu(tmpwin, PICK_ONE, &console_key_handling_pick) > 0) {
         iflags.key_handling = keyh[console_key_handling_pick->item.a_int - 1];
         free((genericptr_t) console_key_handling_pick);

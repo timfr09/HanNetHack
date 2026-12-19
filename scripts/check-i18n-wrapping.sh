@@ -41,6 +41,9 @@ EXTRA_CHECK_DIRS=(
     "$PROJECT_ROOT/win/tty"
     "$PROJECT_ROOT/win/curses"
     "$PROJECT_ROOT/win/win32"
+    "$PROJECT_ROOT/win/Qt"
+    "$PROJECT_ROOT/sys/3ds"
+    "$PROJECT_ROOT/sys/windows"
     "$PROJECT_ROOT/sys/unix"
     "$PROJECT_ROOT/sys/share"
     "$PROJECT_ROOT/sys/vms"
@@ -210,7 +213,7 @@ main() {
         # win/sys 포트 및 공유 코드
         for dir in "${EXTRA_CHECK_DIRS[@]}"; do
             [ -d "$dir" ] || continue
-            for file in "$dir"/*.c; do
+            for file in "$dir"/*.c "$dir"/*.cpp; do
                 [ -f "$file" ] || continue
                 check_file "$file"
             done

@@ -64812,8 +64812,8 @@ msgstr "방향키 이동 A 확인 B 취소 문자 선택"
 msgid "  (no matching command)"
 msgstr "  (일치하는 명령 없음)"
 
-msgid "A=do B=bsp START=cancel pad=move"
-msgstr "A 실행 B 지우기 START 취소 방향키 이동"
+msgid "A=do B=bsp X=type START=cancel pad=move"
+msgstr "A 실행 B 지우기 X 입력 START 취소 방향키 이동"
 
 #, c-format
 msgid "message history %d-%d of %d"
@@ -64882,3 +64882,180 @@ msgstr "<br><center><big>NetHack %1</big><br><small>NetHack 개발팀 제작</sm
 
 msgid "Okay"
 msgstr "확인"
+
+msgid "Message History"
+msgstr "메시지 기록"
+
+msgid "sh: cannot execute."
+msgstr "sh를 실행할 수 없습니다."
+
+msgid "\r\nOops..."
+msgstr "\r\n이런..."
+
+msgid "\nError save file being written.\n"
+msgstr "\n오류 복구용 저장 파일을 작성하고 있습니다.\n"
+
+msgid "  Generating more information you may report:\n"
+msgstr "  오류 보고에 첨부할 정보를 생성하고 있습니다.\n"
+
+msgid "sound file name too long"
+msgstr "소리 파일 이름이 너무 깁니다"
+
+msgid "syntax error in SOUND"
+msgstr "SOUND 설정의 문법 오류"
+
+msgid "Player name expected after -u"
+msgstr "-u 뒤에 플레이어 이름을 입력하세요"
+
+msgid "Player name expected after -u\n"
+msgstr "-u 뒤에 플레이어 이름을 입력하세요\n"
+
+msgid "#terrain encodings:"
+msgstr "#terrain 지형 기호 목록"
+
+msgid "  Overview"
+msgstr "  개요"
+
+msgid "  Miscellaneous"
+msgstr "  기타"
+
+msgid "- first line, as is"
+msgstr "- 첫 줄 원문"
+
+msgid "- xcrypt of first line"
+msgstr "- 첫 줄의 xcrypt 변환 결과"
+
+msgid "(no second entry)"
+msgstr "(두 번째 항목 없음)"
+
+msgid "(only two entries)"
+msgstr "(항목이 두 개뿐임)"
+
+msgid " <empty>"
+msgstr " <비어 있음>"
+
+msgid "timeout  id   kind   call"
+msgstr "만료시각 ID   종류   호출"
+
+msgid " -- settable via #wizintrinsic only --"
+msgstr " -- #wizintrinsic 명령으로만 설정 가능 --"
+
+msgid "location range flags  type    id"
+msgstr "위치     범위  플래그 유형    ID"
+
+msgid "<none>"
+msgstr "<없음>"
+
+msgid "Unable to enumerate system fonts\n"
+msgstr "시스템 글꼴 목록을 가져올 수 없습니다\n"
+
+msgid "Unable to create console font\n"
+msgstr "콘솔 글꼴을 만들 수 없습니다\n"
+
+msgid "Unable to get console font text metrics\n"
+msgstr "콘솔 글꼴의 문자 크기를 가져올 수 없습니다\n"
+
+msgid "Restoring original font, code page and locale\n"
+msgstr "원래 글꼴, 코드 페이지, 로캘을 복원합니다\n"
+
+msgid "Restoring original font and code page\n"
+msgstr "원래 글꼴과 코드 페이지를 복원합니다\n"
+
+msgid "Unable to restore original code page\n"
+msgstr "원래 코드 페이지를 복원할 수 없습니다\n"
+
+msgid "Unable to restore original font\n"
+msgstr "원래 글꼴을 복원할 수 없습니다\n"
+
+msgid "Select windows console key handling:"
+msgstr "Windows 콘솔 키 처리 방식을 선택하세요"
+
+msgid "Execute debug breakpoint wizard?"
+msgstr "디버그 중단점 마법사를 실행하시겠습니까?"
+
+msgid "Tiles bitmap does not match tile_width and tile_height options. Reverting back to default."
+msgstr "타일 비트맵이 tile_width 및 tile_height 설정과 일치하지 않아 기본값으로 되돌립니다."
+
+msgid "Number of tiles in the bitmap is less than required by the game. Reverting back to default."
+msgstr "비트맵의 타일 수가 부족하여 기본값으로 되돌립니다."
+
+msgid "a:apply"
+msgstr "a:사용"
+
+msgid "o:open"
+msgstr "o:열기"
+
+msgid "c:close"
+msgstr "c:닫기"
+
+msgid "^D:kick"
+msgstr "^D:차기"
+
+msgid "q:quaff"
+msgstr "q:마시기"
+
+msgid "z:zap"
+msgstr "z:마법봉"
+
+msgid "Z:spell"
+msgstr "Z:주문"
+
+msgid "e:eat"
+msgstr "e:먹기"
+
+msgid "r:read"
+msgstr "r:읽기"
+
+msgid "w:wield"
+msgstr "w:들기"
+
+msgid "t:throw"
+msgstr "t:던지기"
+
+msgid "f:fire"
+msgstr "f:발사"
+
+msgid "d:drop"
+msgstr "d:버리기"
+
+msgid ";:look"
+msgstr ";:조사"
+
+msgid "#:loot"
+msgstr "#:뒤지기"
+
+msgid "T:tkoff"
+msgstr "T:벗기"
+
+msgid "R:rmv"
+msgstr "R:빼기"
+
+msgid "C:call"
+msgstr "C:명명"
+
+msgid "*:equip"
+msgstr "*:장비"
+
+msgid "#:cmd"
+msgstr "#:명령"
+
+msgid ">:down"
+msgstr ">:아래"
+
+msgid "<:up"
+msgstr "<:위"
+
+msgid "F:force"
+msgstr "F:강제"
+
+msgid "k:keys"
+msgstr "k:자판"
+
+msgid "m:sneak"
+msgstr "m:살금"
+
+msgid "Command name"
+msgstr "명령어 이름"
+
+msgid "\nAre you perhaps trying to run NetHack within a zip utility?"
+msgstr "\n혹시 압축 프로그램 안에서 NetHack을 실행하려고 하셨나요?"

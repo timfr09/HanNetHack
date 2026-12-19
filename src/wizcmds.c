@@ -950,7 +950,7 @@ wiz_levltyp_legend(void)
     char buf[BUFSZ];
 
     win = create_nhwindow(NHW_TEXT);
-    putstr(win, 0, "#terrain encodings:");
+    putstr(win, 0, _("#terrain encodings:"));
     putstr(win, 0, "");
     fmt = " %c - %-28s"; /* TODO: include tab-separated variant for win32 */
     *buf = '\0';
@@ -1766,7 +1766,7 @@ wiz_show_stats(void)
 
     total_ovr_count = total_ovr_size = 0L;
     putstr(win, 0, "");
-    putstr(win, 0, "  Overview");
+    putstr(win, 0, _("  Overview"));
     overview_stats(win, template, &total_ovr_count, &total_ovr_size);
     putstr(win, 0, stats_sep);
     Sprintf(buf, template, "  Over total", total_ovr_count, total_ovr_size);
@@ -1774,7 +1774,7 @@ wiz_show_stats(void)
 
     total_misc_count = total_misc_size = 0L;
     putstr(win, 0, "");
-    putstr(win, 0, "  Miscellaneous");
+    putstr(win, 0, _("  Miscellaneous"));
     misc_stats(win, &total_misc_count, &total_misc_size);
     putstr(win, 0, stats_sep);
     Sprintf(buf, template, "  Misc total", total_misc_count, total_misc_size);

@@ -35,10 +35,10 @@ NetHackQtStringRequestor::NetHackQtStringRequestor(QWidget *parent,
     if (qt_settings)
         input.setFont(qt_settings->normalFixedFont());
 
-    cancel = new QPushButton(_(cancelstr), this);
+    cancel = new QPushButton(cancelstr ? cancelstr : _("Cancel"), this);
     connect(cancel, SIGNAL(clicked()), this, SLOT(reject()));
 
-    okay = new QPushButton(_(okaystr), this);
+    okay = new QPushButton(okaystr ? okaystr : _("Okay"), this);
     connect(okay, SIGNAL(clicked()), this, SLOT(accept()));
     connect(&input, SIGNAL(returnPressed()), this, SLOT(accept()));
     okay->setDefault(true);

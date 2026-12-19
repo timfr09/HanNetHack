@@ -1591,7 +1591,7 @@ add_sound_mapping(const char *mapping)
         if (!sounddir)
             sounddir = dupstr(".");
         if (strlen(sounddir) + 1 + strlen(filename) >= sizeof filespec) {
-            raw_print("sound file name too long");
+            raw_print(_("sound file name too long"));
             return 0;
         }
         Snprintf(filespec, sizeof filespec, "%s/%s", sounddir, filename);
@@ -1629,7 +1629,7 @@ add_sound_mapping(const char *mapping)
             return 0;
         }
     } else {
-        raw_print("syntax error in SOUND");
+        raw_print(_("syntax error in SOUND"));
         return 0;
     }
 

@@ -358,7 +358,7 @@ dosh(void)
             (void) execl(str, str, (char *) 0);
         else
             (void) execl("/bin/sh", "sh", (char *) 0);
-        raw_print("sh: cannot execute.");
+        raw_print(_("sh: cannot execute."));
         exit(EXIT_FAILURE);
     }
     return 0;

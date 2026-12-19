@@ -296,7 +296,7 @@ win32_abort(void)
         iflags.window_inited = FALSE;
     }
     if (wizard) {
-        raw_print("Execute debug breakpoint wizard?");
+        raw_print(_("Execute debug breakpoint wizard?"));
         if ((c = nhgetch()) == 'y' || c == 'Y')
             DebugBreak();
     }

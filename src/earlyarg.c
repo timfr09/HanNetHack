@@ -323,7 +323,7 @@ early_options(int *argc_p, char ***argv_p, char **hackdir_p)
                 if (nextarg[0] != '-') {
                     (void) strncpy(svp.plname, nextarg, sizeof(svp.plname) - 1);
                 } else {
-                    raw_print("Player name expected after -u\n");
+                    raw_print(_("Player name expected after -u\n"));
                 }
             }
 #endif

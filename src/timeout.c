@@ -2017,9 +2017,9 @@ print_queue(winid win, timer_element *base)
     char buf[BUFSZ];
 
     if (!base) {
-        putstr(win, 0, " <empty>");
+        putstr(win, 0, _(" <empty>"));
     } else {
-        putstr(win, 0, "timeout  id   kind   call");
+        putstr(win, 0, _("timeout  id   kind   call"));
         for (curr = base; curr; curr = curr->next) {
             if (curr->func_index == ROT_CORPSE) {
                 struct obj *obj = curr->arg.a_obj;
@@ -2099,7 +2099,7 @@ wiz_timeout_queue(void)
             intrinsic = u.uprops[p].intrinsic;
             if (intrinsic & TIMEOUT) {
                 if (specindx > 0 && i >= specindx) {
-                    putstr(win, 0, " -- settable via #wizintrinsic only --");
+                    putstr(win, 0, _(" -- settable via #wizintrinsic only --"));
                     specindx = 0;
                 }
                 /* timeout value can be up to 16777215 (0x00ffffff) but

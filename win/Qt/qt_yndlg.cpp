@@ -217,7 +217,8 @@ NetHackQtYnDialog::Exec()
                     // convenience, where 'a' requests a sort-by menu;
                     // show "sort" instead of "all" and allow player to
                     // type either 'a' or 's' when not clicking on button
-                    if (question.contains(QString("vanquished?")))
+                    if (question.contains(QString::fromUtf8(
+                            _("Do you want an account of creatures vanquished?"))))
                         button_name = _("Sort"), AltChoice('s', 'a');
                     else
                         button_name = C_("qt", "All");
@@ -226,9 +227,9 @@ NetHackQtYnDialog::Exec()
                     // most 'q' replies are actually for "cancel" but
                     // for "ynaq" (where "all" is a choice) it's "stop"
                     // and for end of game disclosure it really is "quit"
-                    if (question.left(10) == QString("Dump core?")
+                    if (question.startsWith(QString::fromUtf8(_("Dump core?")))
                         || (::program_state.gameover
-                            && question.left(11) == QString("Do you want")))
+                            && (is_ynq || is_ynaq)))
                         button_name = _("Quit");
                     else if (is_ynaq)
                         button_name = _("Stop"), AltChoice('s', 'q');

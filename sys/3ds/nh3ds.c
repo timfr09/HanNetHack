@@ -205,7 +205,7 @@ static C2D_ImageTint nh3ds_tints_dim[16]; /* 30% brightness -- the
  * lines: the ^P (#prevmsg) browser shows the whole ring, the bottom
  * screen keeps showing the newest tail */
 #define NH3DS_NMSGS 200
-#define NH3DS_MSGLEN 128
+#define NH3DS_MSGLEN (4 * BOT_COLS + 1)
 static char nh3ds_msgs[NH3DS_NMSGS][NH3DS_MSGLEN];
 static int nh3ds_msg_head;      /* next free slot */
 static int nh3ds_msg_count;
@@ -273,17 +273,17 @@ static const char *const nh3ds_st_initfmt[MAXBLSTATS] = {
     N_(" Wi:%s"),   /* BL_WI */
     N_(" Ch:%s"),   /* BL_CH */
     " %s",      /* BL_ALIGN (value: "Chaotic") */
-    " S:%s",    /* BL_SCORE */
+    N_(" S:%s"),    /* BL_SCORE */
     " %s",      /* BL_CAP (value: "Burdened") */
     " %s",      /* BL_GOLD (value: "$:0", already labelled) */
     N_(" Pw:%s"),   /* BL_ENE */
     "(%s)",     /* BL_ENEMAX (follows Pw) */
     N_(" Xp:%s"),   /* BL_XP */
-    " AC:%s",   /* BL_AC */
-    " HD:%s",   /* BL_HD */
-    " T:%s",    /* BL_TIME */
+    N_(" AC:%s"),   /* BL_AC */
+    N_(" HD:%s"),   /* BL_HD */
+    N_(" T:%s"),    /* BL_TIME */
     " %s",      /* BL_HUNGER (value: "Hungry") */
-    " HP:%s",   /* BL_HP */
+    N_(" HP:%s"),   /* BL_HP */
     "(%s)",     /* BL_HPMAX (follows HP) */
     "%s",       /* BL_LEVELDESC (value: "Dlvl:1") */
     "/%s",      /* BL_EXP (follows Xp) */
@@ -836,7 +836,8 @@ nh3ds_trim(char *s)
         s[--n] = '\0';
 }
 
-/* condition bits -> compact tags for the status line */static const struct {
+/* condition bits -> compact tags for the status line */
+static const struct {
     unsigned long mask;
     const char *tag;
 } nh3ds_cond[] = {
@@ -950,7 +951,7 @@ static struct {
     int idx[NH3DS_EXTMAX];   /* all available commands */
     int match[NH3DS_EXTMAX]; /* visible after the prefix filter */
     int n, nm, mtop, cursor, flen;
-    char filter[24];
+    char filter[64];
 } nh3ds_ext;
 
 /* buffered menu on the top screen (rows: 0 prompt, 1..26 items,
@@ -990,20 +991,22 @@ nh3ds_draw_ext(void)
     char line[BUFSZ];
     int i;
 
-    (void) snprintf(line, sizeof line, "#%.22s_", nh3ds_ext.filter);
+    (void) snprintf(line, sizeof line, "#%s_", nh3ds_ext.filter);
     nh3ds_text(0, 0, line, 15);
     for (i = nh3ds_ext.mtop; i < nh3ds_ext.nm && i < nh3ds_ext.mtop + 26;
          ++i) {
         const struct ext_func_tab *ef = &extcmdlist[nh3ds_ext.match[i]];
 
+        const char *label = C_("extcmd", ef->ef_txt);
+
         (void) snprintf(line, sizeof line, "%s%s  %s",
                         (i == nh3ds_ext.cursor) ? "> " : "  ", ef->ef_txt,
-                        C_("extcmd", ef->ef_txt));
+                        strcmp(label, ef->ef_txt) ? label : "");
         nh3ds_text(0, i - nh3ds_ext.mtop + 1, line, -1);
     }
     if (!nh3ds_ext.nm)
         nh3ds_text(0, 1, _("  (no matching command)"), 1);
-    nh3ds_text(0, TOP_ROWS - 2, _("A=do B=bsp START=cancel pad=move"), 6);
+    nh3ds_text(0, TOP_ROWS - 2, _("A=do B=bsp X=type START=cancel pad=move"), 6);
 }
 
 /* front-end options: physical-button -> game-key remapping */
@@ -1195,10 +1198,6 @@ nh3ds_gpu_init(void)
     nh3ds_rt_left = C2D_CreateScreenTarget(GFX_TOP, GFX_LEFT);
     nh3ds_rt_right = C2D_CreateScreenTarget(GFX_TOP, GFX_RIGHT);
     if (!nh3ds_rt_left || !nh3ds_rt_right) {
-        if (ko_ready) {
-            C3D_TexDelete(&ko_page[0]);
-            C3D_TexDelete(&ko_page[1]);
-        }
         C2D_Fini();
         C3D_Fini();
         return;
@@ -1245,7 +1244,7 @@ nh3ds_draw_popup(void)
 
             memcpy(chunk, s, n);
             chunk[n] = '\0';
-            nh3ds_bottom(0, row + 1, chunk, BOT_COLS, 0xffff, 0);
+            nh3ds_bottom(0, row, chunk, BOT_COLS, 0xffff, 0);
             ++row;
             s += n;
             while (*s == ' ')
@@ -1496,18 +1495,18 @@ struct nh3ds_verb {
     const char *pre;            /* ext-menu prefill, or 0 */
 };
 static const struct nh3ds_verb nh3ds_verbs[] = {
-    { 'a', "a:apply ", 0 }, { 'o', "o:open  ", 0 }, { 'c', "c:close ", 0 },
-    { 0x04, "^D:kick ", 0 }, { 'q', "q:quaff ", 0 },
-    { 'z', "z:zap   ", 0 }, { 'Z', "Z:spell ", 0 }, { 'e', "e:eat   ", 0 },
-    { 'r', "r:read  ", 0 }, { 'w', "w:wield ", 0 },
-    { 't', "t:throw ", 0 }, { 'f', "f:fire  ", 0 }, { 'd', "d:drop  ", 0 },
-    { ';', ";:look  ", 0 }, { '#', "#:loot  ", "loot" },
-    { 'T', "T:tkoff ", 0 }, { 'R', "R:rmv   ", 0 }, { 'C', "C:call  ", 0 },
-    { '*', "*:equip ", 0 }, { '#', "#:cmd   ", 0 },
-    { '>', ">:down  ", 0 }, { '<', "<:up    ", 0 },
-    { '#', "F:force ", "force" },
-    { NH3DS_VKEY_KEYS, "k:keys  ", 0 },
-    { 'm', "m:sneak ", 0 },
+    { 'a', N_("a:apply"), 0 }, { 'o', N_("o:open"), 0 }, { 'c', N_("c:close"), 0 },
+    { 0x04, N_("^D:kick"), 0 }, { 'q', N_("q:quaff"), 0 },
+    { 'z', N_("z:zap"), 0 }, { 'Z', N_("Z:spell"), 0 }, { 'e', N_("e:eat"), 0 },
+    { 'r', N_("r:read"), 0 }, { 'w', N_("w:wield"), 0 },
+    { 't', N_("t:throw"), 0 }, { 'f', N_("f:fire"), 0 }, { 'd', N_("d:drop"), 0 },
+    { ';', N_(";:look"), 0 }, { '#', N_("#:loot"), "loot" },
+    { 'T', N_("T:tkoff"), 0 }, { 'R', N_("R:rmv"), 0 }, { 'C', N_("C:call"), 0 },
+    { '*', N_("*:equip"), 0 }, { '#', N_("#:cmd"), 0 },
+    { '>', N_(">:down"), 0 }, { '<', N_("<:up"), 0 },
+    { '#', N_("F:force"), "force" },
+    { NH3DS_VKEY_KEYS, N_("k:keys"), 0 },
+    { 'm', N_("m:sneak"), 0 },
 };
 
 /* ext-menu prefill queued by the F:force verb button */
@@ -2184,6 +2183,8 @@ nh3ds_prefix_ci(const char *txt, const char *pre, int plen)
     return TRUE;
 }
 
+static boolean nh3ds_swkbd(const char *, char *, size_t);
+
 /* the ext-command menu, tty "#cmd" style: the available commands are
  * listed on the top screen and filtered live by the letters typed on
  * the bottom-screen touch keyboard (pad = move, A = run it, B =
@@ -2230,6 +2231,8 @@ nh3ds_ext_menu(void)
         for (i = 0; i < nh3ds_ext.n; ++i)
             if (!nh3ds_ext.flen
                 || nh3ds_prefix_ci(extcmdlist[nh3ds_ext.idx[i]].ef_txt,
+                                   nh3ds_ext.filter, nh3ds_ext.flen)
+                || nh3ds_prefix_ci(C_("extcmd", extcmdlist[nh3ds_ext.idx[i]].ef_txt),
                                    nh3ds_ext.filter, nh3ds_ext.flen))
                 nh3ds_ext.match[nh3ds_ext.nm++] = nh3ds_ext.idx[i];
 
@@ -2270,6 +2273,17 @@ nh3ds_ext_menu(void)
                 && nh3ds_ext.flen < (int) sizeof nh3ds_ext.filter - 1) {
                 nh3ds_ext.filter[nh3ds_ext.flen++] =
                     nh3ds_lower((char) ch);
+                nh3ds_ext.filter[nh3ds_ext.flen] = 0;
+                filter_changed = TRUE;
+            }
+        } else if (down & KEY_X) {
+            char query[sizeof nh3ds_ext.filter];
+
+            if (nh3ds_swkbd(_("Command name"), query, sizeof query)) {
+                for (i = 0; query[i]; ++i)
+                    nh3ds_ext.filter[i] = nh3ds_lower(query[i]);
+                nh3ds_ext.filter[i] = 0;
+                nh3ds_ext.flen = i;
                 filter_changed = TRUE;
             }
         } else if (down & KEY_DUP) {
@@ -2284,7 +2298,11 @@ nh3ds_ext_menu(void)
                 nh3ds_ext.cursor = 0; /* wrap to top */
         } else if (down & KEY_B) {
             if (nh3ds_ext.flen) {
-                nh3ds_ext.filter[--nh3ds_ext.flen] = '\0';
+                do {
+                    --nh3ds_ext.flen;
+                } while (nh3ds_ext.flen
+                         && (nh3ds_ext.filter[nh3ds_ext.flen] & 0xc0) == 0x80);
+                nh3ds_ext.filter[nh3ds_ext.flen] = 0;
                 filter_changed = TRUE;
             } else {
                 return -1;
@@ -2869,7 +2887,7 @@ shim_cb(const char *name, void *ret_ptr, const char *fmt, ...)
                                       ? ((down & KEY_DRIGHT) ? 'b' : 'h')
                                       : (down & KEY_DRIGHT) ? 'n' : 'j');
                 break;
-            } else if (!resp && !strncmp(query, "Shall I pick", 12)
+            } else if (!resp && strstr(query, "[ynaq]")
                        && (down & (KEY_A | KEY_START | KEY_Y | KEY_B))) {
                 /* the generic role-setup prompt ("Shall I pick a
                  * role, race, ...? [ynaq]") arrives with resp NULL

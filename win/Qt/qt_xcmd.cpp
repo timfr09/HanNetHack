@@ -346,6 +346,8 @@ NetHackQtExtCmdRequestor::NetHackQtExtCmdRequestor(QWidget *parent) :
     connect(group, SIGNAL(buttonPressed(int)), this, SLOT(Button(int)));
 #endif
 
+    setAttribute(Qt::WA_InputMethodEnabled);
+    setFocus(Qt::OtherFocusReason);
     bl->activate();
     xl->activate();
     resize(1, 1);
@@ -471,6 +473,19 @@ NetHackQtExtCmdRequestor::Retry()
 static const QString& rest = "rest"; // informal synonym for "wait"
 
 // Receive the next character of typed input
+// Filter on committed text only. A Hangul syllable may change several
+// times during composition. Enter or a button click selects the command.
+void
+NetHackQtExtCmdRequestor::inputMethodEvent(QInputMethodEvent *event)
+{
+    if (!event->commitString().isEmpty()) {
+        prompt->setText(prompt->text() + event->commitString().toLower());
+        DefaultActionIsCancel(true);
+        enableButtons();
+    }
+    event->accept();
+}
+
 void
 NetHackQtExtCmdRequestor::keyPressEvent(QKeyEvent *event)
 {
@@ -547,8 +562,9 @@ NetHackQtExtCmdRequestor::keyPressEvent(QKeyEvent *event)
             if (!interesting_command(i, set))
                 continue;
             const QString& cmdtxt = QString(extcmdlist[i].ef_txt);
-            if (cmdtxt.startsWith(typedstr)) {
-                bool is_exact = (cmdtxt == typedstr);
+            const QString label = QString::fromUtf8(C_("extcmd", extcmdlist[i].ef_txt));
+            if (cmdtxt.startsWith(typedstr) || label.startsWith(typedstr)) {
+                bool is_exact = (cmdtxt == typedstr || label == typedstr);
                 if (checkexact) {
                     if (is_exact) {
                         matchindx = i;
@@ -658,7 +674,7 @@ NetHackQtExtCmdRequestor::enableButtons()
     for (auto b = buttons.begin(); b != buttons.end(); ++b) {
         const QString buttext = (*b)->property("command").toString();
         bool showit =
-            (buttext.left(len) == typedstr
+            (buttext.left(len) == typedstr || (*b)->text().startsWith(typedstr)
              || (buttext.contains("(rest)") && typedstr == rest.left(len)));
         (*b)->setVisible(showit);
     }

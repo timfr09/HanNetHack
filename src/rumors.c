@@ -343,9 +343,9 @@ others_check(
                encrypted via xcrypt() so show it both ways */
             if ((endp = strchr(line, '\n')) != 0)
                 *endp = 0;
-            putstr(tmpwin, 0, "- first line, as is");
+            putstr(tmpwin, 0, _("- first line, as is"));
             putstr(tmpwin, 0, line);
-            putstr(tmpwin, 0, "- xcrypt of first line");
+            putstr(tmpwin, 0, _("- xcrypt of first line"));
             putstr(tmpwin, 0, xcrypt(line, xbuf));
             goto closeit;
         }
@@ -365,7 +365,7 @@ others_check(
             *endp = 0;
         putstr(tmpwin, 0, xcrypt(line, xbuf));
         if (!dlb_fgets(line, sizeof line, fh)) {
-            putstr(tmpwin, 0, "(no second entry)");
+            putstr(tmpwin, 0, _("(no second entry)"));
         } else {
             ++entrycount;
             if ((endp = strchr(line, '\n')) != 0)
@@ -381,7 +381,7 @@ others_check(
                entry are the only ones present (if either of those were
                missing, we wouldn't have gotten here...) */
             if (entrycount == 2) {
-                putstr(tmpwin, 0, "(only two entries)");
+                putstr(tmpwin, 0, _("(only two entries)"));
             } else {
                 /* showing an ellipsis avoids ambiguity about whether
                    there are other lines; doing so three times (once for

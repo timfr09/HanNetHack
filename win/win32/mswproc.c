@@ -284,7 +284,7 @@ mswin_player_selection(void)
                 flags.initrole = pick_role(flags.initrace, flags.initgend,
                                            flags.initalign, PICK_RANDOM);
                 if (flags.initrole < 0) {
-                    raw_print("Incompatible role!");
+                    raw_print(_("Incompatible role!"));
                     flags.initrole = randrole(FALSE);
                 }
             }
@@ -294,7 +294,7 @@ mswin_player_selection(void)
                 flags.initrace = pick_race(flags.initrole, flags.initgend,
                                            flags.initalign, PICK_RANDOM);
                 if (flags.initrace < 0) {
-                    raw_print("Incompatible race!");
+                    raw_print(_("Incompatible race!"));
                     flags.initrace = randrace(flags.initrole);
                 }
             }
@@ -305,7 +305,7 @@ mswin_player_selection(void)
                 flags.initgend = pick_gend(flags.initrole, flags.initrace,
                                            flags.initalign, PICK_RANDOM);
                 if (flags.initgend < 0) {
-                    raw_print("Incompatible gender!");
+                    raw_print(_("Incompatible gender!"));
                     flags.initgend = randgend(flags.initrole, flags.initrace);
                 }
             }
@@ -316,7 +316,7 @@ mswin_player_selection(void)
                 flags.initalign = pick_align(flags.initrole, flags.initrace,
                                              flags.initgend, PICK_RANDOM);
                 if (flags.initalign < 0) {
-                    raw_print("Incompatible alignment!");
+                    raw_print(_("Incompatible alignment!"));
                     flags.initalign =
                         randalign(flags.initrole, flags.initrace);
                 }
@@ -2325,8 +2325,8 @@ initMapTiles(void)
     if (bm.bmWidth % iflags.wc_tile_width
         || bm.bmHeight % iflags.wc_tile_height) {
         DeleteObject(hBmp);
-        raw_print("Tiles bitmap does not match tile_width and tile_height "
-                  "options. Reverting back to default.");
+        raw_print(_("Tiles bitmap does not match tile_width and tile_height "
+                    "options. Reverting back to default."));
         return FALSE;
     }
 
@@ -2334,8 +2334,8 @@ initMapTiles(void)
              * (bm.bmHeight / iflags.wc_tile_height);
     if (tl_num < total_tiles_used) {
         DeleteObject(hBmp);
-        raw_print("Number of tiles in the bitmap is less than required by "
-                  "the game. Reverting back to default.");
+        raw_print(_("Number of tiles in the bitmap is less than required by "
+                    "the game. Reverting back to default."));
         return FALSE;
     }
 

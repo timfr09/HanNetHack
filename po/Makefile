@@ -28,6 +28,7 @@ LANGUAGES = ko
 SOURCES = $(wildcard $(SRCDIR)/*.c) \
           $(wildcard $(WINDIR)/Qt/*.cpp) \
           $(wildcard ../sys/3ds/*.c) \
+          $(wildcard ../sys/windows/*.c) \
           $(wildcard $(WINDIR)/tty/*.c) \
           $(wildcard $(WINDIR)/curses/*.c) \
           $(wildcard $(WINDIR)/win32/*.c) \

@@ -118,9 +118,7 @@ staticfn int find_montype(lua_State *, const char *, int *);
 staticfn int get_table_montype(lua_State *, int *);
 staticfn lua_Integer get_table_int_or_random(lua_State *, const char *, int);
 staticfn int get_table_buc(lua_State *);
-staticfn int get_table_objclass(lua_State *);
 staticfn int find_objtype(lua_State *, const char *);
-staticfn int get_table_objtype(lua_State *);
 staticfn const char *get_mkroom_name(int) NONNULL;
 staticfn int get_table_roomtype_opt(lua_State *, const char *, int);
 staticfn int get_table_traptype_opt(lua_State *, const char *, int);
@@ -3456,7 +3454,7 @@ get_table_buc(lua_State *L)
     return curse_state;
 }
 
-staticfn int
+int
 get_table_objclass(lua_State *L)
 {
     char *s = get_table_str_opt(L, "class", NULL);
@@ -3536,7 +3534,7 @@ find_objtype(lua_State *L, const char *s)
     return STRANGE_OBJECT;
 }
 
-staticfn int
+int
 get_table_objtype(lua_State *L)
 {
     char *s = get_table_str_opt(L, "id", NULL);

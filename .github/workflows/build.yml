@@ -245,7 +245,7 @@ jobs:
       - name: Install host build tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends bison flex gettext python3
+          apt-get install -y --no-install-recommends bison flex gettext python3 libncurses-dev
 
       - name: Generate makefiles
         run: sh sys/unix/setup.sh sys/unix/hints/linux.501
@@ -258,7 +258,7 @@ jobs:
           set -o pipefail
           make CROSS_TO_3DS=1 all 3dspkg 2>&1 | awk '
             { print }
-            /error:|undefined reference|not found$|No rule to make|\*\*\*/ && ++errors <= 10 {
+            /error:|undefined reference|No rule to make|make.*\*\*\*/ && ++errors <= 10 {
               gsub(/%/, "%25")
               print "::error::" substr($0, 1, 500)
             }'

@@ -147,6 +147,7 @@ NHRIPWndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     PNHRIPWindow data = (PNHRIPWindow) GetWindowLongPtr(hWnd, GWLP_USERDATA);
     switch (message) {
     case WM_INITDIALOG: {
+        mswin_dialog_font(hWnd);
         HDC hdc = GetDC(hWnd);
         cached_font * font = mswin_get_font(NHW_TEXT, ATR_NONE, hdc, FALSE);
 

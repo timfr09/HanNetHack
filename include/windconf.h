@@ -164,7 +164,7 @@ extern char *windows_exepath(void);
 #pragma warning(3:4389)
 
 /* supply ssize_t */
-#include <BaseTsd.h>
+#include <basetsd.h>
 typedef SSIZE_T ssize_t;
 
 #endif /* _MSC_VER */

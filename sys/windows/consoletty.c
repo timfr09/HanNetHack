@@ -20,9 +20,9 @@
 #include "winos.h"
 #include "hack.h"
 #include "wintty.h"
-#include <VersionHelpers.h>
-#include <sys\types.h>
-#include <sys\stat.h>
+#include <versionhelpers.h>
+#include <sys/types.h>
+#include <sys/stat.h>
 #include <tlhelp32.h>  /* for WindowsTerminal confirmation */
 #include <locale.h>
 #ifndef INTEGER_H

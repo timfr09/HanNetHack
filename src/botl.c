@@ -44,6 +44,18 @@ check_gold_symbol(void)
     iflags.invis_goldsym = (goldch <= (nhsym) ' ');
 }
 
+/* The status buffers have byte limits. Never leave part of a UTF-8
+   character at the end of a player name or rank. */
+staticfn void
+truncate_status_text(char *text, size_t limit)
+{
+    if (strlen(text) > limit) {
+        while (limit && ((uchar) text[limit] & 0xc0) == 0x80)
+            --limit;
+        text[limit] = '\0';
+    }
+}
+
 char *
 do_statusline1(void)
 {
@@ -57,22 +69,7 @@ do_statusline1(void)
     Strcpy(newbot1, svp.plname);
     if ('a' <= newbot1[0] && newbot1[0] <= 'z')
         newbot1[0] += 'A' - 'a';
-    /* Truncate name but don't break UTF-8 multibyte sequences */
-    {
-        int k = 0, last_safe = 0;
-        while (newbot1[k] && k < 10) {
-            last_safe = k;
-            if ((unsigned char)newbot1[k] >= 0xC0) {
-                int clen = ((unsigned char)newbot1[k] < 0xE0) ? 2
-                         : ((unsigned char)newbot1[k] < 0xF0) ? 3 : 4;
-                k += clen;
-            } else {
-                k++;
-            }
-        }
-        if (k > 10) k = last_safe;
-        newbot1[k] = 0;
-    }
+    truncate_status_text(newbot1, 10);
     Sprintf(nb = eos(newbot1), _(" the "));
 
     if (Upolyd) {
@@ -1025,7 +1022,7 @@ bot_via_windowport(void)
        enabled, anything beyond 30 (long monster name) will be truncated */
     if (i > 30) {
         i = 30 - (int) (sizeof " the " + strlen(titl) - sizeof "");
-        nb[max(i, BOTL_NSIZ)] = '\0';
+        truncate_status_text(nb, max(i, BOTL_NSIZ));
     }
     {
         /* TRANSLATORS: %s the %s -> player name, rank/monster name
@@ -1045,7 +1042,7 @@ bot_via_windowport(void)
             Snprintf(titlebuf, sizeof titlebuf, title_fmt, buf, titl);
         }
         /* truncate if too long (hitpointbar limit is 30) */
-        titlebuf[30] = '\0';
+        truncate_status_text(titlebuf, 30);
         Sprintf(gb.blstats[idx][BL_TITLE].val, "%-30s", titlebuf);
     }
     gv.valset[BL_TITLE] = TRUE; /* indicate val already set */

@@ -14,7 +14,7 @@
 
 #include "win10.h"
 #include "winos.h"
-#include <ShlObj.h>
+#include <shlobj.h>
 
 #define NEED_VARARGS
 #include "hack.h"
@@ -32,8 +32,8 @@
 
 #ifdef WIN32
 #include <rpc.h>
-#include <VersionHelpers.h>
-#include <UserEnv.h>
+#include <versionhelpers.h>
+#include <userenv.h>
 
 /*
  * The following WIN32 API routines are used in this file.

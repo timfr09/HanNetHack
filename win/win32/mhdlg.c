@@ -6,6 +6,7 @@
 
 #include "win10.h"
 #include "winMS.h"
+#include "mhfont.h"
 #include "hack.h"
 #include "func_tab.h"
 #include "resource.h"
@@ -82,6 +83,7 @@ GetlinDlgProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
     switch (message) {
     case WM_INITDIALOG:
+        mswin_dialog_font(hWnd);
         data = (struct getlin_data *) lParam;
 #ifdef ENABLE_NLS
         {
@@ -139,6 +141,7 @@ GetlinDlgProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
         /* set focus and size of the edit control */
         ControlHWND = GetDlgItem(hWnd, IDC_GETLIN_EDIT);
+        SendMessage(ControlHWND, EM_SETLIMITTEXT, data->result_size - 1, 0);
         SetFocus(ControlHWND);
         GetClientRect(hWnd, &ClientRect);
         GetWindowRect(ControlHWND, &ControlRect);
@@ -179,9 +182,14 @@ GetlinDlgProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
                 WCHAR wtext[BUFSZ];
                 SendDlgItemMessageW(hWnd, IDC_GETLIN_EDIT, WM_GETTEXT,
                                    (WPARAM) BUFSZ, (LPARAM) wtext);
-                WideCharToMultiByte(CP_UTF8, 0, wtext, -1,
-                                    data->result, (int) data->result_size,
-                                    NULL, NULL);
+                if (!WideCharToMultiByte(CP_UTF8, WC_ERR_INVALID_CHARS,
+                                         wtext, -1, data->result,
+                                         (int) data->result_size, NULL, NULL)) {
+                    /* A UTF-16 edit limit does not bound UTF-8 bytes. */
+                    MessageBeep(MB_ICONWARNING);
+                    SetFocus(GetDlgItem(hWnd, IDC_GETLIN_EDIT));
+                    return TRUE;
+                }
             }
 #else
             SendDlgItemMessage(hWnd, IDC_GETLIN_EDIT, WM_GETTEXT,
@@ -250,6 +258,7 @@ ExtCmdDlgProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
     switch (message) {
     case WM_INITDIALOG:
+        mswin_dialog_font(hWnd);
         data = (struct extcmd_data *) lParam;
         SetWindowLongPtr(hWnd, GWLP_USERDATA, (LONG_PTR) data);
 
@@ -725,6 +734,7 @@ PlayerSelectorDlgProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
     switch (message) {
     case WM_INITDIALOG:
+        mswin_dialog_font(hWnd);
 
         data = (plsel_data_t *) lParam;
         data->dialog = hWnd;

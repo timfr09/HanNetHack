@@ -1824,7 +1824,9 @@ mswin_getlin(const char *question, char *input)
 {
     logDebug("mswin_getlin(%s, %p)\n", question, input);
 
-    if (!iflags.wc_popup_dialog) {
+    /* Inline input reads single game keys. Use a Unicode edit control
+       for IME composition and pasted UTF-8 text. */
+    if (!iflags.wc_popup_dialog && !is_korean_locale()) {
         char c;
         int len;
         int done;
@@ -1899,6 +1901,21 @@ mswin_get_ext_cmd(void)
     int ret;
     logDebug("mswin_get_ext_cmd()\n");
 
+    if (!iflags.wc_popup_dialog && is_korean_locale()) {
+        int *matches;
+
+        if (mswin_getlin_window(_("Command name"), cmd, sizeof cmd) != IDOK)
+            return -1;
+        (void) mungspaces(cmd);
+        if (!cmd[0])
+            return mswin_ext_cmd_window(&ret) == IDOK ? ret : -1;
+        if (extcmds_match(cmd, ECM_IGNOREAC | ECM_EXACTMATCH, &matches) == 1
+            || extcmds_match(cmd, ECM_LOCALPREFIX, &matches) == 1)
+            return matches[0];
+        pline(_("%s%s: unknown extended command."),
+              visctrl(extcmd_initiator()), cmd);
+        return -1;
+    }
     if (!iflags.wc_popup_dialog) {
         char c;
         int i, len, *matches;

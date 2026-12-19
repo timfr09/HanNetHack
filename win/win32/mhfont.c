@@ -55,6 +55,85 @@ mswin_font_supports_unicode(HFONT hFont)
     return FALSE;
 }
 
+/* A successful CreateFontIndirect can still select a Latin-only
+   substitute. Check the actual face, including explicit choices from
+   older nethackrc templates, before using it for Korean. */
+static BOOL
+has_hangul(HDC dc, HFONT font)
+{
+    WORD glyph;
+    HGDIOBJ old;
+    DWORD count;
+
+    if (!font || !(old = SelectObject(dc, font)))
+        return FALSE;
+    count = GetGlyphIndicesW(dc, L"\xD55C", 1, &glyph,
+                             GGI_MARK_NONEXISTING_GLYPHS);
+    SelectObject(dc, old);
+    return count == 1 && glyph != 0xffff && glyph != 0;
+}
+
+static HFONT
+korean_font(HDC dc, LOGFONT lf, BOOL fixed)
+{
+    static const char *const faces[] = {
+        "GulimChe", "Noto Sans Mono CJK KR", "Malgun Gothic",
+        "Noto Sans CJK KR", "Noto Sans KR", "NanumGothic"
+    };
+    int i;
+
+    lf.lfCharSet = DEFAULT_CHARSET;
+    lf.lfPitchAndFamily = DEFAULT_PITCH;
+    lf.lfWidth = 0;
+    for (i = fixed ? 0 : 2; i < SIZE(faces); ++i) {
+        HFONT candidate;
+        NH_A2W(faces[i], lf.lfFaceName, LF_FACESIZE);
+        candidate = CreateFontIndirect(&lf);
+        if (has_hangul(dc, candidate))
+            return candidate;
+        if (candidate)
+            DeleteObject(candidate);
+    }
+    return NULL;
+}
+
+/* Dialog resources request Malgun Gothic, which may not be installed.
+   Keep the dialog's original size instead of using the game menu size. */
+static HFONT dialog_font;
+
+static void __cdecl
+free_dialog_font(void)
+{
+    DeleteObject(dialog_font);
+}
+
+void
+mswin_dialog_font(HWND dialog)
+{
+    HWND child;
+    HFONT original;
+    LOGFONT lf;
+    HDC dc;
+
+    if (!is_korean_locale())
+        return;
+    child = GetWindow(dialog, GW_CHILD);
+    if (!child)
+        return;
+    original = (HFONT) SendMessage(child, WM_GETFONT, 0, 0);
+    dc = GetDC(dialog);
+    if (!dialog_font && GetObject(original, sizeof lf, &lf)
+        && !has_hangul(dc, original)) {
+        dialog_font = korean_font(dc, lf, FALSE);
+        if (dialog_font)
+            atexit(free_dialog_font);
+    }
+    ReleaseDC(dialog, dc);
+    if (dialog_font)
+        for (; child; child = GetWindow(child, GW_HWNDNEXT))
+            SendMessage(child, WM_SETFONT, (WPARAM) dialog_font, FALSE);
+}
+
 /* create font based on window type, character attributes and
    window device context */
 cached_font *
@@ -190,14 +269,15 @@ mswin_get_font(int win_type, int attr, HDC hdc, BOOL replace)
         break;
     }
 
-    /* Keep explicit font choices. Otherwise request a Hangul-capable
-       face, with a fixed-cell preference for preformatted text. */
-    if (is_korean_locale() && !lgfnt.lfFaceName[0]) {
-        lgfnt.lfCharSet = HANGUL_CHARSET;
-        NH_A2W(win_type == NHW_TEXT ? "GulimChe" : "Malgun Gothic",
-               lgfnt.lfFaceName, LF_FACESIZE);
-    }
     fnt = CreateFontIndirect(&lgfnt);
+    if (is_korean_locale() && (!lgfnt.lfFaceName[0] || !has_hangul(hdc, fnt))) {
+        HFONT fallback = korean_font(hdc, lgfnt, win_type == NHW_TEXT);
+        if (fallback) {
+            if (fnt)
+                DeleteObject(fnt);
+            fnt = fallback;
+        }
+    }
 
     /* add font to the table */
     if (font_index == font_table_size) {

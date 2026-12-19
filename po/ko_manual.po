@@ -12601,7 +12601,7 @@ msgstr ", %3$d개 마디 중 %1$d%2$s"
 #: ../src/insight.c:2469
 #, c-format
 msgid ", %ld failed wish%s"
-msgstr ", 실패한 소원 %1$ld회%2$.0s"
+msgstr " (실패 %1$ld회)%2$.0s"
 
 #: ../src/pager.c:131
 #, c-format
@@ -14890,7 +14890,7 @@ msgstr "%s{을/를} 압축 해제할 수 없다."
 
 #: ../src/options.c:9115
 msgid "Cancel menu without making any choice(s)"
-msgstr "선택 없이 메뉴 취소"
+msgstr "선택을 취소하고 메뉴 닫기"
 
 #: ../src/apply.c:1373
 msgid "Candelabrum with candles but no fuel?"
@@ -16163,7 +16163,7 @@ msgstr "물건의 이름을 입력하세요, 예: \"괴물 탐지의 물약\","
 
 #: ../src/allmain.c:579
 msgid "Entering the tutorial."
-msgstr "튜토리얼에 진입합니다."
+msgstr "튜토리얼을 시작합니다."
 
 #: ../src/do_name.c:1642
 msgid "Equal Rites"
@@ -17530,7 +17530,7 @@ msgstr "바보! 스스로를 쐈다!"
 
 #: ../src/options.c:9113
 msgid "If not on last page, advance one page;"
-msgstr "마지막 페이지가 아니면 다음 페이지로"
+msgstr "마지막 페이지가 아니면 다음 페이지로 이동"
 
 #: ../src/read.c:265
 msgid "If we weren't meant to eat animals, why are they made out of meat?"
@@ -21059,7 +21059,7 @@ msgstr "강조 표시할 항목을 선택하세요:"
 
 #: ../src/options.c:320
 msgid "Select all items in entire menu"
-msgstr "전체 메뉴의 모든 항목 선택"
+msgstr "메뉴 전체 선택"
 
 #: ../src/options.c:326
 msgid "Select all items on current page"
@@ -22058,7 +22058,7 @@ msgstr "검색에서 돌아가기"
 
 #: ../src/end.c:96
 msgid "Switch from the tutorial back to regular play?"
-msgstr "튜토리얼에서 일반 게임으로 전환하시겠습니까?"
+msgstr "튜토리얼을 마치고 일반 게임으로 돌아가시겠습니까?"
 
 #: ../src/cmd.c:588
 #, c-format
@@ -24284,7 +24284,7 @@ msgstr "보이지 않는 학자들"
 
 #: ../src/options.c:324
 msgid "Unselect all items in entire menu"
-msgstr "전체 메뉴의 모든 항목 선택 해제"
+msgstr "메뉴 전체 선택 해제"
 
 #: ../src/options.c:330
 msgid "Unselect all items on current page"
@@ -29991,12 +29991,12 @@ msgstr "획득 시도"
 # [조합] insight.c #conduct — 소원 시도(성공·실패 포함; 예전 "used"에서 변경)
 #: ../src/insight.c:2445
 msgid "attempted no wishes"
-msgstr "소원을 시도한 적이 없다"
+msgstr "소원을 한 번도 빌지 않았다"
 
 #: ../src/insight.c:2447
 #, c-format
 msgid "attempted %ld wish%s"
-msgstr "소원을 %1$ld회 시도했다%2$.0s"
+msgstr "소원을 %1$ld번 빌었다%2$.0s"
 
 #: ../src/trap.c:5149
 msgid "attempted teleport spell fails."
@@ -57370,7 +57370,7 @@ msgstr "아무것도 들고 있지 않다."
 
 #: ../src/options.c:9114
 msgid "when on last page, treat like Return"
-msgstr "마지막 페이지면 Return처럼 동작"
+msgstr "마지막 페이지에서는 Return과 동일"
 
 #: ../src/weapon.c:1369
 msgid "when you're more experienced"
@@ -63947,7 +63947,7 @@ msgstr "손으로 더듬어 보니 "
 
 #: ../src/nhlua.c:1840
 msgid "Note that your AC changed because your armor has been removed for the tutorial."
-msgstr "튜토리얼을 위해 방어구를 벗어서 방어도(AC)가 달라졌습니다."
+msgstr "튜토리얼을 시작하면서 방어구를 벗었기 때문에 방어도(AC)가 달라졌습니다."
 
 #: ../src/options.c:9284
 msgid "Search"
@@ -63955,4 +63955,4 @@ msgstr "검색"
 
 #: ../src/options.c:9286
 msgid "Enter a target string and invert all matching entries"
-msgstr "검색어가 들어 있는 항목의 선택 상태를 반전합니다."
+msgstr "검색어와 일치하는 모든 항목의 선택 상태 반전"

@@ -108,7 +108,7 @@ des.trap({ type = "magic portal", coord = { 4,4 }, seen = true });
 
 --
 
-des.engraving({ coord = { 5,9 }, type = "engrave", text = "이 문은 잠겨 있습니다. '" .. tut_key("kick") .. "'로 발로 차세요", degrade = false });
+des.engraving({ coord = { 5,9 }, type = "engrave", text = "문이 잠겨 있습니다. '" .. tut_key("kick") .. "' 키를 눌러 문을 걷어차세요", degrade = false });
 des.door({ coord = { 5,10 }, state = "locked" });
 
 -- by default, kick is the first command that can be a ctrl-key combo
@@ -184,7 +184,7 @@ des.engraving({ coord = { 27,9 }, type = "engrave", text = "'" .. tut_key("takeo
 --
 
 des.object({ class = "?", id = "remove curse", buc = "blessed", coord = {23,11} })
-des.engraving({ coord = { 22,11 }, type = "engrave", text = "같은 종류의 아이템도 판마다 설명이 달라질 수 있습니다", degrade = false });
+des.engraving({ coord = { 22,11 }, type = "engrave", text = "일부 아이템은 게임을 새로 시작할 때마다 겉모습이 달라집니다", degrade = false });
 des.engraving({ coord = { 23,11 }, type = "engrave", text = "스크롤을 주워 '" .. tut_key("read") .. "'로 읽은 뒤 갑옷을 다시 벗어 보세요", degrade = false });
 
 --
@@ -205,8 +205,8 @@ des.object({ coord = {14, 6}, id = "boulder" });
 des.door({ coord = { 20,3 }, state = percent(50) and "open" or "closed" });
 
 des.engraving({ coord = { 21,3 }, type = "engrave", text = "짐이 무거우면 느려집니다", degrade = false });
-des.engraving({ coord = { 22,3 }, type = "engrave", text = "'" .. tut_key("drop") .. "'로 아이템을 버리세요", degrade = false });
-des.engraving({ coord = { 22,4 }, type = "engrave", text = "슬롯 글자 앞에 숫자를 붙이면 일부만 버릴 수 있습니다", degrade = false });
+des.engraving({ coord = { 22,3 }, type = "engrave", text = "'" .. tut_key("drop") .. "'로 아이템을 내려놓으세요", degrade = false });
+des.engraving({ coord = { 22,4 }, type = "engrave", text = "아이템 문자 앞에 수량을 입력하면 그만큼만 내려놓습니다", degrade = false });
 
 --
 
@@ -220,13 +220,13 @@ des.trap({ type = "magic portal", coord = { 21,1 }, seen = true });
 
 des.monster({ id = "wolf", coord = { 29,2 }, peaceful = 0, waiting = true, countbirth = false });
 
-des.engraving({ coord = { 37,4 }, type = "engrave", text = "돌멩이 같은 탄은 맞는 발사기로 쏘면 더 효과적입니다", degrade = false });
+des.engraving({ coord = { 37,4 }, type = "engrave", text = "돌멩이는 손으로 던질 때보다 투석기로 쏠 때 더 효과적입니다", degrade = false });
 
 des.object({ coord = { 37,3 }, id = "sling", buc = "not-cursed", spe = 9 });
-des.engraving({ coord = { 37,3 }, type = "engrave", text = "새총을 장착하세요", degrade = false });
-des.engraving({ coord = { 36,1 }, type = "engrave", text = "'" .. tut_key("fire") .. "'로 장착한 발사기에서 발사하세요", degrade = false });
+des.engraving({ coord = { 37,3 }, type = "engrave", text = "투석기를 손에 드세요", degrade = false });
+des.engraving({ coord = { 36,1 }, type = "engrave", text = "'" .. tut_key("fire") .. "'로 준비한 탄환을 쏘세요", degrade = false });
 
-des.engraving({ coord = { 35,4 }, type = "engrave", text = "쏠 탄은 원거리 공격으로 준비합니다. '" .. tut_key("quiver") .. "'로 준비하세요", degrade = false });
+des.engraving({ coord = { 35,4 }, type = "engrave", text = "'" .. tut_key("quiver") .. "'로 원거리 공격에 쓸 탄환을 준비하세요", degrade = false });
 
 des.engraving({ coord = { 33,4 }, type = "engrave", text = "'" .. tut_key("wait") .. "'로 한 턴 대기하세요", degrade = false });
 
@@ -235,7 +235,7 @@ des.engraving({ coord = { 33,4 }, type = "engrave", text = "'" .. tut_key("wait"
 
 des.door({ coord = { 38,6 }, state = "closed" });
 
-des.engraving({ coord = { 39,6 }, type = "engrave", text = "'" .. tut_key("loot") .. "'로 상자를 열어보세요", degrade = false });
+des.engraving({ coord = { 39,6 }, type = "engrave", text = "'" .. tut_key("loot") .. "'로 상자 안을 살펴보세요", degrade = false });
 
 des.object({ coord = { 41,6 }, id = "large box", broken = true, trapped = false,
              contents = function(obj)
@@ -261,7 +261,7 @@ des.trap({ type = "magic portal", coord = { 27,14 }, seen = true });
 
 --
 
-des.engraving({ coord = { 48,1 }, type = "burn", text = "'" .. tut_key("eat") .. "'로 먹을 수 있는 것을 먹으세요", degrade = false });
+des.engraving({ coord = { 48,1 }, type = "burn", text = "'" .. tut_key("eat") .. "'로 음식을 먹으세요", degrade = false });
 
 des.object({ coord = { 50,3 }, id = "apple", buc = "not-cursed"  });
 des.object({ coord = { 50,3 }, id = "candy bar", buc = "not-cursed"  });
@@ -272,7 +272,7 @@ des.object({ coord = { 50,3 }, id = "corpse", montype = "lichen", buc = "not-cur
 
 des.door({ coord = { 46,11 }, state = "closed" });
 
-des.engraving({ coord = { 43,11 }, type = "burn", text = "'" .. tut_key("twoweapon") .. "'로 쌍수 전투를 하세요", degrade = false });
+des.engraving({ coord = { 43,11 }, type = "burn", text = "'" .. tut_key("twoweapon") .. "'로 양손에 무기를 하나씩 들고 싸우세요", degrade = false });
 des.object({ coord = { 43,13 }, id = "knife", buc = "uncursed" });
 des.object({ coord = { 43,14 }, id = "dagger", buc = "blessed" });
 
@@ -286,7 +286,7 @@ des.object({ coord = { 48,7 }, id = "ring of levitation", buc = "not-cursed" });
 
 des.engraving({ coord = { 48,10 }, type = "burn", text = "'" .. tut_key("puton") .. "'로 반지나 부적을 착용하세요", degrade = false });
 
-des.engraving({ coord = { 48,16 }, type = "burn", text = "'" .. tut_key("remove") .. "'로 반지나 부적을 벗으세요", degrade = false });
+des.engraving({ coord = { 48,16 }, type = "burn", text = "'" .. tut_key("remove") .. "'로 반지나 부적을 빼세요", degrade = false });
 
 des.door({ coord = { 50,16 }, state = "closed" });
 
@@ -309,7 +309,8 @@ des.trap({ type = "magic portal", coord = { 66,2 }, seen = true });
 
 -- squeezing through small gaps
 
-des.engraving({ coord = { 69,12 }, type = "burn", text = "지나가기 어렵다면 짐이 너무 많은지 확인해 보세요", degrade = false });
+des.engraving({ coord = { 69,12 }, type = "burn", text = "통과할 수 없다면 짐을 줄여 보세요", degrade = false });
+des.engraving({ coord = { 70,13 }, type = "burn", text = "'" .. tut_key("droptype") .. "'로 여러 아이템을 한꺼번에 내려놓을 수 있습니다", degrade = false });
 
 -- try to squeeze over boulders, find a trap door
 
@@ -325,7 +326,7 @@ if (u.uenmax < 5) then
    -- TODO: make sure hero has enough Pw to cast the spell (5 pw) instead?
    -- TODO: this test is done at level creation. hero may have gained a level since then.
    -- TODO: ensure the first cast of this spell succeeds?
-   des.engraving({ coord = { 60,2 }, type = "engrave", text = "주문을 시전할 마나가 부족합니다.", degrade = false });
+   des.engraving({ coord = { 60,2 }, type = "engrave", text = "주문을 시전할 마력이 부족합니다.", degrade = false });
 end
 des.engraving({ coord = { 59,2 }, type = "engrave", text = "'" .. tut_key("showspells") .. "'로 알고 있는 주문을 확인하세요", degrade = false });
 des.engraving({ coord = { 57,2 }, type = "engrave", text = "'" .. tut_key("pickup") .. "'로 마법책을 주우세요", degrade = false });

@@ -6359,7 +6359,7 @@ wish_history_menu(char *buf)
         }
     }
 
-    end_menu(win, "Wish what?");
+    end_menu(win, _("Wish what?"));
     npick = select_menu(win, PICK_ONE, &picks);
     destroy_nhwindow(win);
     if (npick > 0) {

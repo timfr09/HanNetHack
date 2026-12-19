@@ -1,4 +1,4 @@
-# NetHack 5.0  engrave.txt.ko       $NHDT-Branch: NetHack-5.0 $
+# $NHDT-Header: NetHack 5.0 engrave.txt.ko 2026/06/20_22:55:28 NetHack-5.0:1.9 $
 # Copyright (c) 2015 by Pasi Kallinen
 # NetHack may be freely redistributed.  See license for details.
 # Korean translation of random engravings on the floor

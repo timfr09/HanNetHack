@@ -18,6 +18,11 @@ firmware console.
 Play
 ----
 Launch the Homebrew Loader and start NetHack3ds.
+For Korean text, keep hangul.bin and HANGUL-LICENSE.txt in the nethack
+folder. In the # command menu press X to search with the system keyboard.
+Korean text input depends on the keyboard available on your system.
+The D-pad and A select translated commands without typing.
+
 
 The bottom screen is the control surface: the libctru console shows
 messages and menus, the D-pad walks (hjkl), L+pad runs, R+pad travels,

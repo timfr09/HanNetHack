@@ -14,6 +14,12 @@ Interim option: fancypantalons' NetHackDS (3.6.7, DS-mode homebrew) runs on
 a 3DS via TWiLightMenu++, but it is 3.6.7, not 5.0.
 
 ## Building from source
+Packaging requires Pillow 9.1+ and Noto Sans CJK (on Debian install
+`python3-pil fonts-noto-cjk`). On other hosts set `NOTO_CJK` to the
+regular NotoSansCJK TTC and `NOTO_LICENSE` to its copyright and OFL file.
+Keep `hangul.bin` and its license next to `nhdat` on the SD card. The
+labels use the shared gettext catalog in `po/ko_manual.po`.
+
 
 Install devkitPro with the `3ds-dev` group (devkitARM, libctru, 3dstools)
 and put `DEVKITPRO` and `DEVKITARM` in the environment (e.g.

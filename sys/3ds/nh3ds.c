@@ -45,6 +45,7 @@
  */
 
 #include "hack.h"       /* svp.plname, iflags, flags, NHW_*, ... */
+#include "ko_postpos.h"
 #include "func_tab.h"   /* extcmdlist, CMD_* flags (not in hack.h) */
 #include "dlb.h"        /* dlb_fopen: help/data.base live in nhdat */
 
@@ -204,7 +205,7 @@ static C2D_ImageTint nh3ds_tints_dim[16]; /* 30% brightness -- the
  * lines: the ^P (#prevmsg) browser shows the whole ring, the bottom
  * screen keeps showing the newest tail */
 #define NH3DS_NMSGS 200
-#define NH3DS_MSGLEN 128
+#define NH3DS_MSGLEN (4 * BOT_COLS + 1)
 static char nh3ds_msgs[NH3DS_NMSGS][NH3DS_MSGLEN];
 static int nh3ds_msg_head;      /* next free slot */
 static int nh3ds_msg_count;
@@ -217,9 +218,9 @@ static unsigned char nh3ds_wintype[NH3DS_MAXWINID]; /* NHW_* + 1, 0 = none */
 /* popup content buffer: the one MENU/TEXT window whose blocking display
  * we render on the bottom screen */
 #define NH3DS_POPLINES 80
-#define NH3DS_POPLINELEN 128
+#define NH3DS_POPLINELEN (2 * BUFSZ)
 /* display_file page budget: content rows that fit between the prompt
- * row and the "[A] continue" row of the bottom-screen popup */
+ * row and the _("[A] continue") row of the bottom-screen popup */
 #define NH3DS_PAGEROWS (BOT_ROWS - 3)
 static winid nh3ds_pop_win = -1;
 static char nh3ds_pop_lines[NH3DS_POPLINES][NH3DS_POPLINELEN];
@@ -236,7 +237,7 @@ struct nh3ds_menuitem {
     ANY_P id;
     char ch, gch;
     int attr, clr;
-    char str[96];
+    char str[BUFSZ];
     unsigned itemflags;
 };
 static struct nh3ds_menu {
@@ -247,7 +248,7 @@ static struct nh3ds_menu {
     int cursor;                  /* highlighted item (-1 = display only) */
     boolean trunc;               /* add_menu dropped items: say so */
     struct nh3ds_menuitem item[NH3DS_MAXMENU];
-    char prompt[128];
+    char prompt[BUFSZ];
 } nh3ds_menu;
 
 /* status bar state, fed by status_update; field labels are ours (the
@@ -265,24 +266,24 @@ static boolean nh3ds_st_dirty;
  * initblstats[] in src/botl.c */
 static const char *const nh3ds_st_initfmt[MAXBLSTATS] = {
     "%s",       /* BL_TITLE (role/rank) */
-    " St:%s",   /* BL_STR */
-    " Dx:%s",   /* BL_DX */
-    " Co:%s",   /* BL_CO */
-    " In:%s",   /* BL_IN */
-    " Wi:%s",   /* BL_WI */
-    " Ch:%s",   /* BL_CH */
+    N_(" St:%s"),   /* BL_STR */
+    N_(" Dx:%s"),   /* BL_DX */
+    N_(" Co:%s"),   /* BL_CO */
+    N_(" In:%s"),   /* BL_IN */
+    N_(" Wi:%s"),   /* BL_WI */
+    N_(" Ch:%s"),   /* BL_CH */
     " %s",      /* BL_ALIGN (value: "Chaotic") */
-    " S:%s",    /* BL_SCORE */
+    N_(" S:%s"),    /* BL_SCORE */
     " %s",      /* BL_CAP (value: "Burdened") */
     " %s",      /* BL_GOLD (value: "$:0", already labelled) */
-    " Pw:%s",   /* BL_ENE */
+    N_(" Pw:%s"),   /* BL_ENE */
     "(%s)",     /* BL_ENEMAX (follows Pw) */
-    " Xp:%s",   /* BL_XP */
-    " AC:%s",   /* BL_AC */
-    " HD:%s",   /* BL_HD */
-    " T:%s",    /* BL_TIME */
+    N_(" Xp:%s"),   /* BL_XP */
+    N_(" AC:%s"),   /* BL_AC */
+    N_(" HD:%s"),   /* BL_HD */
+    N_(" T:%s"),    /* BL_TIME */
     " %s",      /* BL_HUNGER (value: "Hungry") */
-    " HP:%s",   /* BL_HP */
+    N_(" HP:%s"),   /* BL_HP */
     "(%s)",     /* BL_HPMAX (follows HP) */
     "%s",       /* BL_LEVELDESC (value: "Dlvl:1") */
     "/%s",      /* BL_EXP (follows Xp) */
@@ -438,15 +439,184 @@ nh3ds_glyph(char chr, int clr, float px, float py, boolean dim)
                            1.0f, 1.0f);
 }
 
-/* a text run on the UI plane (screen depth): col/row in 8x8 cells */
+/* The system font varies by console region. The package supplies 16x8
+ * Hangul cells, stored in Unicode order at four bits per pixel. */
+#define KO_SYLLABLES 11172
+#define KO_GLYPHS (KO_SYLLABLES + 94)
+#define KO_PER_PAGE 8192
+static u8 ko_pixels[KO_GLYPHS][64];
+static C3D_Tex ko_page[2];
+static boolean ko_ready;
+
+static int
+ko_alpha(int idx, int pixel)
+{
+    u8 pair = ko_pixels[idx][pixel / 2];
+    return (pixel & 1) ? pair & 15 : pair >> 4;
+}
+
+static void
+ko_init(void)
+{
+    static const int offsets[] = { 0, 1, 4, 5, 16, 17, 20, 21 };
+    FILE *fp = fopen("hangul.bin", "rb");
+    int page, i, x, y;
+
+    if (!fp)
+        return;
+    i = fread(ko_pixels, sizeof ko_pixels, 1, fp);
+    fclose(fp);
+    if (!i)
+        return;
+    for (page = 0; page < 2; ++page) {
+        C3D_Tex *tex = &ko_page[page];
+        u16 *dst;
+
+        if (!C3D_TexInit(tex, 1024, page ? 512 : 1024, GPU_RGBA4)) {
+            if (page)
+                C3D_TexDelete(&ko_page[0]);
+            return;
+        }
+        dst = (u16 *) tex->data;
+        /* Each 16x8 cell occupies two adjacent Morton-order tiles. */
+        for (i = 0; i < KO_PER_PAGE && page * KO_PER_PAGE + i < KO_GLYPHS; ++i)
+            for (y = 0; y < 8; ++y)
+                for (x = 0; x < 16; ++x) {
+                    int pos = i * 128 + (x / 8) * 64
+                              + offsets[y] * 2 + offsets[x % 8];
+                    dst[pos] = 0xfff0 | ko_alpha(page * KO_PER_PAGE + i,
+                                                 y * 16 + x);
+                }
+        C3D_TexSetFilter(tex, GPU_NEAREST, GPU_NEAREST);
+        C3D_TexSetWrap(tex, GPU_CLAMP_TO_EDGE, GPU_CLAMP_TO_EDGE);
+        C3D_TexFlush(tex);
+    }
+    ko_ready = TRUE;
+}
+
+/* Read one display cell without depending on newlib's C locale. Never
+ * pass a partial UTF-8 sequence from a bounded game buffer to the decoder. */
+static int
+nh3ds_cell(const char **str, int *glyph)
+{
+    const char *p = *str;
+    int i, n = utf8_char_len((unsigned char) *p);
+    unsigned cp;
+
+    *glyph = '?';
+    *str = p + 1;
+    for (i = 1; i < n; ++i)
+        if ((p[i] & 0xc0) != 0x80)
+            return 1;
+    cp = utf8_to_codepoint(p, NULL);
+    *str = p + n;
+    if (cp >= 0xac00 && cp <= 0xd7a3)
+        *glyph = 256 + cp - 0xac00;
+    else if (cp >= 0x3131 && cp <= 0x318e)
+        *glyph = 256 + KO_SYLLABLES + cp - 0x3131;
+    else if (cp < 128)
+        *glyph = cp;
+    else if (cp == 0x2018 || cp == 0x2019)
+        *glyph = 39;
+    else if (cp == 0x201c || cp == 0x201d)
+        *glyph = '"';
+    else if (cp == 0x2013 || cp == 0x2014)
+        *glyph = '-';
+    else if (cp == 0x2026 || cp == 0xb7)
+        *glyph = '.';
+    if (*glyph >= 256 && !ko_ready)
+        *glyph = '?';
+    return *glyph >= 256 ? 2 : 1;
+}
+
+static int
+nh3ds_columns(const char *s)
+{
+    int width = 0, glyph;
+
+    while (*s)
+        width += nh3ds_cell(&s, &glyph);
+    return width;
+}
+
+static int
+nh3ds_wrap(const char *s, int cols)
+{
+    const char *p = s, *space = s;
+    int glyph;
+
+    while (*p) {
+        const char *start = p;
+        if (*p == ' ')
+            space = p;
+        cols -= nh3ds_cell(&p, &glyph);
+        if (cols < 0)
+            return (int) ((space > s ? space : start) - s);
+    }
+    return (int) (p - s);
+}
+
+/* The console owns the bottom screen (rotated, RGB565, single buffered).
+ * Draw both ASCII and Hangul here so byte offsets never move the cursor. */
+static void
+nh3ds_bottom(int col, int row, const char *s, int limit, u16 fg, u16 bg)
+{
+    u16 *fb = (u16 *) gfxGetFramebuffer(GFX_BOTTOM, GFX_LEFT, NULL, NULL);
+    int x, y, glyph;
+
+    if (row < 0 || row >= BOT_ROWS)
+        return;
+    while (*s) {
+        int width = nh3ds_cell(&s, &glyph);
+
+        if (col + width > BOT_COLS || width > limit)
+            break;
+        for (y = 0; y < 8; ++y)
+            for (x = 0; x < 8 * width; ++x) {
+                int a = width == 2 ? ko_alpha(glyph - 256, y * 16 + x)
+                        : (default_font_bin[glyph * 8 + y] & (128 >> x)) ? 15 : 0;
+                unsigned red = ((fg >> 11) * a + (bg >> 11) * (15 - a));
+                unsigned blue = ((fg & 31) * a + (bg & 31) * (15 - a));
+                unsigned green = ((fg & 0x7e0) * a + (bg & 0x7e0) * (15-a));
+                fb[(col * 8 + x) * 240 + 239 - row * 8 - y] =
+                    (red / 15 << 11) | (blue / 15) | ((green / 15) & 0x7e0);
+            }
+        limit -= width;
+        col += width;
+    }
+}
+
 static void
 nh3ds_text(int col, int row, const char *s, int clr)
 {
-    float px = (float) (col * 8);
-    float py = (float) (row * 8);
+    int glyph;
 
-    for (; *s; ++s, px += 8.0f)
-        nh3ds_glyph(*s, clr, px, py, FALSE);
+    while (*s) {
+        int width = nh3ds_cell(&s, &glyph);
+        if (col + width > TOP_COLS)
+            break;
+        if (width == 1) {
+            nh3ds_glyph((char) glyph, clr, col * 8, row * 8, FALSE);
+        } else {
+            int idx = glyph - 256, page = idx / KO_PER_PAGE;
+            int cell = idx % KO_PER_PAGE;
+            float height = page ? 512.0f : 1024.0f;
+            Tex3DS_SubTexture sub;
+            C2D_Image img;
+
+            sub.width = 16;
+            sub.height = 8;
+            sub.left = (cell % 64) / 64.0f;
+            sub.right = sub.left + 1.0f / 64.0f;
+            sub.top = 1.0f - (cell / 64) * 8 / height;
+            sub.bottom = sub.top - 8 / height;
+            img.tex = &ko_page[page];
+            img.subtex = &sub;
+            C2D_DrawImageAt(img, col * 8, row * 8, 0.5f,
+                            &nh3ds_tints[nh3ds_tintidx(clr)], 1.0f, 1.0f);
+        }
+        col += width;
+    }
 }
 
 /* is this glyph flat terrain that belongs on the floor plane? */
@@ -638,36 +808,17 @@ nh3ds_draw_messages(void)
 static void
 nh3ds_msg_add(const char *s)
 {
-    char buf[NH3DS_MSGLEN];
-    const char *p;
+    const char *p = s ? s : "";
 
-    if (!s)
-        s = "";
-    (void) strncpy(buf, s, NH3DS_MSGLEN - 1);
-    buf[NH3DS_MSGLEN - 1] = '\0';
-    p = buf;
     while (*p) {
-        char chunk[BOT_COLS + 1];
-        int len = (int) strlen(p);
-        const char *cut;
+        int len = nh3ds_wrap(p, BOT_COLS);
+        char *chunk = nh3ds_msgs[nh3ds_msg_head];
 
-        if (len <= BOT_COLS) {
-            cut = p + len;
-        } else {
-            cut = p + BOT_COLS; /* break at the last space in range */
-            while (cut > p && *cut != ' ')
-                --cut;
-            if (cut == p)       /* no space at all: hard break */
-                cut = p + BOT_COLS;
-        }
-        len = (int) (cut - p);
         memcpy(chunk, p, (size_t) len);
         chunk[len] = '\0';
-        p = cut;
+        p += len;
         while (*p == ' ')
             ++p;
-        strncpy(nh3ds_msgs[nh3ds_msg_head], chunk, NH3DS_MSGLEN - 1);
-        nh3ds_msgs[nh3ds_msg_head][NH3DS_MSGLEN - 1] = '\0';
         nh3ds_msg_head = (nh3ds_msg_head + 1) % NH3DS_NMSGS;
         if (nh3ds_msg_count < NH3DS_NMSGS)
             ++nh3ds_msg_count;
@@ -685,25 +836,26 @@ nh3ds_trim(char *s)
         s[--n] = '\0';
 }
 
-/* condition bits -> compact tags for the status line */static const struct {
+/* condition bits -> compact tags for the status line */
+static const struct {
     unsigned long mask;
     const char *tag;
 } nh3ds_cond[] = {
-    { BL_MASK_BAREH, "Bare" },       { BL_MASK_BLIND, "Blind" },
-    { BL_MASK_BUSY, "Busy" },        { BL_MASK_CONF, "Conf" },
-    { BL_MASK_DEAF, "Deaf" },        { BL_MASK_ELF_IRON, "ElfIron" },
-    { BL_MASK_FLY, "Fly" },          { BL_MASK_FOODPOIS, "FoodPois" },
-    { BL_MASK_GLOWHANDS, "Glow" },   { BL_MASK_GRAB, "Grab" },
-    { BL_MASK_HALLU, "Hallu" },      { BL_MASK_HELD, "Held" },
-    { BL_MASK_ICY, "Icy" },          { BL_MASK_INLAVA, "Lava" },
-    { BL_MASK_LEV, "Lev" },          { BL_MASK_PARLYZ, "Parlyz" },
-    { BL_MASK_RIDE, "Ride" },        { BL_MASK_SLEEPING, "Sleep" },
-    { BL_MASK_SLIME, "Slime" },      { BL_MASK_SLIPPERY, "Slip" },
-    { BL_MASK_STONE, "Stone" },      { BL_MASK_STRNGL, "Strngl" },
-    { BL_MASK_STUN, "Stun" },        { BL_MASK_SUBMERGED, "Subm" },
-    { BL_MASK_TERMILL, "TermIll" },  { BL_MASK_TETHERED, "Teth" },
-    { BL_MASK_TRAPPED, "Trap" },     { BL_MASK_UNCONSC, "Uncon" },
-    { BL_MASK_WOUNDEDL, "WoundedL" },{ BL_MASK_HOLDING, "Hold" },
+    { BL_MASK_BAREH, N_("Bare") },       { BL_MASK_BLIND, N_("Blind") },
+    { BL_MASK_BUSY, N_("Busy") },        { BL_MASK_CONF, N_("Conf") },
+    { BL_MASK_DEAF, N_("Deaf") },        { BL_MASK_ELF_IRON, N_("ElfIron") },
+    { BL_MASK_FLY, N_("Fly") },          { BL_MASK_FOODPOIS, N_("FoodPois") },
+    { BL_MASK_GLOWHANDS, N_("Glow") },   { BL_MASK_GRAB, N_("Grab") },
+    { BL_MASK_HALLU, N_("Hallu") },      { BL_MASK_HELD, N_("Held") },
+    { BL_MASK_ICY, N_("Icy") },          { BL_MASK_INLAVA, N_("Lava") },
+    { BL_MASK_LEV, N_("Lev") },          { BL_MASK_PARLYZ, N_("Parlyz") },
+    { BL_MASK_RIDE, N_("Ride") },        { BL_MASK_SLEEPING, N_("Sleep") },
+    { BL_MASK_SLIME, N_("Slime") },      { BL_MASK_SLIPPERY, N_("Slip") },
+    { BL_MASK_STONE, N_("Stone") },      { BL_MASK_STRNGL, N_("Strngl") },
+    { BL_MASK_STUN, N_("Stun") },        { BL_MASK_SUBMERGED, N_("Subm") },
+    { BL_MASK_TERMILL, N_("TermIll") },  { BL_MASK_TETHERED, N_("Teth") },
+    { BL_MASK_TRAPPED, N_("Trap") },     { BL_MASK_UNCONSC, N_("Uncon") },
+    { BL_MASK_WOUNDEDL, N_("WoundedL") },{ BL_MASK_HOLDING, N_("Hold") },
 };
 
 /* build one status row from an ordered list of fields; a field only
@@ -715,23 +867,23 @@ nh3ds_st_row(int row, const int *flds, int nflds, boolean use_cond)
 
     for (i = 0; i < nflds; ++i) {
         int fld = flds[i];
-        char seg[TOP_COLS + 1];
+        char seg[BUFSZ];
 
         if (fld < 0 || fld >= MAXBLSTATS || !nh3ds_st_active[fld])
             continue;
         if (!nh3ds_st_val[fld][0])
             continue; /* field disabled or not (yet) reported */
         if (nh3ds_st_fmt[fld][0])
-            (void) snprintf(seg, sizeof seg, nh3ds_st_fmt[fld],
+            (void) snprintf(seg, sizeof seg, _(nh3ds_st_fmt[fld]),
                             nh3ds_st_val[fld]);
         else
             (void) snprintf(seg, sizeof seg, "%s", nh3ds_st_val[fld]);
         if (!*seg || !strcmp(seg, " "))
             continue;
-        if (col + (int) strlen(seg) > TOP_COLS)
+        if (col + (int) nh3ds_columns(seg) > TOP_COLS)
             break;
         nh3ds_text(col, ST_ROW0 + row, seg, nh3ds_st_color[fld]);
-        col += (int) strlen(seg);
+        col += (int) nh3ds_columns(seg);
     }
     if (use_cond) {
         int k;
@@ -742,11 +894,11 @@ nh3ds_st_row(int row, const int *flds, int nflds, boolean use_cond)
 
             if ((nh3ds_st_cond & nh3ds_cond[k].mask) == 0L)
                 continue;
-            (void) snprintf(seg, sizeof seg, " %s", nh3ds_cond[k].tag);
-            if (col + (int) strlen(seg) > TOP_COLS)
+            (void) snprintf(seg, sizeof seg, " %s", _(nh3ds_cond[k].tag));
+            if (col + (int) nh3ds_columns(seg) > TOP_COLS)
                 break;
             nh3ds_text(col, ST_ROW0 + row, seg, 11 /* yellow */);
-            col += (int) strlen(seg);
+            col += (int) nh3ds_columns(seg);
         }
     }
 }
@@ -771,10 +923,10 @@ nh3ds_draw_status(void)
 }
 
 static const char *const nh3ds_legend[TOP_ROWS - LEG_ROW0] = {
-    "pad=hjkl 2=diag L+pad=run R+pad=travel",
-    "A=rest B=inv X=grab Y=search L=shift",
-    "START=save SEL=help hold=opts touch=btns",
-    "k:keys = full keyboard digits ^cmds",
+    N_("pad=hjkl 2=diag L+pad=run R+pad=travel"),
+    N_("A=rest B=inv X=grab Y=search L=shift"),
+    N_("START=save SEL=help hold=opts touch=btns"),
+    N_("k:keys = full keyboard digits ^cmds"),
 };
 
 static void
@@ -783,7 +935,7 @@ nh3ds_draw_legend(void)
     int i;
 
     for (i = 0; i < TOP_ROWS - LEG_ROW0; ++i)
-        nh3ds_text(0, LEG_ROW0 + i, nh3ds_legend[i], -1);
+        nh3ds_text(0, LEG_ROW0 + i, _(nh3ds_legend[i]), -1);
 }
 
 /* ----------------------------------------------------------------------*/
@@ -799,7 +951,7 @@ static struct {
     int idx[NH3DS_EXTMAX];   /* all available commands */
     int match[NH3DS_EXTMAX]; /* visible after the prefix filter */
     int n, nm, mtop, cursor, flen;
-    char filter[24];
+    char filter[64];
 } nh3ds_ext;
 
 /* buffered menu on the top screen (rows: 0 prompt, 1..26 items,
@@ -808,7 +960,7 @@ static void
 nh3ds_draw_menu(void)
 {
     int rows = 26, row, i, top = nh3ds_menu.top;
-    char line[128];
+    char line[BUFSZ + 8];
 
     nh3ds_text(0, 0, nh3ds_menu.prompt, 15);
     for (row = 0, i = top; i < nh3ds_menu.n && row < rows; ++i, ++row) {
@@ -828,31 +980,33 @@ nh3ds_draw_menu(void)
         nh3ds_text(0, row + 1, line, nh3ds_menu_selectable(i) ? -1 : 14);
     }
     if (nh3ds_menu.trunc)
-        nh3ds_text(0, TOP_ROWS - 3, "(list truncated)", 1);
-    nh3ds_text(0, TOP_ROWS - 2, "pad=move A=ok B=cancel letter=select", 6);
+        nh3ds_text(0, TOP_ROWS - 3, _("(list truncated)"), 1);
+    nh3ds_text(0, TOP_ROWS - 2, _("pad=move A=ok B=cancel letter=select"), 6);
 }
 
 /* ext-command list (rows: 0 "#filter_", 1..26 matches, 28 footer) */
 static void
 nh3ds_draw_ext(void)
 {
-    char line[64];
+    char line[BUFSZ];
     int i;
 
-    (void) snprintf(line, sizeof line, "#%.22s_", nh3ds_ext.filter);
+    (void) snprintf(line, sizeof line, "#%s_", nh3ds_ext.filter);
     nh3ds_text(0, 0, line, 15);
     for (i = nh3ds_ext.mtop; i < nh3ds_ext.nm && i < nh3ds_ext.mtop + 26;
          ++i) {
         const struct ext_func_tab *ef = &extcmdlist[nh3ds_ext.match[i]];
 
-        (void) snprintf(line, sizeof line, "%s%-14.14s %.32s",
+        const char *label = C_("extcmd", ef->ef_txt);
+
+        (void) snprintf(line, sizeof line, "%s%s  %s",
                         (i == nh3ds_ext.cursor) ? "> " : "  ", ef->ef_txt,
-                        ef->ef_desc ? ef->ef_desc : "");
+                        strcmp(label, ef->ef_txt) ? label : "");
         nh3ds_text(0, i - nh3ds_ext.mtop + 1, line, -1);
     }
     if (!nh3ds_ext.nm)
-        nh3ds_text(0, 1, "  (no matching command)", 1);
-    nh3ds_text(0, TOP_ROWS - 2, "A=do B=bsp START=cancel pad=move", 6);
+        nh3ds_text(0, 1, _("  (no matching command)"), 1);
+    nh3ds_text(0, TOP_ROWS - 2, _("A=do B=bsp X=type START=cancel pad=move"), 6);
 }
 
 /* front-end options: physical-button -> game-key remapping */
@@ -873,16 +1027,16 @@ static void nh3ds_options_menu(void); /* defined with the input code */
 /* the palette a button can be mapped to (curated game keys; the
  * d-pad, L/R and START are fixed: movement, run/travel and save) */
 static const struct { char key; const char *desc; } nh3ds_keypal[] = {
-    { '.', "rest" },       { 'i', "inventory" },  { ',', "pick up" },
-    { 's', "search" },     { '?', "help" },       { 'o', "open" },
-    { 'c', "close" },      { 'q', "quaff" },      { 'e', "eat" },
-    { 'w', "wield" },      { 'W', "wear" },       { 'T', "take off" },
-    { 'R', "remove" },     { 'd', "drop" },       { 'r', "read" },
-    { 'z', "zap" },        { 'Z', "cast spell" }, { 't', "throw" },
-    { 'f', "fire" },       { 'a', "apply" },      { '#', "loot" },
-    { 'C', "call" },       { '*', "equip" },      { ';', "look" },
-    { '>', "descend" },    { '<', "ascend" },     { 'm', "sneak" },
-    { 'S', "save" },
+    { '.', NC_("3ds_key", "rest") },       { 'i', NC_("3ds_key", "inventory") },  { ',', NC_("3ds_key", "pick up") },
+    { 's', NC_("3ds_key", "search") },     { '?', NC_("3ds_key", "help") },       { 'o', NC_("3ds_key", "open") },
+    { 'c', NC_("3ds_key", "close") },      { 'q', NC_("3ds_key", "quaff") },      { 'e', NC_("3ds_key", "eat") },
+    { 'w', NC_("3ds_key", "wield") },      { 'W', NC_("3ds_key", "wear") },       { 'T', NC_("3ds_key", "take off") },
+    { 'R', NC_("3ds_key", "remove") },     { 'd', NC_("3ds_key", "drop") },       { 'r', NC_("3ds_key", "read") },
+    { 'z', NC_("3ds_key", "zap") },        { 'Z', NC_("3ds_key", "cast spell") }, { 't', NC_("3ds_key", "throw") },
+    { 'f', NC_("3ds_key", "fire") },       { 'a', NC_("3ds_key", "apply") },      { '#', NC_("3ds_key", "loot") },
+    { 'C', NC_("3ds_key", "call") },       { '*', NC_("3ds_key", "equip") },      { ';', NC_("3ds_key", "look") },
+    { '>', NC_("3ds_key", "descend") },    { '<', NC_("3ds_key", "ascend") },     { 'm', NC_("3ds_key", "sneak") },
+    { 'S', NC_("3ds_key", "save") },
 };
 #define NH3DS_NPAL ((int) (sizeof nh3ds_keypal / sizeof nh3ds_keypal[0]))
 
@@ -893,7 +1047,7 @@ nh3ds_keydesc(char c)
 
     for (i = 0; i < NH3DS_NPAL; ++i)
         if (nh3ds_keypal[i].key == c)
-            return nh3ds_keypal[i].desc;
+            return C_("3ds_key", nh3ds_keypal[i].desc);
     return "";
 }
 
@@ -911,13 +1065,13 @@ nh3ds_msg_at(int i)
 static void
 nh3ds_draw_prevmsg(void)
 {
-    char line[TOP_COLS + 1];
+    char line[BUFSZ];
     int row, i, last;
 
     last = nh3ds_pmsg_top + 26;
     if (last > nh3ds_msg_count)
         last = nh3ds_msg_count;
-    (void) snprintf(line, sizeof line, "message history %d-%d of %d",
+    (void) snprintf(line, sizeof line, _("message history %d-%d of %d"),
                     nh3ds_pmsg_top + 1, last, nh3ds_msg_count);
     nh3ds_text(0, 0, line, 15);
     for (row = 0; row < 26; ++row) {
@@ -926,16 +1080,16 @@ nh3ds_draw_prevmsg(void)
             break;
         nh3ds_text(0, row + 1, nh3ds_msg_at(i), -1);
     }
-    nh3ds_text(0, TOP_ROWS - 2, "pad=scroll A/B=back", 6);
+    nh3ds_text(0, TOP_ROWS - 2, _("pad=scroll A/B=back"), 6);
 }
 
 static void
 nh3ds_draw_opts(void)
 {
-    char line[TOP_COLS + 1];
+    char line[BUFSZ];
     int b;
 
-    nh3ds_text(0, 0, "3DS front-end options", 15);
+    nh3ds_text(0, 0, _("3DS front-end options"), 15);
     for (b = 0; b < NH3DS_NBTNS; ++b) {
         (void) snprintf(line, sizeof line, "%s%-6s  '%c'  %s",
                         (b == nh3ds_opt_cursor) ? "> " : "  ",
@@ -943,22 +1097,22 @@ nh3ds_draw_opts(void)
                         nh3ds_keydesc(nh3ds_btnmap[b]));
         nh3ds_text(0, b + 1, line, -1);
     }
-    nh3ds_text(0, TOP_ROWS - 4, "pad=select A/X=change", 6);
-    nh3ds_text(0, TOP_ROWS - 3, "START=default B=save+exit", 6);
-    nh3ds_text(0, TOP_ROWS - 2, "kept in nh3ds.cfg", 6);
+    nh3ds_text(0, TOP_ROWS - 4, _("pad=select A/X=change"), 6);
+    nh3ds_text(0, TOP_ROWS - 3, _("START=default B=save+exit"), 6);
+    nh3ds_text(0, TOP_ROWS - 2, _("kept in nh3ds.cfg"), 6);
 }
 
 /* hold-on-exit lines, written over the (frozen) game view */
 static void
 nh3ds_draw_exit(void)
 {
-    char line[TOP_COLS + 1];
+    char line[BUFSZ];
 
     if (nh3ds_lastwords[0]) {
-        (void) snprintf(line, sizeof line, "%.50s", nh3ds_lastwords);
+        (void) snprintf(line, sizeof line, "%s", nh3ds_lastwords);
         nh3ds_text(0, 26, line, 1);
     }
-    nh3ds_text(0, 28, "exit -- press START to return to the launcher", 6);
+    nh3ds_text(0, 28, _("exit -- press START to return to the launcher"), 6);
 }
 
 static void
@@ -1078,29 +1232,19 @@ nh3ds_draw_popup(void)
     nh3ds_scr();
     printf("\x1b[2J\x1b[0m");
     if (nh3ds_pop_prompt[0]) {
-        printf("\x1b[1;1H\x1b[37;1m%-40.40s", nh3ds_pop_prompt);
+        nh3ds_bottom(0, 0, nh3ds_pop_prompt, BOT_COLS, 0xffff, 0);
         row = 1;
     }
-    for (i = 0; i < nh3ds_pop_n && row < BOT_ROWS - 1; ++i) {
+    for (i = 0; i < nh3ds_pop_n && row < BOT_ROWS - 2; ++i) {
         const char *s = nh3ds_pop_lines[i];
 
-        while (*s && row < BOT_ROWS - 1) {
+        while (*s && row < BOT_ROWS - 2) {
+            int n = nh3ds_wrap(s, BOT_COLS);
             char chunk[NH3DS_POPLINELEN];
-            int n = 0;
 
-            while (s[n] && n < BOT_COLS)
-                ++n;
-            if (s[n]) { /* wrap at the last space within the chunk */
-                int j = n;
-
-                while (j > 0 && s[j] != ' ')
-                    --j;
-                if (j > 0)
-                    n = j;
-            }
-            (void) memcpy(chunk, s, (size_t) n);
+            memcpy(chunk, s, n);
             chunk[n] = '\0';
-            printf("\x1b[%d;1H\x1b[0m%-40.40s", row + 2, chunk);
+            nh3ds_bottom(0, row, chunk, BOT_COLS, 0xffff, 0);
             ++row;
             s += n;
             while (*s == ' ')
@@ -1108,9 +1252,8 @@ nh3ds_draw_popup(void)
         }
     }
     if (nh3ds_pop_trunc)
-        printf("\x1b[%d;1H\x1b[0m%-40.40s", BOT_ROWS - 1,
-               "(list truncated)");
-    printf("\x1b[%d;1H\x1b[0m%-40.40s", BOT_ROWS, "[A] continue");
+        nh3ds_bottom(0, BOT_ROWS - 2, _("(list truncated)"), BOT_COLS, 0xffff, 0);
+    nh3ds_bottom(0, BOT_ROWS - 1, _("[A] continue"), BOT_COLS, 0xffff, 0);
 }
 
 /* the touch letter-keyboard overlay is open (it owns the taps) */
@@ -1133,8 +1276,8 @@ nh3ds_draw_bot_msgs(void)
     oldest = (nh3ds_msg_head - nh3ds_msg_count + NH3DS_NMSGS) % NH3DS_NMSGS;
     oldest = (oldest + nh3ds_msg_count - n) % NH3DS_NMSGS;
     for (i = 0; i < n; ++i)
-        printf("\x1b[%d;1H\x1b[0m%-40.40s", i + 1,
-               nh3ds_msgs[(oldest + i) % NH3DS_NMSGS]);
+        nh3ds_bottom(0, i, nh3ds_msgs[(oldest + i) % NH3DS_NMSGS],
+                     BOT_COLS, 0xffff, 0);
     nh3ds_bot_buttons();
 }
 
@@ -1224,18 +1367,8 @@ nh3ds_wrap_rows(const char *s)
     int rows = 0;
 
     while (*s) {
-        int n = 0;
+        int n = nh3ds_wrap(s, BOT_COLS);
 
-        while (s[n] && n < BOT_COLS)
-            ++n;
-        if (s[n]) { /* wrap at the last space within the chunk */
-            int j = n;
-
-            while (j > 0 && s[j] != ' ')
-                --j;
-            if (j > 0)
-                n = j;
-        }
         ++rows;
         s += n;
         while (*s == ' ')
@@ -1260,7 +1393,7 @@ nh3ds_display_file(const char *fname, boolean complain)
     fp = dlb_fopen(fname, "r");
     if (!fp) {
         if (complain)
-            pline("Cannot open %s.", fname);
+            pline(_("Cannot open %s."), fname);
         return;
     }
     nh3ds_keys_open = FALSE; /* the popup owns the bottom now */
@@ -1358,22 +1491,22 @@ nh3ds_tap(int *tcol, int *trow)
 #define NH3DS_VKEY_KEYS 0x100   /* sentinel: open the keys overlay */
 struct nh3ds_verb {
     int key;
-    const char label[9];
+    const char *label;
     const char *pre;            /* ext-menu prefill, or 0 */
 };
 static const struct nh3ds_verb nh3ds_verbs[] = {
-    { 'a', "a:apply ", 0 }, { 'o', "o:open  ", 0 }, { 'c', "c:close ", 0 },
-    { 0x04, "^D:kick ", 0 }, { 'q', "q:quaff ", 0 },
-    { 'z', "z:zap   ", 0 }, { 'Z', "Z:spell ", 0 }, { 'e', "e:eat   ", 0 },
-    { 'r', "r:read  ", 0 }, { 'w', "w:wield ", 0 },
-    { 't', "t:throw ", 0 }, { 'f', "f:fire  ", 0 }, { 'd', "d:drop  ", 0 },
-    { ';', ";:look  ", 0 }, { '#', "#:loot  ", "loot" },
-    { 'T', "T:tkoff ", 0 }, { 'R', "R:rmv   ", 0 }, { 'C', "C:call  ", 0 },
-    { '*', "*:equip ", 0 }, { '#', "#:cmd   ", 0 },
-    { '>', ">:down  ", 0 }, { '<', "<:up    ", 0 },
-    { '#', "F:force ", "force" },
-    { NH3DS_VKEY_KEYS, "k:keys  ", 0 },
-    { 'm', "m:sneak ", 0 },
+    { 'a', N_("a:apply"), 0 }, { 'o', N_("o:open"), 0 }, { 'c', N_("c:close"), 0 },
+    { 0x04, N_("^D:kick"), 0 }, { 'q', N_("q:quaff"), 0 },
+    { 'z', N_("z:zap"), 0 }, { 'Z', N_("Z:spell"), 0 }, { 'e', N_("e:eat"), 0 },
+    { 'r', N_("r:read"), 0 }, { 'w', N_("w:wield"), 0 },
+    { 't', N_("t:throw"), 0 }, { 'f', N_("f:fire"), 0 }, { 'd', N_("d:drop"), 0 },
+    { ';', N_(";:look"), 0 }, { '#', N_("#:loot"), "loot" },
+    { 'T', N_("T:tkoff"), 0 }, { 'R', N_("R:rmv"), 0 }, { 'C', N_("C:call"), 0 },
+    { '*', N_("*:equip"), 0 }, { '#', N_("#:cmd"), 0 },
+    { '>', N_(">:down"), 0 }, { '<', N_("<:up"), 0 },
+    { '#', N_("F:force"), "force" },
+    { NH3DS_VKEY_KEYS, N_("k:keys"), 0 },
+    { 'm', N_("m:sneak"), 0 },
 };
 
 /* ext-menu prefill queued by the F:force verb button */
@@ -1409,12 +1542,11 @@ nh3ds_bot_buttons(void)
              * 2-row x 8-col button, like the keyboard's keys */
             printf("\x1b[%d;%dH\x1b[44m        \x1b[0m",
                    TBOT_ROW0 + r * TBOT_STEP + 1, c * TBOT_COLW + 1);
-            printf("\x1b[%d;%dH\x1b[44m\x1b[7m%-8.8s\x1b[0m",
-                   TBOT_ROW0 + r * TBOT_STEP + 2, c * TBOT_COLW + 1,
-                   nh3ds_verbs[r * 5 + c].label);
+            nh3ds_bottom(c * TBOT_COLW, TBOT_ROW0 + r * TBOT_STEP + 1,
+                         _(nh3ds_verbs[r * 5 + c].label), TBOT_COLW,
+                         0xffff, 0x001f);
         }
-    printf("\x1b[30;1H\x1b[36m%-40.40s",
-           "L=shift R=travel  tap a button");
+    nh3ds_bottom(0, 29, _("L=shift R=travel  tap a button"), BOT_COLS, 0xffff, 0);
 }
 
 /* touch letter keyboard: 3 QWERTY rows x 10 keys of 4x5-cell keys on
@@ -1458,7 +1590,7 @@ nh3ds_kbd_render(void)
                 printf("\x1b[%d;%dH\x1b[44m \x1b[7m %c \x1b[0m",
                        row0 + i, c * KBD_COLW + 1, k->base);
         }
-    printf("\x1b[29;1H\x1b[36m%-40.40s", "L=shift R=ctrl");
+    nh3ds_bottom(0, 28, _("L=shift R=ctrl"), BOT_COLS, 0xffff, 0);
 }
 
 /* character under a tapped cell (L = shift, R = ctrl applied), or 0 */
@@ -1484,30 +1616,21 @@ nh3ds_kbd_map(int cx, int cy)
 static void
 nh3ds_detail(const char *s)
 {
-    int row, col;
+    int row;
 
     nh3ds_scr();
     for (row = 1; row <= 11; ++row)
         printf("\x1b[%d;1H\x1b[0m\x1b[K", row);
-    row = 2;
-    col = 0;
-    while (*s && row <= 11) {
-        if (*s == ' ') {
-            if (col && ++col >= BOT_COLS) {
-                ++row;
-                col = 0;
-            }
+    for (row = 1; *s && row < 11; ++row) {
+        char chunk[NH3DS_MSGLEN];
+        int n = nh3ds_wrap(s, BOT_COLS);
+
+        memcpy(chunk, s, n);
+        chunk[n] = '\0';
+        nh3ds_bottom(0, row, chunk, BOT_COLS, 0xffff, 0);
+        s += n;
+        while (*s == ' ')
             ++s;
-            continue;
-        }
-        if (col >= BOT_COLS) {
-            if (++row > 11)
-                break;
-            col = 0;
-        }
-        printf("\x1b[%d;%dH\x1b[0m%c", row, col + 1, *s);
-        ++col;
-        ++s;
     }
 }
 
@@ -1536,8 +1659,7 @@ nh3ds_overlay_draw(void)
 
     nh3ds_scr();
     printf("\x1b[2J\x1b[0m");
-    printf("\x1b[1;1H\x1b[36m%-40.40s",
-           "L=shift R=ctrl B=close tap=key");
+    nh3ds_bottom(0, 0, _("L=shift R=ctrl B=close tap=key"), BOT_COLS, 0xffff, 0);
     for (r = 0; r < 5; ++r)
         for (c = 0; c < 10; ++c) {
             char k = nh3ds_ov_rows[r][c];
@@ -1560,8 +1682,8 @@ nh3ds_overlay_draw(void)
     oldest = (nh3ds_msg_head - nh3ds_msg_count + NH3DS_NMSGS) % NH3DS_NMSGS;
     oldest = (oldest + nh3ds_msg_count - n) % NH3DS_NMSGS;
     for (i = 0; i < n; ++i)
-        printf("\x1b[%d;1H\x1b[0m%-40.40s", OV_ROW0 + 5 * OV_STEP + 1 + i,
-               nh3ds_msgs[(oldest + i) % NH3DS_NMSGS]);
+        nh3ds_bottom(0, OV_ROW0 + 5 * OV_STEP + i, nh3ds_msgs[(oldest + i) % NH3DS_NMSGS],
+                     BOT_COLS, 0xffff, 0);
 }
 
 /* character under a tapped overlay cell (L/R applied), or 0 */
@@ -1853,7 +1975,7 @@ nh3ds_menu_render(int cursor)
 
     if (cursor < 0) {
         nh3ds_scr();
-        printf("\x1b[2J\x1b[0m\x1b[29;1H\x1b[0m%-40.40s", "[A] continue");
+        printf("\x1b[2J\x1b[0m\x1b[29;1H\x1b[0m%-40.40s", _("[A] continue"));
     } else {
         nh3ds_scr();
         printf("\x1b[2J\x1b[0m");
@@ -2061,6 +2183,8 @@ nh3ds_prefix_ci(const char *txt, const char *pre, int plen)
     return TRUE;
 }
 
+static boolean nh3ds_swkbd(const char *, char *, size_t);
+
 /* the ext-command menu, tty "#cmd" style: the available commands are
  * listed on the top screen and filtered live by the letters typed on
  * the bottom-screen touch keyboard (pad = move, A = run it, B =
@@ -2107,6 +2231,8 @@ nh3ds_ext_menu(void)
         for (i = 0; i < nh3ds_ext.n; ++i)
             if (!nh3ds_ext.flen
                 || nh3ds_prefix_ci(extcmdlist[nh3ds_ext.idx[i]].ef_txt,
+                                   nh3ds_ext.filter, nh3ds_ext.flen)
+                || nh3ds_prefix_ci(C_("extcmd", extcmdlist[nh3ds_ext.idx[i]].ef_txt),
                                    nh3ds_ext.filter, nh3ds_ext.flen))
                 nh3ds_ext.match[nh3ds_ext.nm++] = nh3ds_ext.idx[i];
 
@@ -2129,14 +2255,14 @@ nh3ds_ext_menu(void)
          * the letter keyboard */
         nh3ds_scr();
         printf("\x1b[2J\x1b[0m");
-        nh3ds_detail(nh3ds_ext.nm
-                         ? (extcmdlist[nh3ds_ext.match[nh3ds_ext.cursor]]
-                                .ef_desc
-                            ? extcmdlist[nh3ds_ext.match[nh3ds_ext.cursor]]
-                                  .ef_desc
-                            : extcmdlist[nh3ds_ext.match[nh3ds_ext.cursor]]
-                                  .ef_txt)
-                         : "no matching command");
+        if (nh3ds_ext.nm) {
+            const struct ext_func_tab *ef =
+                &extcmdlist[nh3ds_ext.match[nh3ds_ext.cursor]];
+            nh3ds_detail(ef->ef_desc ? C_("extcmd_desc", ef->ef_desc)
+                                     : C_("extcmd", ef->ef_txt));
+        } else {
+            nh3ds_detail(_("no matching command"));
+        }
         nh3ds_kbd_render();
 
         down = nh3ds_menu_input(&tcol, &trow);
@@ -2147,6 +2273,17 @@ nh3ds_ext_menu(void)
                 && nh3ds_ext.flen < (int) sizeof nh3ds_ext.filter - 1) {
                 nh3ds_ext.filter[nh3ds_ext.flen++] =
                     nh3ds_lower((char) ch);
+                nh3ds_ext.filter[nh3ds_ext.flen] = 0;
+                filter_changed = TRUE;
+            }
+        } else if (down & KEY_X) {
+            char query[sizeof nh3ds_ext.filter];
+
+            if (nh3ds_swkbd(_("Command name"), query, sizeof query)) {
+                for (i = 0; query[i]; ++i)
+                    nh3ds_ext.filter[i] = nh3ds_lower(query[i]);
+                nh3ds_ext.filter[i] = 0;
+                nh3ds_ext.flen = i;
                 filter_changed = TRUE;
             }
         } else if (down & KEY_DUP) {
@@ -2161,7 +2298,11 @@ nh3ds_ext_menu(void)
                 nh3ds_ext.cursor = 0; /* wrap to top */
         } else if (down & KEY_B) {
             if (nh3ds_ext.flen) {
-                nh3ds_ext.filter[--nh3ds_ext.flen] = '\0';
+                do {
+                    --nh3ds_ext.flen;
+                } while (nh3ds_ext.flen
+                         && (nh3ds_ext.filter[nh3ds_ext.flen] & 0xc0) == 0x80);
+                nh3ds_ext.filter[nh3ds_ext.flen] = 0;
                 filter_changed = TRUE;
             } else {
                 return -1;
@@ -2252,7 +2393,7 @@ nh3ds_options_menu(void)
     nh3ds_keys_open = FALSE;
     nh3ds_scr();
     printf("\x1b[2J\x1b[0m\x1b[1;1H\x1b[36m%-40.40s",
-           "front-end options: see the top screen");
+           _("front-end options: see the top screen"));
     for (;;) {
         u32 down;
         int tcol, trow;
@@ -2298,7 +2439,7 @@ nh3ds_prevmsg_browse(void)
         nh3ds_pmsg_top = 0;
     nh3ds_scr();
     printf("\x1b[2J\x1b[0m\x1b[1;1H\x1b[36m%-40.40s",
-           "message history: see the top screen");
+           _("message history: see the top screen"));
     for (;;) {
         u32 down;
         int tcol, trow;
@@ -2350,8 +2491,14 @@ nh3ds_swkbd(const char *hint, char *buf, size_t buflen)
         buf[0] = '\0';
         return FALSE;
     }
-    (void) strncpy(buf, tmp, buflen - 1);
-    buf[buflen - 1] = '\0';
+    size_t n = strlen(tmp);
+    if (n >= buflen) {
+        n = buflen - 1;
+        while (n && (tmp[n] & 0xc0) == 0x80)
+            --n;
+    }
+    memcpy(buf, tmp, n);
+    buf[n] = '\0';
     return TRUE;
 }
 
@@ -2407,7 +2554,7 @@ shim_cb(const char *name, void *ret_ptr, const char *fmt, ...)
     } else if (!strcmp(name, "shim_player_selection_or_tty")) {
         rint = 0; /* FALSE: don't run the generic tty-style setup */
     } else if (!strcmp(name, "shim_askname")) {
-        if (!nh3ds_swkbd("Who are you?", svp.plname, sizeof svp.plname)) {
+        if (!nh3ds_swkbd(_("Who are you?"), svp.plname, sizeof svp.plname)) {
             (void) strncpy(svp.plname, nh3ds_plname,
                            sizeof svp.plname - 1);
             svp.plname[sizeof svp.plname - 1] = '\0';
@@ -2433,7 +2580,7 @@ shim_cb(const char *name, void *ret_ptr, const char *fmt, ...)
             if (!nh3ds_wintype[w])
                 break;
         if (w == NH3DS_MAXWINID) {
-            panic("No window slots!");
+            panic(_("No window slots!"));
             /*NOTREACHED*/
             rint = 0;
         } else {
@@ -2697,8 +2844,7 @@ shim_cb(const char *name, void *ret_ptr, const char *fmt, ...)
         printf("\x1b[2J\x1b[0m");
         nh3ds_detail(query);
         nh3ds_kbd_render();
-        printf("\x1b[29;1H\x1b[36m%-40.40s",
-               "A=yes B=no START=def tap=key");
+        nh3ds_bottom(0, 28, _("A=yes B=no START=def tap=key"), BOT_COLS, 0xffff, 0);
         for (;;) {
             u32 down;
             int tcol, trow;
@@ -2741,7 +2887,7 @@ shim_cb(const char *name, void *ret_ptr, const char *fmt, ...)
                                       ? ((down & KEY_DRIGHT) ? 'b' : 'h')
                                       : (down & KEY_DRIGHT) ? 'n' : 'j');
                 break;
-            } else if (!resp && !strncmp(query, "Shall I pick", 12)
+            } else if (!resp && strstr(query, "[ynaq]")
                        && (down & (KEY_A | KEY_START | KEY_Y | KEY_B))) {
                 /* the generic role-setup prompt ("Shall I pick a
                  * role, race, ...? [ynaq]") arrives with resp NULL
@@ -2937,6 +3083,10 @@ nh3ds_cleanup(void)
         svcSleepThread(50 * 1000 * 1000LL); /* 50 ms */
     }
     if (nh3ds_gpu_ok) {
+        if (ko_ready) {
+            C3D_TexDelete(&ko_page[0]);
+            C3D_TexDelete(&ko_page[1]);
+        }
         C2D_Fini();
         C3D_Fini();
     }
@@ -2975,6 +3125,8 @@ main(int argc, char *argv[])
          * fails and #save can never write ("Cannot open save file."), nor
          * can the automatic restore on the next boot find anything. */
         (void) mkdir("save", 0777); /* EEXIST is fine */
+        if (nh3ds_gpu_ok)
+            ko_init();
         nh3ds_cfg_load();
     }
 

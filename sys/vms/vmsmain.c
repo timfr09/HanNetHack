@@ -329,7 +329,7 @@ process_options(int argc, char *argv[])
                 flags.initrole = i;
                 break;
             }
-            /* else raw_printf("Unknown option: %s", *argv); */
+            /* else raw_printf(_("Unknown option: %s"), *argv); */
         }
     }
 

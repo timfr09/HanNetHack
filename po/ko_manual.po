@@ -64015,3 +64015,1294 @@ msgstr "오른쪽 (고정 소지품 창 전용)"
 #: ../src/cmd.c
 msgid "movement prefix: move without autopickup and without attacking"
 msgstr "이동 접두 키: 자동으로 줍거나 공격하지 않고 이동"
+
+msgid "Dismiss"
+msgstr "닫기"
+
+msgid "Count:"
+msgstr "수량:"
+
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Stop"
+msgstr "중단"
+
+msgctxt "qt"
+msgid "All"
+msgstr "전체"
+
+msgid "Sort"
+msgstr "정렬"
+
+msgid "NetHack: Question"
+msgstr "넷핵 질문"
+
+msgid "IO Error"
+msgstr "입출력 오류"
+
+#, c-format
+msgid "Cannot load '%s'."
+msgstr "'%s' 파일을 불러올 수 없습니다."
+
+msgid "&Quit without saving"
+msgstr "저장하지 않고 종료(&Q)"
+
+msgid "&Save and exit"
+msgstr "저장 후 종료(&S)"
+
+msgid "This will end your NetHack session."
+msgstr "게임을 종료합니다."
+
+msgid "&Cancel and return to game"
+msgstr "취소하고 게임으로 돌아가기(&C)"
+
+#, c-format
+msgid "This will end your NetHack session.%s"
+msgstr "게임을 종료합니다.%s"
+
+msgid "About NetHack-Qt"
+msgstr "넷핵 Qt 정보"
+
+msgid "Action"
+msgstr "행동"
+
+msgid "Rest"
+msgstr "쉬기"
+
+msgctxt "qt"
+msgid "Search"
+msgstr "탐색"
+
+msgid "Eat"
+msgstr "먹기"
+
+msgctxt "qt"
+msgid "Fire"
+msgstr "발사"
+
+msgid "Kick"
+msgstr "발로 차기"
+
+msgid "Drop"
+msgstr "내려놓기"
+
+msgid "Pick up"
+msgstr "줍기"
+
+msgid "Again"
+msgstr "반복"
+
+msgid "Help"
+msgstr "도움말"
+
+msgid "Info"
+msgstr "정보"
+
+msgid "Magic"
+msgstr "마법"
+
+msgid "Messages"
+msgstr "메시지"
+
+msgid "Gear"
+msgstr "장비"
+
+msgid "Game"
+msgstr "게임"
+
+msgid "Quit NetHack-Qt"
+msgstr "넷핵 Qt 종료"
+
+msgid "Preferences..."
+msgstr "환경 설정…"
+
+msgid "Qt settings..."
+msgstr "Qt 설정…"
+
+msgid "Skills"
+msgstr "기술"
+
+msgid "Annotate level"
+msgstr "층 메모"
+
+msgid "Name object or creature"
+msgstr "물건이나 생물에 이름 붙이기"
+
+msgid "Adjust inventory letters"
+msgstr "소지품 단축키 변경"
+
+msgid "List/reorder spells"
+msgstr "주문 목록과 순서 변경"
+
+msgid "Discoveries"
+msgstr "발견 목록"
+
+msgid "Conduct"
+msgstr "도전 과제"
+
+msgid "Overview"
+msgstr "던전 개요"
+
+msgid "Attributes (extended status)"
+msgstr "자세한 상태"
+
+msgid "What is..."
+msgstr "기호 조사…"
+
+msgid "What is there"
+msgstr "다른 위치 조사"
+
+msgid "What is here"
+msgstr "현재 위치 조사"
+
+msgid "Turn undead"
+msgstr "언데드 퇴치"
+
+msgid "Monster action"
+msgstr "몬스터 능력 사용"
+
+msgid "Teleport"
+msgstr "순간이동"
+
+msgid "Pray"
+msgstr "기도"
+
+msgid "Offer"
+msgstr "제물 바치기"
+
+msgid "Invoke"
+msgstr "발동"
+
+msgid "Rub"
+msgstr "문지르기"
+
+msgid "Dip"
+msgstr "담그기"
+
+msgid "Zap spell"
+msgstr "주문 시전"
+
+msgid "Zap wand"
+msgstr "마법봉 사용"
+
+msgid "Read scroll/book"
+msgstr "스크롤이나 책 읽기"
+
+msgid "Quaff potion"
+msgstr "물약 마시기"
+
+msgid "Wipe face"
+msgstr "얼굴 닦기"
+
+msgid "Up"
+msgstr "올라가기"
+
+msgid "Untrap"
+msgstr "함정 해제"
+
+msgid "Sit"
+msgstr "앉기"
+
+msgid "Ride"
+msgstr "탑승"
+
+msgid "Pick up (was Get)"
+msgstr "줍기"
+
+msgid "Open door"
+msgstr "문 열기"
+
+msgid "Loot"
+msgstr "상자 살펴보기"
+
+msgid "Jump"
+msgstr "점프"
+
+msgid "Force"
+msgstr "자물쇠 부수기"
+
+msgid "Fire from quiver"
+msgstr "준비한 탄환 쏘기"
+
+msgid "Drop many"
+msgstr "여러 물건 내려놓기"
+
+msgid "Down"
+msgstr "내려가기"
+
+msgid "Close door"
+msgstr "문 닫기"
+
+msgid "Chat"
+msgstr "말 걸기"
+
+msgid "Apply"
+msgstr "사용"
+
+msgid "Remove accessories"
+msgstr "장신구 빼기"
+
+msgid "Put on accessories"
+msgstr "장신구 착용"
+
+msgid "Take off armor"
+msgstr "방어구 벗기"
+
+msgid "Wear armor"
+msgstr "방어구 입기"
+
+msgid "Load quiver"
+msgstr "탄환 준비"
+
+msgid "Two weapon combat"
+msgstr "쌍수 전투"
+
+msgid "Exchange weapons"
+msgstr "무기 교체"
+
+msgid "Wield weapon"
+msgstr "무기 들기"
+
+msgid "Remove many"
+msgstr "여러 장비 벗기"
+
+msgid "Apparel off"
+msgstr "장비 벗기"
+
+msgid "Quit-without-saving"
+msgstr "저장하지 않고 종료"
+
+msgid "Save-and-exit"
+msgstr "저장 후 종료"
+
+msgid "Explore mode"
+msgstr "탐험 모드"
+
+msgid "Redraw"
+msgstr "화면 갱신"
+
+msgid "History"
+msgstr "역사"
+
+msgid "Compilation"
+msgstr "빌드 정보"
+
+msgid "Version"
+msgstr "버전"
+
+msgid "Extended-commands"
+msgstr "확장 명령"
+
+msgid "Press a key when done viewing"
+msgstr "다 봤으면 아무 키나 누르세요"
+
+#, c-format
+msgid "Cannot load \"%s\""
+msgstr "\"%s\" 파일을 불러올 수 없습니다."
+
+msgid "Scr:"
+msgstr "점수:"
+
+msgid "Score:"
+msgstr "점수:"
+
+msgid "Time:"
+msgstr "시간:"
+
+#, c-format
+msgid "%sly aligned"
+msgstr "%s 성향"
+
+msgid "other?"
+msgstr "기타?"
+
+msgid "Gold:"
+msgstr "골드:"
+
+msgid "AC:"
+msgstr "AC:"
+
+msgid "Pow:"
+msgstr "마력:"
+
+msgid "Lvl:"
+msgstr "레벨:"
+
+msgid "Level:"
+msgstr "레벨:"
+
+msgid "HP:"
+msgstr "체력:"
+
+msgid "HD:"
+msgstr "HD:"
+
+#, c-format
+msgid "%s, level %d"
+msgstr "%s, 레벨 %d"
+
+msgid "Cha:"
+msgstr "매력:"
+
+msgid "Wis:"
+msgstr "지혜:"
+
+msgid "Int:"
+msgstr "지능:"
+
+msgid "Con:"
+msgstr "건강:"
+
+msgid "Dex:"
+msgstr "민첩:"
+
+#, c-format
+msgid "Str:%d"
+msgstr "힘:%d"
+
+#, c-format
+msgid "Str:18/%02d"
+msgstr "힘:18/%02d"
+
+msgid "Str:18/**"
+msgstr "힘:18/**"
+
+msgid "cannot hear"
+msgstr "들을 수 없음"
+
+msgid "cannot see"
+msgstr "볼 수 없음"
+
+msgid "severe food poisoning"
+msgstr "심한 식중독"
+
+msgid "Lev"
+msgstr "부유"
+
+msgid "Deaf"
+msgstr "청각 상실"
+
+msgid "Blind"
+msgstr "실명"
+
+msgid "Hallu"
+msgstr "환각"
+
+msgid "Conf"
+msgstr "혼란"
+
+msgid "Stun"
+msgstr "기절"
+
+msgid "TermIll"
+msgstr "중병"
+
+msgid "FoodPois"
+msgstr "식중독"
+
+msgid "Strngl"
+msgstr "질식"
+
+msgid "Slime"
+msgstr "슬라임"
+
+msgid "Stone"
+msgstr "석화"
+
+msgid "Alignment"
+msgstr "성향"
+
+msgid "Score"
+msgstr "점수"
+
+msgid "Time"
+msgstr "시간"
+
+msgid "Gold"
+msgstr "골드"
+
+msgid "Level"
+msgstr "레벨"
+
+msgid "Armor Class"
+msgstr "방어도"
+
+msgid "Power"
+msgstr "마력"
+
+msgid "Hit Points"
+msgstr "체력"
+
+msgid "Cha"
+msgstr "매력"
+
+msgid "Wis"
+msgstr "지혜"
+
+msgid "Int"
+msgstr "지능"
+
+msgid "Con"
+msgstr "건강"
+
+msgid "Dex"
+msgstr "민첩"
+
+msgid "Str"
+msgstr "힘"
+
+msgid "Saved Characters"
+msgstr "저장된 캐릭터"
+
+msgid "New Game"
+msgstr "새 게임"
+
+msgid "by the NetHack DevTeam"
+msgstr "넷핵 개발팀 제작"
+
+msgid "Debug mode commands"
+msgstr "디버그 모드 명령"
+
+msgid "Traditional extended commands"
+msgstr "기본 확장 명령"
+
+msgid "Available commands"
+msgstr "사용 가능한 명령"
+
+msgid "Normal mode commands"
+msgstr "일반 모드 명령"
+
+msgid "All commands"
+msgstr "모든 명령"
+
+msgid "Layout"
+msgstr "배치"
+
+msgid "Filter"
+msgstr "필터"
+
+msgid "--More--"
+msgstr "--계속--"
+
+msgid "File Error"
+msgstr "파일 오류"
+
+#, c-format
+msgid "File not found: %s\n"
+msgstr "파일을 찾을 수 없습니다: %s\n"
+
+msgid "Loading..."
+msgstr "불러오는 중…"
+
+msgid "&Font:"
+msgstr "글꼴(&F):"
+
+msgid "&Invent:"
+msgstr "소지품(&I):"
+
+msgid "&Map:"
+msgstr "지도(&M):"
+
+msgid "Qt NetHack Settings\n"
+msgstr "넷핵 Qt 설정\n"
+
+msgid "Tiny"
+msgstr "아주 작게"
+
+msgid "Small"
+msgstr "작게"
+
+msgid "Medium"
+msgstr "보통"
+
+msgid "Large"
+msgstr "크게"
+
+msgid "Huge"
+msgstr "아주 크게"
+
+msgid "Doll height:"
+msgstr "장비 그림 높이:"
+
+msgid "&Doll width:"
+msgstr "장비 그림 너비(&D):"
+
+msgid "&Shown"
+msgstr "표시(&S)"
+
+msgid "Tile &height:"
+msgstr "타일 높이(&H):"
+
+msgid "Tile &width:"
+msgstr "타일 너비(&W):"
+
+msgid "&Zoomed"
+msgstr "확대(&Z)"
+
+msgid "no leashes in use"
+msgstr "사용 중인 목줄 없음"
+
+msgid "no left ring"
+msgstr "왼손 반지 없음"
+
+msgid "no gloves"
+msgstr "장갑 없음"
+
+msgid "no shield"
+msgstr "방패 없음"
+
+msgid "no eyewear"
+msgstr "눈에 착용한 장비 없음"
+
+msgid "no boots"
+msgstr "장화 없음"
+
+msgid "no shirt"
+msgstr "셔츠 없음"
+
+msgid "no suit"
+msgstr "갑옷 없음"
+
+msgid "no cloak"
+msgstr "망토 없음"
+
+msgid "no amulet"
+msgstr "부적 없음"
+
+msgid "no helmet"
+msgstr "투구 없음"
+
+msgid "no active light sources"
+msgstr "켜진 광원 없음"
+
+msgid "no right ring"
+msgstr "오른손 반지 없음"
+
+msgid "secondary weapon is wielded"
+msgstr "보조 무기 사용 중"
+
+msgid "no alternate weapon"
+msgstr "보조 무기 없음"
+
+msgid "no weapon"
+msgstr "무기 없음"
+
+msgid "nothing readied for firing"
+msgstr "준비한 탄환 없음"
+
+msgid "Find"
+msgstr "찾기"
+
+msgid "Done"
+msgstr "완료"
+
+msgid "&Search"
+msgstr "검색(&S)"
+
+msgid "&Dismiss"
+msgstr "닫기(&D)"
+
+msgid "None"
+msgstr "선택 해제"
+
+msgid "Ok"
+msgstr "확인"
+
+msgid "Gender"
+msgstr "성별"
+
+msgid "Race"
+msgstr "종족"
+
+msgid "Role"
+msgstr "직업"
+
+msgid "  (required)"
+msgstr "  (필수)"
+
+msgctxt "qt"
+msgid "Name"
+msgstr "이름"
+
+msgid "Play"
+msgstr "시작"
+
+msgctxt "3ds_key"
+msgid "rest"
+msgstr "쉬기"
+
+msgctxt "3ds_key"
+msgid "inventory"
+msgstr "소지품"
+
+msgctxt "3ds_key"
+msgid "pick up"
+msgstr "줍기"
+
+msgctxt "3ds_key"
+msgid "search"
+msgstr "탐색"
+
+msgctxt "3ds_key"
+msgid "help"
+msgstr "도움말"
+
+msgctxt "3ds_key"
+msgid "open"
+msgstr "열기"
+
+msgctxt "3ds_key"
+msgid "close"
+msgstr "닫기"
+
+msgctxt "3ds_key"
+msgid "quaff"
+msgstr "마시기"
+
+msgctxt "3ds_key"
+msgid "eat"
+msgstr "먹기"
+
+msgctxt "3ds_key"
+msgid "wield"
+msgstr "무기들기"
+
+msgctxt "3ds_key"
+msgid "wear"
+msgstr "입기"
+
+msgctxt "3ds_key"
+msgid "take off"
+msgstr "벗기"
+
+msgctxt "3ds_key"
+msgid "remove"
+msgstr "빼기"
+
+msgctxt "3ds_key"
+msgid "drop"
+msgstr "내려놓기"
+
+msgctxt "3ds_key"
+msgid "read"
+msgstr "읽기"
+
+msgctxt "3ds_key"
+msgid "zap"
+msgstr "마법봉"
+
+msgctxt "3ds_key"
+msgid "cast spell"
+msgstr "주문"
+
+msgctxt "3ds_key"
+msgid "throw"
+msgstr "던지기"
+
+msgctxt "3ds_key"
+msgid "fire"
+msgstr "발사"
+
+msgctxt "3ds_key"
+msgid "apply"
+msgstr "사용"
+
+msgctxt "3ds_key"
+msgid "loot"
+msgstr "뒤지기"
+
+msgctxt "3ds_key"
+msgid "call"
+msgstr "명명"
+
+msgctxt "3ds_key"
+msgid "equip"
+msgstr "장비"
+
+msgctxt "3ds_key"
+msgid "look"
+msgstr "조사"
+
+msgctxt "3ds_key"
+msgid "descend"
+msgstr "내려가기"
+
+msgctxt "3ds_key"
+msgid "ascend"
+msgstr "올라가기"
+
+msgctxt "3ds_key"
+msgid "sneak"
+msgstr "살금살금"
+
+msgctxt "3ds_key"
+msgid "save"
+msgstr "저장"
+
+msgid "Bare"
+msgstr "맨손"
+
+msgid "Busy"
+msgstr "바쁨"
+
+msgid "ElfIron"
+msgstr "철접촉"
+
+msgid "Glow"
+msgstr "빛남"
+
+msgid "Grab"
+msgstr "붙잡음"
+
+msgid "Held"
+msgstr "붙들림"
+
+msgid "Icy"
+msgstr "얼음"
+
+msgid "Lava"
+msgstr "용암"
+
+msgid "Parlyz"
+msgstr "마비"
+
+msgid "Sleep"
+msgstr "수면"
+
+msgid "Slip"
+msgstr "미끈"
+
+msgid "Subm"
+msgstr "잠수"
+
+msgid "Teth"
+msgstr "묶임"
+
+msgid "Trap"
+msgstr "함정"
+
+msgid "Uncon"
+msgstr "실신"
+
+msgid "WoundedL"
+msgstr "다리부상"
+
+msgid "Hold"
+msgstr "붙잡기"
+
+msgid "pad=hjkl 2=diag L+pad=run R+pad=travel"
+msgstr "방향키 이동  두 키 대각선  L 달리기  R 여행"
+
+msgid "A=rest B=inv X=grab Y=search L=shift"
+msgstr "A 쉬기 B 소지품 X 줍기 Y 탐색 L 시프트"
+
+msgid "START=save SEL=help hold=opts touch=btns"
+msgstr "START 저장  SEL 도움말  길게 누르면 설정"
+
+msgid "k:keys = full keyboard digits ^cmds"
+msgstr "k 전체 키보드 열기 (숫자와 Ctrl 조합)"
+
+msgid "(list truncated)"
+msgstr "목록 일부 생략"
+
+msgid "pad=move A=ok B=cancel letter=select"
+msgstr "방향키 이동 A 확인 B 취소 문자 선택"
+
+msgid "  (no matching command)"
+msgstr "  (일치하는 명령 없음)"
+
+msgid "A=do B=bsp X=type START=cancel pad=move"
+msgstr "A 실행 B 지우기 X 입력 START 취소 방향키 이동"
+
+#, c-format
+msgid "message history %d-%d of %d"
+msgstr "메시지 기록 %d~%d (전체 %d)"
+
+msgid "pad=scroll A/B=back"
+msgstr "방향키 스크롤 A/B 돌아가기"
+
+msgid "3DS front-end options"
+msgstr "3DS 화면과 조작 설정"
+
+msgid "pad=select A/X=change"
+msgstr "방향키 선택 A/X 변경"
+
+msgid "START=default B=save+exit"
+msgstr "START 초기화 B 저장 후 닫기"
+
+msgid "kept in nh3ds.cfg"
+msgstr "nh3ds.cfg에 저장됩니다"
+
+msgid "exit -- press START to return to the launcher"
+msgstr "START를 누르면 런처로 돌아갑니다"
+
+msgid "[A] continue"
+msgstr "[A] 계속"
+
+msgid "L=shift R=travel  tap a button"
+msgstr "L 시프트 R 여행  버튼을 누르세요"
+
+msgid "L=shift R=ctrl"
+msgstr "L 시프트 R Ctrl"
+
+msgid "L=shift R=ctrl B=close tap=key"
+msgstr "L 시프트 R Ctrl B 닫기 터치 입력"
+
+msgid "no matching command"
+msgstr "일치하는 명령 없음"
+
+msgid "front-end options: see the top screen"
+msgstr "위 화면에서 설정을 확인하세요"
+
+msgid "message history: see the top screen"
+msgstr "위 화면에서 메시지를 확인하세요"
+
+msgid "No window slots!"
+msgstr "사용 가능한 창이 없습니다!"
+
+msgid "A=yes B=no START=def tap=key"
+msgstr "A 예 B 아니요 START 기본값 터치 입력"
+
+#, c-format
+msgid "NetHack-Qt uses Qt %d.\n\n%s%s and Lua %s.\n\nOriginal Qt interface by Warwick Allison.\n\nQt: https://qt.io/\nLua: https://lua.org/\nNetHack: %s\n"
+msgstr "NetHack-Qt는 Qt %d 버전을 사용합니다.\n\n%s%s 및 Lua %s.\n\n최초 Qt 인터페이스 개발자 Warwick Allison\n\nQt: https://qt.io/\nLua: https://lua.org/\nNetHack: %s\n"
+
+msgid "Run-time &Options"
+msgstr "실행 중 설정(&O)"
+
+msgid "\177&Quit-without-saving"
+msgstr "\177저장하지 않고 종료(&Q)"
+
+msgid "\n(Cancel quitting and use the Save command\nto save your current game.)"
+msgstr "\n(현재 게임을 저장하려면 종료를 취소하고\n저장 명령을 사용하세요.)"
+
+msgid "<br><center><big>NetHack %1</big><br><small>by the NetHack DevTeam</small></center><br>"
+msgstr "<br><center><big>NetHack %1</big><br><small>NetHack 개발팀 제작</small></center><br>"
+
+msgid "Okay"
+msgstr "확인"
+
+msgid "Message History"
+msgstr "메시지 기록"
+
+msgid "sh: cannot execute."
+msgstr "sh를 실행할 수 없습니다."
+
+msgid "\nError save file being written.\n"
+msgstr "\n오류 복구용 저장 파일을 작성하고 있습니다.\n"
+
+msgid "  Generating more information you may report:\n"
+msgstr "  오류 보고에 첨부할 정보를 생성하고 있습니다.\n"
+
+msgid "sound file name too long"
+msgstr "소리 파일 이름이 너무 깁니다"
+
+msgid "syntax error in SOUND"
+msgstr "SOUND 설정의 문법 오류"
+
+msgid "Player name expected after -u"
+msgstr "-u 뒤에 플레이어 이름을 입력하세요"
+
+msgid "Player name expected after -u\n"
+msgstr "-u 뒤에 플레이어 이름을 입력하세요\n"
+
+msgid "#terrain encodings:"
+msgstr "#terrain 지형 기호 목록"
+
+msgid "  Overview"
+msgstr "  개요"
+
+msgid "  Miscellaneous"
+msgstr "  기타"
+
+msgid "- first line, as is"
+msgstr "- 첫 줄 원문"
+
+msgid "- xcrypt of first line"
+msgstr "- 첫 줄의 xcrypt 변환 결과"
+
+msgid "(no second entry)"
+msgstr "(두 번째 항목 없음)"
+
+msgid "(only two entries)"
+msgstr "(항목이 두 개뿐임)"
+
+msgid " <empty>"
+msgstr " <비어 있음>"
+
+msgid "timeout  id   kind   call"
+msgstr "만료시각 ID   종류   호출"
+
+msgid " -- settable via #wizintrinsic only --"
+msgstr " -- #wizintrinsic 명령으로만 설정 가능 --"
+
+msgid "location range flags  type    id"
+msgstr "위치     범위  플래그 유형    ID"
+
+msgid "<none>"
+msgstr "<없음>"
+
+msgid "Unable to enumerate system fonts\n"
+msgstr "시스템 글꼴 목록을 가져올 수 없습니다\n"
+
+msgid "Unable to create console font\n"
+msgstr "콘솔 글꼴을 만들 수 없습니다\n"
+
+msgid "Unable to get console font text metrics\n"
+msgstr "콘솔 글꼴의 문자 크기를 가져올 수 없습니다\n"
+
+msgid "Restoring original font, code page and locale\n"
+msgstr "원래 글꼴, 코드 페이지, 로캘을 복원합니다\n"
+
+msgid "Restoring original font and code page\n"
+msgstr "원래 글꼴과 코드 페이지를 복원합니다\n"
+
+msgid "Unable to restore original code page\n"
+msgstr "원래 코드 페이지를 복원할 수 없습니다\n"
+
+msgid "Unable to restore original font\n"
+msgstr "원래 글꼴을 복원할 수 없습니다\n"
+
+msgid "Select windows console key handling:"
+msgstr "Windows 콘솔 키 처리 방식을 선택하세요"
+
+msgid "Execute debug breakpoint wizard?"
+msgstr "디버그 중단점 마법사를 실행하시겠습니까?"
+
+msgid "Tiles bitmap does not match tile_width and tile_height options. Reverting back to default."
+msgstr "타일 비트맵이 tile_width 및 tile_height 설정과 일치하지 않아 기본값으로 되돌립니다."
+
+msgid "Number of tiles in the bitmap is less than required by the game. Reverting back to default."
+msgstr "비트맵의 타일 수가 부족하여 기본값으로 되돌립니다."
+
+msgid "a:apply"
+msgstr "a:사용"
+
+msgid "o:open"
+msgstr "o:열기"
+
+msgid "c:close"
+msgstr "c:닫기"
+
+msgid "^D:kick"
+msgstr "^D:차기"
+
+msgid "q:quaff"
+msgstr "q:마시기"
+
+msgid "z:zap"
+msgstr "z:마법봉"
+
+msgid "Z:spell"
+msgstr "Z:주문"
+
+msgid "e:eat"
+msgstr "e:먹기"
+
+msgid "r:read"
+msgstr "r:읽기"
+
+msgid "w:wield"
+msgstr "w:들기"
+
+msgid "t:throw"
+msgstr "t:던지기"
+
+msgid "f:fire"
+msgstr "f:발사"
+
+msgid "d:drop"
+msgstr "d:버리기"
+
+msgid ";:look"
+msgstr ";:조사"
+
+msgid "#:loot"
+msgstr "#:뒤지기"
+
+msgid "T:tkoff"
+msgstr "T:벗기"
+
+msgid "R:rmv"
+msgstr "R:빼기"
+
+msgid "C:call"
+msgstr "C:명명"
+
+msgid "*:equip"
+msgstr "*:장비"
+
+msgid "#:cmd"
+msgstr "#:명령"
+
+msgid ">:down"
+msgstr ">:아래"
+
+msgid "<:up"
+msgstr "<:위"
+
+msgid "F:force"
+msgstr "F:강제"
+
+msgid "k:keys"
+msgstr "k:자판"
+
+msgid "m:sneak"
+msgstr "m:살금"
+
+msgid "Command name"
+msgstr "명령어 이름"
+
+msgid "\nAre you perhaps trying to run NetHack within a zip utility?"
+msgstr "\n혹시 압축 프로그램 안에서 NetHack을 실행하려고 하셨나요?"
+
+#, c-format
+msgid "Access to %s denied (%d)."
+msgstr "%s 접근이 거부되었습니다(%d)."
+
+#, c-format
+msgid "Couldn't open requested config file %s (%d)."
+msgstr "요청한 설정 파일 %s 열기 실패(%d)."
+
+#, c-format
+msgid "Couldn't open default config file %s %s(%d)."
+msgstr "기본 설정 파일 %s %s열기 실패(%d)."
+
+#, c-format
+msgid "Syntax error in %s"
+msgstr "%s 문법 오류"
+
+msgid "Unable to open SYSCF_FILE.\n"
+msgstr "SYSCF_FILE을 열 수 없습니다.\n"
+
+#, c-format
+msgid "Bad autocomplete: invalid extended command '%s'."
+msgstr "자동 완성 오류: 잘못된 확장 명령 '%s'."
+
+#, c-format
+msgid "-%sversion can only be extended with -%sversion:copy or :dump or :show.\n"
+msgstr "-%sversion 옵션은 -%sversion:copy, :dump 또는 :show 형식으로만 확장할 수 있습니다.\n"
+
+#, c-format
+msgid "Report the following error to \"%s\" or at \"%s\"."
+msgstr "다음 오류를 \"%s\" 또는 \"%s\"에 보고해 주세요."
+
+#, c-format
+msgid "To report this error, %s%s"
+msgstr "오류 신고 방법: %s%s"
+
+#, c-format
+msgid "To report this error, contact %s%s"
+msgstr "오류를 신고하려면 %s에 연락하세요%s"
+
+#, c-format
+msgid "Report error to \"%s\"%s"
+msgstr "오류를 \"%s\"에 보고하세요%s"
+
+#, c-format
+msgid "Unable to uncompress %s"
+msgstr "%s 압축을 풀 수 없습니다"
+
+#, c-format
+msgid "Cannot open file %s.  Is NetHack installed correctly?"
+msgstr "%s 파일을 열 수 없습니다. NetHack이 올바르게 설치되었나요?"
+
+#, c-format
+msgid "Waiting for release of fcntl lock on %s.  (%d retries left.)"
+msgstr "%s의 fcntl 잠금이 풀리기를 기다리는 중입니다. (남은 재시도 횟수 %d회)"
+
+#, c-format
+msgid "Waiting for access to %s.  (%d retries left)."
+msgstr "%s에 접근할 수 있을 때까지 기다리는 중입니다. (남은 재시도 횟수 %d회)"
+
+#, c-format
+msgid "Can't find file %s to lock!"
+msgstr "잠글 파일 %s을(를) 찾을 수 없습니다!"
+
+#, c-format
+msgid "No write permission to lock %s!"
+msgstr "%s을(를) 잠글 쓰기 권한이 없습니다!"
+
+#, c-format
+msgid "Can't lock %s due to directory protection."
+msgstr "디렉터리 보호 설정으로 인해 %s을(를) 잠글 수 없습니다."
+
+#, c-format
+msgid "Cannot lock %s."
+msgstr "%s을(를) 잠글 수 없습니다."
+
+msgid "(Perhaps you are running NetHack from inside the distribution package?)."
+msgstr "(혹시 배포용 압축 파일 안에서 NetHack을 실행하셨나요?)"
+
+#, c-format
+msgid "Cannot lock %s for unknown reason (%d)."
+msgstr "알 수 없는 이유로 %s을(를) 잠글 수 없습니다(%d)."
+
+#, c-format
+msgid "Can't remove fcntl lock on %s."
+msgstr "%s의 fcntl 잠금을 해제할 수 없습니다."
+
+#, c-format
+msgid "Can't unlink %s."
+msgstr "%s을(를) 삭제할 수 없습니다."
+
+#, c-format
+msgid "Couldn't open requested wizkit file %s (%d)."
+msgstr "요청한 wizkit 파일 %s 열기 실패(%d)."
+
+#, c-format
+msgid "Couldn't open default gw.wizkit file %s (%d)."
+msgstr "기본 gw.wizkit 파일 %s 열기 실패(%d)."
+
+#, c-format
+msgid "Warning: scoreboard file '%s' is not in stream_lf format"
+msgstr "경고: 점수판 파일 '%s'의 형식이 stream_lf가 아닙니다"
+
+#, c-format
+msgid "Warning: cannot write scoreboard file '%s'"
+msgstr "경고: 점수판 파일 '%s'에 쓸 수 없습니다"
+
+#, c-format
+msgid "Warning: cannot write record '%s'"
+msgstr "경고: 기록 파일 '%s'에 쓸 수 없습니다"
+
+#, c-format
+msgid "\nError reading %s -- can't recover.\n"
+msgstr "\n%s 읽기 오류로 복구할 수 없습니다.\n"
+
+#, c-format
+msgid "\nCannot recover savefile %s.\n"
+msgstr "\n저장 파일 %s을(를) 복구할 수 없습니다.\n"
+
+#, c-format
+msgid "\nError writing %s; recovery failed (%s).\n"
+msgstr "\n%s 쓰기 오류로 복구에 실패했습니다(%s).\n"
+
+#, c-format
+msgid "NetHack Git Secure Hash: %s"
+msgstr "NetHack Git 해시: %s"
+
+#, c-format
+msgid "NOTE: The %s above is missing or inaccessible!"
+msgstr "참고: 위의 %s 파일이 없거나 접근할 수 없습니다!"
+
+#, c-format
+msgid "Basic data files%s are collected inside:"
+msgstr "기본 데이터 파일%s이 들어 있는 파일:"
+
+#, c-format
+msgid "Basic data files%s are in many separate files."
+msgstr "기본 데이터 파일%s은 여러 파일로 나뉘어 있습니다."
+
+msgid "portable_device_paths (set in sysconf):"
+msgstr "portable_device_paths (sysconf에서 설정):"
+
+#, c-format
+msgid "Your personal configuration file%s:"
+msgstr "개인 설정 파일%s:"
+
+#, c-format
+msgid "Status highlighting not supported for %s interface."
+msgstr "%s 인터페이스는 상태 강조를 지원하지 않습니다."
+
+#, c-format
+msgid "prscore: bad arguments (%d)"
+msgstr "prscore: 잘못된 인수(%d)"
+
+#, c-format
+msgid "Usage: %s -s [-v] <playertypes> [maxrank] [playernames]"
+msgstr "사용법: %s -s [-v] <플레이어 유형> [최대 순위] [플레이어 이름]"
+
+msgid "Player types are: [-p role] [-r race]"
+msgstr "플레이어 유형: [-p 직업] [-r 종족]"
+
+#, c-format
+msgid "critical byte counts do not match, file:%d, critical_sizes:%d."
+msgstr "필수 바이트 수 불일치. 파일 %d, critical_sizes %d."
+
+msgid "No window types supported?"
+msgstr "지원하는 창 유형이 없습니다."
+
+#, c-format
+msgid "Window processor %s not recognized.  Choices are:"
+msgstr "창 처리기 %s을(를) 인식할 수 없습니다. 선택 가능한 항목:"
+
+msgid "Can't locate processor '-chainin'"
+msgstr "처리기 '-chainin'을 찾을 수 없습니다"
+
+msgid "Can't locate processor '-chainout'"
+msgstr "처리기 '-chainout'을 찾을 수 없습니다"
+
+#, c-format
+msgid "Cannot open %s as stdin."
+msgstr "%s을(를) 표준 입력으로 열 수 없습니다."
+
+#, c-format
+msgid "Cannot exec %s."
+msgstr "%s을(를) 실행할 수 없습니다."
+
+msgid "\nThere is already a game in progress under your name.  Do what?\n"
+msgstr "\n같은 이름으로 진행 중인 게임이 있습니다. 어떻게 할까요?\n"
+
+msgid "\n  y - Destroy old game"
+msgstr "\n  y - 이전 게임 삭제"
+
+msgid "\n  r - Try to recover it"
+msgstr "\n  r - 복구 시도"
+
+msgid "\n  n - Cancel"
+msgstr "\n  n - 취소"
+
+msgid "Exiting."
+msgstr "종료합니다."
+
+#, c-format
+msgid "Some invalid directory locations were specified:\n\t%s\n"
+msgstr "잘못된 디렉터리 경로가 지정되었습니다.\n\t%s\n"
+
+msgid "Error copying to clipboard.\n"
+msgstr "클립보드에 복사하는 중 오류가 발생했습니다.\n"
+
+#, c-format
+msgid "-%s windows:cursorblink is the only supported option.\n"
+msgstr "-%s windows:cursorblink 옵션만 지원됩니다.\n"
+
+#, c-format
+msgid "\nUnknown switch: %s"
+msgstr "\n알 수 없는 스위치: %s"
+
+#, c-format
+msgid "Can't spawn \"%s\"!"
+msgstr "\"%s\"을(를) 실행할 수 없습니다!"
+
+#, c-format
+msgid "Unknown option: %s"
+msgstr "알 수 없는 옵션: %s"
+
+#, c-format
+msgid "Wait when uncompressing %s failed; %s."
+msgstr "%s 압축 해제 대기 중 오류가 발생했습니다. %s."
+
+#, c-format
+msgid "Wait when compressing %s failed; %s."
+msgstr "%s 압축 대기 중 오류가 발생했습니다. %s."
+
+#, c-format
+msgid " (in %s)"
+msgstr " (위치: %s)"
+
+msgid "disabled"
+msgstr "비활성화"
+
+msgid "not supported"
+msgstr "지원되지 않음"
+
+msgid "Old game in progress. Destroy [y], Recover [r], or Cancel [n]?"
+msgstr "이전 게임이 있습니다. 삭제[y], 복구[r], 취소[n] 중 선택하세요."
+
+msgid "There is already a game in progress under your name.  Destroy old game?"
+msgstr "같은 이름으로 진행 중인 게임이 있습니다. 이전 게임을 삭제할까요?"
+
+msgid "\nand it may be possible to rebuild."
+msgstr "\n게임을 복구할 수 있을지도 모릅니다."

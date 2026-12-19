@@ -247,6 +247,8 @@ else
 	cp ../sys/3ds/defaults.nh $(TARGETPFX)pkg/nethack/defaults.nh
 	cp ../sys/3ds/defaults.nh $(TARGETPFX)pkg/nethack/.nethackrc
 	cp ../dat/license ../dat/symbols $(TARGETPFX)pkg/nethack/
+	python3 ../sys/3ds/build_hangul.py $(TARGETPFX)pkg/nethack/hangul.bin
+	cp $${NOTO_LICENSE:-/usr/share/doc/fonts-noto-cjk/copyright} $(TARGETPFX)pkg/nethack/HANGUL-LICENSE.txt
 	cp ../sys/3ds/README.3ds $(TARGETPFX)pkg/
 	cd $(TARGETPFX)pkg && zip -9r ../nh$(NHV)3ds.zip *
 	@echo 3DS package zip file $(TARGETPFX)nh$(NHV)3ds.zip

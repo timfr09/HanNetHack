@@ -1248,7 +1248,7 @@ prscore(int argc, char **argv)
            : Strlen(argv[1]);
     if (ln < 2 || (strncmp(argv[1], "-s", 2)
                    && strcmp(argv[1], "--scores"))) {
-        raw_printf("prscore: bad arguments (%d)", argc);
+        raw_printf(_("prscore: bad arguments (%d)"), argc);
         return;
     }
 
@@ -1376,9 +1376,9 @@ prscore(int argc, char **argv)
         if (strlen(pbuf) < BUFSZ - 1)
             Strcat(pbuf, ".");
         raw_print(pbuf);
-        raw_printf("Usage: %s -s [-v] <playertypes> [maxrank] [playernames]",
+        raw_printf(_("Usage: %s -s [-v] <playertypes> [maxrank] [playernames]"),
                    gh.hname);
-        raw_printf("Player types are: [-p role] [-r race]");
+        raw_printf(_("Player types are: [-p role] [-r race]"));
     }
     free_ttlist(tt_head);
 #ifdef AMIGA

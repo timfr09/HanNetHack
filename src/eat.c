@@ -2150,8 +2150,8 @@ fprefx(struct obj *otmp)
         if (carnivorous(gy.youmonst.data) && !humanoid(gy.youmonst.data)) {
             pline(_("This tripe ration is surprisingly good!"));
         } else if (maybe_polyd(is_orc(gy.youmonst.data), Race_if(PM_ORC))) {
-            pline(Hallucination ? "Tastes great!  Less filling!"
-                                : "Mmm, tripe... not bad!");
+            pline(Hallucination ? _("Tastes great!  Less filling!")
+                                : _("Mmm, tripe... not bad!"));
         } else {
             pline(_("Yak - dog food!"));
             more_experienced(1, 0);

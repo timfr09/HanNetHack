@@ -942,7 +942,7 @@ wiz_light_sources(void)
     putstr(win, 0, "");
 
     if (gl.light_base) {
-        putstr(win, 0, "location range flags  type    id");
+        putstr(win, 0, _("location range flags  type    id"));
         putstr(win, 0, "-------- ----- ------ ----  -------");
         for (ls = gl.light_base; ls; ls = ls->next) {
             Sprintf(buf, "  %2d,%2d   %2d   0x%04x  %s  %s", ls->x, ls->y,
@@ -961,7 +961,7 @@ wiz_light_sources(void)
             putstr(win, 0, buf);
         }
     } else
-        putstr(win, 0, "<none>");
+        putstr(win, 0, _("<none>"));
 
     display_nhwindow(win, FALSE);
     destroy_nhwindow(win);

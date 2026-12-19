@@ -2567,11 +2567,11 @@ tty_display_file(
             (void) close(0);
             if (dup(fd)) {
                 if (complain)
-                    raw_printf("Cannot open %s as stdin.", fname);
+                    raw_printf(_("Cannot open %s as stdin."), fname);
             } else {
                 (void) execlp(gc.catmore, "page", (char *) 0);
                 if (complain)
-                    raw_printf("Cannot exec %s.", gc.catmore);
+                    raw_printf(_("Cannot exec %s."), gc.catmore);
             }
             if (complain)
                 sleep(10); /* want to wait_synch() but stdin is gone */

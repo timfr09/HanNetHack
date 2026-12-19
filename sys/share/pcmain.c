@@ -279,7 +279,7 @@ _CrtSetReportFile(_CRT_ASSERT, _CRTDBG_FILE_STDERR);*/
 
 #ifdef NOCWD_ASSUMPTIONS
     if (!validate_prefix_locations(failbuf)) {
-        raw_printf("Some invalid directory locations were specified:\n\t%s\n",
+        raw_printf(_("Some invalid directory locations were specified:\n\t%s\n"),
                    failbuf);
         nethack_exit(EXIT_FAILURE);
     }
@@ -436,7 +436,7 @@ _CrtSetReportFile(_CRT_ASSERT, _CRTDBG_FILE_STDERR);*/
      */
     nhfp = create_levelfile(0, (char *) 0);
     if (!nhfp) {
-        raw_print("Cannot create lock file");
+        raw_print(_("Cannot create lock file"));
     } else {
         svh.hackpid = 1;
         Sfo_int(nhfp, &svh.hackpid, "svh.hackpid");
@@ -556,7 +556,7 @@ process_options(int argc, char *argv[])
                 argv++;
                 (void) strncpy(svp.plname, argv[0], sizeof(svp.plname) - 1);
             } else
-                raw_print("Player name expected after -u");
+                raw_print(_("Player name expected after -u"));
             break;
 #ifndef AMIGA
         case 'I':
@@ -625,7 +625,7 @@ process_options(int argc, char *argv[])
                 flags.initrole = i;
                 break;
             } else
-                raw_printf("\nUnknown switch: %s", argv[0]);
+                raw_printf(_("\nUnknown switch: %s"), argv[0]);
         /* FALL THROUGH */
         case '?':
             nhusage();

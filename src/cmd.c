@@ -3318,7 +3318,7 @@ parseautocomplete(char *autocomplete, boolean condition)
     }
 
     /* not a real extended command */
-    raw_printf("Bad autocomplete: invalid extended command '%s'.",
+    raw_printf(_("Bad autocomplete: invalid extended command '%s'."),
                autocomplete);
     wait_synch();
 }

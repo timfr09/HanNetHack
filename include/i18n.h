@@ -84,6 +84,8 @@ extern char *apply_korean_postpositions(char *str);
 #define apply_korean_postpositions(str) (str)
 
 #endif /* ENABLE_NLS */
+/* Mark a context-qualified literal for deferred C_ lookup. */
+#define NC_(Context, String) String
 
 /*
  * UTF-8 helpers.  Always available regardless of NLS setting so

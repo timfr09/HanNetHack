@@ -23,6 +23,7 @@ class NetHackQtExtCmdRequestor : public QDialog {
     Q_OBJECT
 
 protected:
+    void inputMethodEvent(QInputMethodEvent *event) override;
     virtual void keyPressEvent(QKeyEvent *event);
 
 public:

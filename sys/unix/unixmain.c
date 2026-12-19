@@ -171,6 +171,10 @@ main(int argc, char *argv[])
 #ifdef WINCHAIN
     commit_windowchain();
 #endif
+#ifdef QT_GRAPHICS
+    /* Qt builds its translated menus during window initialization. */
+    dlb_init();
+#endif
     init_nhwindows(&argc, argv); /* now we can set up window system */
 #ifdef _M_UNIX
     init_sco_cons();
@@ -206,7 +210,9 @@ main(int argc, char *argv[])
         (void) signal(SIGINT, SIG_IGN);
     }
 
+#ifndef QT_GRAPHICS
     dlb_init(); /* must be before newgame() */
+#endif
 
     /*
      * Initialize the vision system.  This must be before mklev() on a

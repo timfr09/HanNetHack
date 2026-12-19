@@ -463,7 +463,8 @@ extern struct nomakedefs_s nomakedefs;
 #if !defined(CROSS_TO_WASM) /* no popen in WASM */
 #define PANICTRACE_GDB
 #endif
-#ifdef CROSS_TO_WASM
+#if defined(CROSS_TO_WASM) || defined(CROSS_TO_3DS)
+/* Neither target can fork an external save-file compressor. */
 #undef COMPRESS
 #endif
 #endif

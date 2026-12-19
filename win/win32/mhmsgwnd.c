@@ -646,7 +646,7 @@ onPaint(HWND hWnd)
             /* convert to UNICODE stripping newline */
             strcpy(tmptext, data->window_text[i].text);
             strip_newline(tmptext);
-            NH_A2W(tmptext, wbuf, BUFSZ);
+            NH_A2W(tmptext, wbuf, SIZE(wbuf));
             wbuf[SIZE(wbuf) - 1] = '\0';
             wlen = _tcslen(wbuf);
             setMsgTextColor(hdc, i < (MSG_LINES - data->lines_last_turn));
@@ -671,11 +671,15 @@ onPaint(HWND hWnd)
 
                 nbuf = wbuf;
                 nlen = wlen;
-                while (nlen) {
-                    /* Get the number of characters that fit on the line */
-                    GetTextExtentExPoint(hdc, nbuf, nlen,
-                                         draw_rt.right - draw_rt.left,
-                                         &numfit, NULL, &size);
+                while (nlen > 0) {
+                    /* During layout a line may be narrower than one glyph.
+                       Never advance by an undefined or zero fit count. */
+                    int width = draw_rt.right - draw_rt.left;
+                    if (width <= 0
+                        || !GetTextExtentExPoint(hdc, nbuf, nlen, width,
+                                                 &numfit, NULL, &size)
+                        || numfit <= 0 || numfit > nlen)
+                        break;
                     /* Search back to a space */
                     nnum = numfit;
                     if (numfit < nlen) {
@@ -687,7 +691,7 @@ onPaint(HWND hWnd)
                     }
                     nbuf += nnum;
                     nlen -= nnum;
-                    if (*nbuf == ' ') {
+                    if (nlen && *nbuf == ' ') {
                         nbuf++;
                         nlen--;
                     }

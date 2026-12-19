@@ -1098,7 +1098,7 @@ cnf_line_PANICTRACE_GDB(char *bufp)
 staticfn boolean
 cnf_line_GDBPATH(char *bufp)
 {
-#if defined(PANICTRACE) && !defined(VMS)
+#if defined(PANICTRACE) && defined(PANICTRACE_GDB) && !defined(VMS)
     if (!file_exists(bufp)) {
         config_error_add("File specified in GDBPATH does not exist");
         return FALSE;
@@ -1113,7 +1113,7 @@ cnf_line_GDBPATH(char *bufp)
 staticfn boolean
 cnf_line_GREPPATH(char *bufp)
 {
-#if defined(PANICTRACE) && !defined(VMS)
+#if defined(PANICTRACE) && defined(PANICTRACE_GDB) && !defined(VMS)
     if (!file_exists(bufp)) {
         config_error_add("File specified in GREPPATH does not exist");
         return FALSE;

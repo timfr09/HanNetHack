@@ -89,7 +89,7 @@ MENUCOLOR=" cursed .* \(being worn\)" = orange&underline
 #
 # number_pad option can have an optional value of 0 (off), 1 (on), 
 # or 2(on,legacy-mode) which causes 5='g', alt-5='G', alt-0='I'
-OPTIONS=time,noshowexp,!number_pad,lit_corridor,mouse_support:1
+OPTIONS=time,noshowexp,number_pad:0,lit_corridor,mouse_support:1
 
 # Make commands that ask for an inventory item pop up a menu
 OPTIONS=force_invmenu
@@ -115,16 +115,20 @@ OPTIONS=suppress_alert:3.3.1
 OPTIONS=map_mode:tiles,scroll_margin:10
 
 # Message window settings
-OPTIONS=font_message:Arial,font_size_message:14,align_message:top
+#OPTIONS=font_message:Arial
+OPTIONS=font_size_message:14,align_message:top
 
 # Menu settings
-OPTIONS=font_menu:Arial,font_size_menu:14
+#OPTIONS=font_menu:Arial
+OPTIONS=font_size_menu:14
 
 # Text settings
-OPTIONS=font_text:Courier New,font_size_text:14
+#OPTIONS=font_text:Courier New
+OPTIONS=font_size_text:14
 
 # Status window settings
-OPTIONS=font_status:Courier New,font_size_status:14
+#OPTIONS=font_status:Courier New
+OPTIONS=font_size_status:14
 
 # Other
 OPTIONS=hilite_pet,!toptenwin

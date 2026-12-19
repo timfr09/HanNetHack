@@ -10,9 +10,9 @@
 #ifdef DLB
 #include "dlb.h"
 #endif
-#include <sys\stat.h>
+#include <sys/stat.h>
 #include <errno.h>
-#include <ShlObj.h>
+#include <shlobj.h>
 
 static void nhusage(void);
 char *exename(void);
@@ -567,41 +567,33 @@ copy_symbols_content(void)
 {
     char dst_path[MAX_PATH], interim_path[MAX_PATH], orig_path[MAX_PATH];
 
-    boolean no_template = FALSE;
+    const char *source = SYMBOLS;
+    char template_path[MAX_PATH];
 
-    /* Using the SYSCONFPREFIX path, lock it so that it does not change */
+    /* An older installation may have generated symbols.template beside
+       the executable. Prefer the newer distribution file on upgrade. */
     fqn_prefix_locked[SYSCONFPREFIX] = TRUE;
-
     strcpy(orig_path, gf.fqn_prefix[DATAPREFIX]);
-    strcat(orig_path, SYMBOLS_TEMPLATE);
+    strcat(orig_path, SYMBOLS);
+    strcpy(template_path, gf.fqn_prefix[DATAPREFIX]);
+    strcat(template_path, SYMBOLS_TEMPLATE);
+    if (file_newer(template_path, orig_path)) {
+        source = SYMBOLS_TEMPLATE;
+        strcpy(orig_path, template_path);
+    }
     strcpy(interim_path, gf.fqn_prefix[SYSCONFPREFIX]);
     strcat(interim_path, SYMBOLS_TEMPLATE);
     strcpy(dst_path, gf.fqn_prefix[SYSCONFPREFIX]);
     strcat(dst_path, SYMBOLS);
 
-    if (!file_exists(orig_path)) {
-        char alt_orig_path[MAX_PATH];
-
-        strcpy(alt_orig_path, gf.fqn_prefix[DATAPREFIX]);
-        strcat(alt_orig_path, SYMBOLS);
-        if (file_exists(alt_orig_path)) {
-            no_template = TRUE;
-            /* <dist>symbols -> <dist>symbols.template */
-            copy_file(gf.fqn_prefix[DATAPREFIX], SYMBOLS_TEMPLATE,
-                      gf.fqn_prefix[DATAPREFIX], SYMBOLS, TRUE);
-        }
-    }
-    if (!file_exists(interim_path) || file_newer(orig_path, interim_path)) {
-        /* <dist>symbols.template -> <playground>symbols.template */
+    if (!file_exists(interim_path) || file_newer(orig_path, interim_path))
         copy_file(gf.fqn_prefix[SYSCONFPREFIX], SYMBOLS_TEMPLATE,
-                  gf.fqn_prefix[DATAPREFIX], SYMBOLS_TEMPLATE, TRUE);
-    }
+                  gf.fqn_prefix[DATAPREFIX], source, TRUE);
     if (!file_exists(dst_path) || file_newer(interim_path, dst_path)) {
         /* <playground>symbols.template -> <playground>symbols */
         copy_file(gf.fqn_prefix[SYSCONFPREFIX], SYMBOLS,
                   gf.fqn_prefix[SYSCONFPREFIX], SYMBOLS_TEMPLATE, TRUE);
     }
-    nhUse(no_template);
 }
 
 void

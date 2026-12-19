@@ -203,6 +203,8 @@ nhmain(int argc, char *argv[])
 #ifdef WINCHAIN
     commit_windowchain();
 #endif
+    /* Load the catalog before the first window and name prompt. */
+    dlb_init();
     init_nhwindows(&argc, argv); /* now we can set up window system */
 #ifdef _M_UNIX
     init_sco_cons();
@@ -238,8 +240,6 @@ nhmain(int argc, char *argv[])
         (void) signal(SIGINT, SIG_IGN);
 #endif
     }
-
-    dlb_init(); /* must be before newgame() */
 
     /*
      * Initialize the vision system.  This must be before mklev() on a

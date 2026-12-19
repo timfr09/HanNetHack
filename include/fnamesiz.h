@@ -30,7 +30,9 @@
 #define BONESSIZE sizeof(BONESINIT)
 #endif
 #if defined(WIN32)
-#define LOCKNAMESIZE (PL_NSIZ + 25) /* long enough for username+-+name+.99 */
+/* Each UTF-8 byte in a Windows lock or save name can become %XX. */
+#define WIN_ENCODED_NAME_SIZE (3 * (PL_NSIZ - 1) + 1)
+#define LOCKNAMESIZE (WIN_ENCODED_NAME_SIZE + 25)
 #define LOCKNAMEINIT ""
 #define BONESINIT "bonesnn.xxx.le"
 #define BONESSIZE sizeof(BONESINIT)
@@ -78,7 +80,9 @@
 #define SAVE_EXTENSION ""
 #endif
 
-#ifndef MICRO
+#ifdef WIN32
+#define SAVESIZE (WIN_ENCODED_NAME_SIZE + sizeof(SAVE_EXTENSION) + INDSIZE)
+#elif !defined(MICRO)
 #define SAVESIZE (PL_NSIZ + sizeof(SAVEX) + sizeof(SAVE_EXTENSION) + INDSIZE)
 #else
 #define SAVESIZE FILENAME

@@ -3,6 +3,7 @@
 /* NetHack may be freely redistributed.  See license for details. */
 
 #include "winMS.h"
+#include "mhfont.h"
 #include <commdlg.h>
 #include "config.h"
 #if !defined(PATCHLEVEL_H)
@@ -1136,6 +1137,7 @@ About(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
 
     switch (message) {
     case WM_INITDIALOG:
+        mswin_dialog_font(hDlg);
         getversionstring(buf, sizeof buf);
         SetDlgItemText(hDlg, IDC_ABOUT_VERSION,
                        NH_A2W(buf, wbuf, BUFSZ));

@@ -78,7 +78,7 @@ const
 
 #if defined(MSDOS) || defined(OS2) || defined(TOS) || defined(WIN32)
 #if !defined(__DJGPP__) && !defined(__MINT__)
-#include <sys\stat.h>
+#include <sys/stat.h>
 #else
 #include <sys/stat.h>
 #endif
@@ -269,7 +269,7 @@ fname_encode(
             return callerbuf;
 
         if (*sp == quotechar) {
-            (void) sprintf(op, "%c%02X", quotechar, *sp);
+            (void) sprintf(op, "%c%02X", quotechar, (unsigned int) (uchar) *sp);
             op += 3;
             cnt += 3;
         } else if ((strchr(legal, *sp) != 0)
@@ -278,7 +278,7 @@ fname_encode(
             *op = '\0';
             cnt++;
         } else {
-            (void) sprintf(op, "%c%02X", quotechar, *sp);
+            (void) sprintf(op, "%c%02X", quotechar, (unsigned int) (uchar) *sp);
             op += 3;
             cnt += 3;
         }

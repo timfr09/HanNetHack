@@ -2531,6 +2531,9 @@ shim_cb(const char *name, void *ret_ptr, const char *fmt, ...)
          * objects, monsters and the hero (the stereo floor plane and
          * the terrain under the hero) */
         iflags.use_background_glyph = TRUE;
+        /* The boot frame precedes the language catalog. Redraw its legend
+           before the system keyboard covers the bottom screen. */
+        nh3ds_render_frame();
     } else if (!strcmp(name, "shim_player_selection")) {
         /* generic role/race/gender/alignment menus (the core's
          * genl setup drives this windowport's own menus) */
@@ -2680,22 +2683,40 @@ shim_cb(const char *name, void *ret_ptr, const char *fmt, ...)
         const char *str = args[7].s ? args[7].s : "";
 
         if (nh3ds_menu.active && w == nh3ds_menu.win) {
-            if (nh3ds_menu.n < NH3DS_MAXMENU) {
-                struct nh3ds_menuitem *m = &nh3ds_menu.item[nh3ds_menu.n];
+            /* Non-selectable instructions have no detail pane. Wrap
+               them into menu rows, preserving selectable item IDs. */
+            do {
+                struct nh3ds_menuitem *m;
+                int len;
 
+                if (nh3ds_menu.n >= NH3DS_MAXMENU) {
+                    nh3ds_menu.trunc = TRUE;
+                    break;
+                }
+                m = &nh3ds_menu.item[nh3ds_menu.n++];
                 m->id = *(const ANY_P *) (const void *) (uintptr_t)
                             args[2].i;
                 m->ch = ch;
                 m->gch = (char) args[4].i;
                 m->attr = args[5].i;
                 m->clr = args[6].i;
-                (void) strncpy(m->str, str, sizeof m->str - 1);
-                m->str[sizeof m->str - 1] = '\0';
                 m->itemflags = (unsigned) args[8].i;
-                ++nh3ds_menu.n;
-            } else {
-                nh3ds_menu.trunc = TRUE;
-            }
+                len = m->id.a_void ? (int) strlen(str)
+                                   : nh3ds_wrap(str, TOP_COLS - 2);
+                if (len >= (int) sizeof m->str) {
+                    len = sizeof m->str - 1;
+                    while (len && (str[len] & 0xc0) == 0x80)
+                        --len;
+                }
+                memcpy(m->str, str, len);
+                m->str[len] = '\0';
+                if (m->id.a_void || !len)
+                    break;
+                str += len;
+                while (*str == ' ')
+                    ++str;
+                ch = 0;
+            } while (*str);
         }
     } else if (!strcmp(name, "shim_end_menu")) {
         const char *prompt = args[1].s;

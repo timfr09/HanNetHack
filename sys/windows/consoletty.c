@@ -19,10 +19,11 @@
 #include "win32api.h"
 #include "winos.h"
 #include "hack.h"
+#include "i18n.h"
 #include "wintty.h"
-#include <VersionHelpers.h>
-#include <sys\types.h>
-#include <sys\stat.h>
+#include <versionhelpers.h>
+#include <sys/types.h>
+#include <sys/stat.h>
 #include <tlhelp32.h>  /* for WindowsTerminal confirmation */
 #include <locale.h>
 #ifndef INTEGER_H
@@ -333,7 +334,7 @@ const char *esc_seq_bkcolors[CLR_MAX] = { 0 };
 /* function prototypes */
 
 static BOOL CtrlHandler(DWORD);
-static void xputc_core_ConsoleAPI(char);
+static void xputc_core_ConsoleAPI(WCHAR);
 static void xputc_core_wt(int, int);
 void cmov(int, int);
 void nocmov(int, int);
@@ -918,28 +919,67 @@ cmov(int x, int y)
 
 RESTORE_WARNING_FORMAT_NONLITERAL
 
-void
-xputs(const char *s)
+/* The tty port sends text one byte at a time and advances curx only
+   after a complete character. Keep map symbols on their own path. */
+static void
+console_text_byte(unsigned char ch)
 {
-    int k;
+    static char seq[5];
+    static int used;
+    WCHAR wc[2];
+    int n;
 
-    if (s) {
-        if (console.WindowsTerminal) {
-            for (k = 0; s[k]; ++k)
-                xputc_core_wt(s[k], 0);
-        } else {
-            /* console.ConsoleAPI */
-            int slen = (int) strlen(s);
+    if (ch >= 0x80 && console.has_unicode && is_korean_locale()) {
+        if (ch >= 0xc2 && ch <= 0xf4) {
+            seq[0] = ch;
+            used = 1;
+            return;
+        }
+        if (used && (ch & 0xc0) == 0x80 && used < 4) {
+            seq[used++] = ch;
+            if (used < utf8_char_len((unsigned char) seq[0]))
+                return;
+            seq[used] = 0;
+            n = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, seq,
+                                    used, wc, 2);
+            used = 0;
+            if (n) {
+                if (console.WindowsTerminal) {
+                    DWORD written;
 
-            if (ttyDisplay)
-                set_console_cursor(ttyDisplay->curx, ttyDisplay->cury);
-            else
-                set_console_cursor(console.cursor.X, console.cursor.Y);
-            for (k = 0; k < slen && s[k]; ++k) {
-                xputc_core_ConsoleAPI((int) s[k]);
+                    if (!isatty(1))
+                        fputs(seq, stdout);
+                    else if (console.is_ready)
+                        WriteConsoleW(console.hConOut, wc, n, &written, NULL);
+                } else {
+                    boolean wide = utf8_char_width(seq) == 2
+                                   && console.cursor.X + 1 < console.width;
+
+                    xputc_core_ConsoleAPI(wc[0]);
+                    if (wide)
+                        xputc_core_ConsoleAPI(n == 2 ? wc[1] : L' ');
+                }
+                return;
             }
         }
     }
+    used = 0;
+    if (console.WindowsTerminal)
+        xputc_core_wt(ch, 0);
+    else
+        xputc_core_ConsoleAPI(console.has_unicode && ch >= 0x80
+                             ? console.cpMap[ch] : ch);
+}
+
+void
+xputs(const char *s)
+{
+    if (!s)
+        return;
+    if (console.ConsoleAPI && ttyDisplay)
+        set_console_cursor(ttyDisplay->curx, ttyDisplay->cury);
+    while (*s)
+        console_text_byte(*s++);
 }
 
 /* xputc_core() and g_putch() are the only routines that actually place
@@ -949,13 +989,13 @@ int
 xputc(int ch)
 {
     if (console.WindowsTerminal) {
-        xputc_core_wt(ch, 0);
+        console_text_byte(ch);
     } else {
         int x = ttyDisplay->curx, y = ttyDisplay->cury;
 
         if (x < console.width && y < console.height) {
             set_console_cursor(ttyDisplay->curx, ttyDisplay->cury);
-            xputc_core_ConsoleAPI((char) ch);
+            console_text_byte(ch);
         }
     }
     return ch;
@@ -990,7 +1030,7 @@ xputc_core_wt(int ch, int xcwflags)
             wch[1] = 0;
             /* we have to convert it to UTF-8 for utf8str */
             ccount =
-                WideCharToMultiByte(CP_UTF8, 0, wch, -1, (char *) utf8str,
+                WideCharToMultiByte(CP_UTF8, 0, wch, 1, (char *) utf8str,
                                     (int) sizeof utf8str, NULL, NULL);
         }
     } else {
@@ -1006,7 +1046,7 @@ xputc_core_wt(int ch, int xcwflags)
 }
 
 void
-xputc_core_ConsoleAPI(char ch)
+xputc_core_ConsoleAPI(WCHAR ch)
 {
     DWORD ccount = 1; /* default to non-zero */
     boolean inverse = FALSE;
@@ -1043,8 +1083,7 @@ xputc_core_ConsoleAPI(char ch)
                 (inverse) ? BACKGROUND_INTENSITY : FOREGROUND_INTENSITY;
 
         cell.attribute_consoleAPI = console.api.attribute;
-        cell.character_consoleAPI =
-            (console.has_unicode ? console.cpMap[ch] : ch);
+        cell.character_consoleAPI = ch;
         if (ccount) {
             buffer_write_ConsoleAPI(console.api.back_buffer, &cell,
                                     console.cursor);
@@ -1147,18 +1186,21 @@ console_g_putch(int in_ch)
 void
 g_pututf8(uint8 *sequence)
 {
-    DWORD ccount = 0;
-    static uint8 utf8str[MAX_UTF8_SEQUENCE];
-
     if (console.WindowsTerminal) {
-        ccount = snprintf((char *) utf8str, sizeof utf8str, "%s",
-                          (char *) sequence);
+        buffer_write_wt(sequence, strlen((const char *) sequence));
+    } else {
+        WCHAR wc[2];
+        int n = MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS,
+                                    (const char *) sequence,
+                                    (int) strlen((const char *) sequence),
+                                    wc, 2);
 
-        if (ttyDisplay->topl_utf8 && (windowprocs.wincap2 & WC2_U_UTF8STR)) {
-            ttyDisplay->curx++;
-        }
-        buffer_write_wt(utf8str, ccount);
+        /* The classic map buffer has one WCHAR per square. */
+        set_console_cursor(ttyDisplay->curx, ttyDisplay->cury);
+        xputc_core_ConsoleAPI(n == 1 ? wc[0] : L'?');
     }
+    if (ttyDisplay->topl_utf8 && (windowprocs.wincap2 & WC2_U_UTF8STR))
+        ttyDisplay->curx++;
 }
 
 const char *
@@ -1610,7 +1652,7 @@ void
 term_end_extracolor(void)
 {
     static char escseq[] = "\x1b[0m";
-    static const size_t sz = sizeof escseq;
+    static const size_t sz = sizeof escseq - 1;
 
     buffer_write_wt((uint8_t *) escseq, sz);
 }
@@ -1981,7 +2023,11 @@ nethack_enter_consoletty(void)
                   GetWindowLong(console.hWnd, GWL_STYLE)
                      & ~WS_MAXIMIZEBOX & ~WS_SIZEBOX);
 #endif
-    if ((iflags.wt_how == wt_not_in_config_at_all)
+    /* Wineconsole accepts VT mode but displays the escapes literally. */
+    if (iflags.wt_how == wt_not_in_config_at_all
+        && GetProcAddress(GetModuleHandleA("ntdll.dll"), "wine_get_version")) {
+        console.WindowsTerminal = FALSE;
+    } else if ((iflags.wt_how == wt_not_in_config_at_all)
         /* the default is WindowsTerminal now */
         || (iflags.wt_how == wt_in_config_not_negated)) {
         console.WindowsTerminal = TRUE;
@@ -2443,7 +2489,7 @@ buffer_write_wt(uint8_t *buffer, size_t sz)
     DWORD unused;
 
     if (!isatty(1)) {
-        fprintf(stdout, "%s", buffer);
+        fwrite(buffer, 1, sz, stdout);
     } else {
         if (!console.is_ready)
             return;
@@ -2675,32 +2721,34 @@ tty_utf8graphics_fixup(void)
             /* the code page */
             SetConsoleOutputCP(65001);
             console.active.code_page = GetConsoleOutputCP();
-            /* the font */
-            console_font_info.cbSize = sizeof(console_font_info);
-            BOOL success = GetCurrentConsoleFontEx(console.hConOut, FALSE,
-                                                   &console_font_info);
-            /* Try DejaVu Sans Mono for Powerline */
-            wcscpy_s(console_font_info.FaceName,
-                     sizeof(console_font_info.FaceName)
-                         / sizeof(console_font_info.FaceName[0]),
-                     L"DejaVu Sans Mono for Powerline");
-            console_font_info.cbSize = sizeof(console_font_info);
-            success = SetCurrentConsoleFontEx(console.hConOut, FALSE,
-                                              &console_font_info);
-            if (!success) {
-                /* Next, try Lucida Console */
+            if (!is_korean_locale()) {
+                /* the font */
+                console_font_info.cbSize = sizeof(console_font_info);
+                BOOL success = GetCurrentConsoleFontEx(console.hConOut, FALSE,
+                                                       &console_font_info);
+                /* Try DejaVu Sans Mono for Powerline */
                 wcscpy_s(console_font_info.FaceName,
                          sizeof(console_font_info.FaceName)
                              / sizeof(console_font_info.FaceName[0]),
-                         L"Lucida Console");
+                         L"DejaVu Sans Mono for Powerline");
                 console_font_info.cbSize = sizeof(console_font_info);
                 success = SetCurrentConsoleFontEx(console.hConOut, FALSE,
                                                   &console_font_info);
-            }
-            nhassert(success);
-            if (success) {
-                console.active.font_info = console_font_info;
-                console.font_changed = TRUE;
+                if (!success) {
+                    /* Next, try Lucida Console */
+                    wcscpy_s(console_font_info.FaceName,
+                             sizeof(console_font_info.FaceName)
+                                 / sizeof(console_font_info.FaceName[0]),
+                             L"Lucida Console");
+                    console_font_info.cbSize = sizeof(console_font_info);
+                    success = SetCurrentConsoleFontEx(console.hConOut, FALSE,
+                                                      &console_font_info);
+                }
+                nhassert(success);
+                if (success) {
+                    console.active.font_info = console_font_info;
+                    console.font_changed = TRUE;
+                }
             }
         }
         /* the console mode */
@@ -2841,7 +2889,7 @@ void
 check_and_set_font(void)
 {
     if (console.ConsoleAPI) {
-        if (!check_font_widths()) {
+        if (!is_korean_locale() && !check_font_widths()) {
             if (wizard) {
                 const char *msg =
                     "WARNING: glyphs too wide in console font."

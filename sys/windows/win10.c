@@ -4,7 +4,7 @@
 
 #include "win10.h"
 #include <process.h>
-#include <VersionHelpers.h>
+#include <versionhelpers.h>
 
 #include "hack.h"
 

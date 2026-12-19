@@ -549,7 +549,7 @@ static int optfn_##a(int, int, boolean, char *, char *);
            On, Yes, No, No, NoAlias, &flags.null, Term_False,
            "allow nulls to be sent to terminal")
     NHOPTC(number_pad, General, 1, opt_in, set_in_game,
-                No, Yes, No, Yes, NoAlias,
+                Yes, Yes, No, Yes, NoAlias,
                 "use the number pad for movement")
     NHOPTC(objects, Advanced, MAXOCLASSES, opt_in, set_in_config,
                 No, Yes, No, No, NoAlias,

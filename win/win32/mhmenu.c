@@ -294,6 +294,7 @@ MenuWndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
     switch (message) {
     case WM_INITDIALOG: {
+        mswin_dialog_font(hWnd);
 
         HDC hdc = GetDC(control);
         data = (PNHMenuWindow) malloc(sizeof(NHMenuWindow));
@@ -1472,7 +1473,7 @@ onListChar(HWND hWnd, HWND hwndList, WORD ch)
             char buf[BUFSZ];
 
             reset_menu_count(hwndList, data);
-            if (mswin_getlin_window("Search for:", buf, BUFSZ) == IDCANCEL) {
+            if (mswin_getlin_window(_("Search for:"), buf, BUFSZ) == IDCANCEL) {
                 strcpy(buf, "\033");
             }
             if (data->is_active)

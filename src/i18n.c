@@ -17,12 +17,14 @@
 #define R_OK 4
 #endif
 #define setenv(name, value, overwrite) _putenv_s(name, value)
-/*
- * Minimal wcwidth implementation for Windows.
- * Returns 2 for CJK wide characters, 0 for control, 1 otherwise.
- */
+#else
+#include <unistd.h>
+#endif
+
+#if defined(_MSC_VER) || defined(__MINGW32__) || defined(__3DS__)
+/* These targets lack a usable system wcwidth declaration. */
 static int
-wcwidth(wchar_t wc)
+nh_wcwidth(wchar_t wc)
 {
     if (wc == 0)
         return 0;
@@ -41,28 +43,8 @@ wcwidth(wchar_t wc)
         return 2;
     return 1;
 }
-#elif defined(__MINGW32__)
-#include <unistd.h>
-/*
- * MinGW: <wchar.h> does not declare wcwidth(); match MSVC minimal logic.
- */
-static int
-wcwidth(wchar_t wc)
-{
-    if (wc == 0)
-        return 0;
-    if (wc < 0x20 || (wc >= 0x7f && wc < 0xa0))
-        return -1;
-    if ((wc >= 0x1100 && wc <= 0x115f) || wc == 0x2329 || wc == 0x232a
-        || (wc >= 0x2e80 && wc <= 0xa4cf && wc != 0x303f)
-        || (wc >= 0xac00 && wc <= 0xd7a3) || (wc >= 0xf900 && wc <= 0xfaff)
-        || (wc >= 0xfe10 && wc <= 0xfe19) || (wc >= 0xfe30 && wc <= 0xfe6f)
-        || (wc >= 0xff00 && wc <= 0xff60) || (wc >= 0xffe0 && wc <= 0xffe6))
-        return 2;
-    return 1;
-}
 #else
-#include <unistd.h>
+#define nh_wcwidth wcwidth
 #endif
 
 /*
@@ -125,7 +107,7 @@ utf8_display_width(const char *utf8str)
             int bl;
 
             if ((bl = utf8_one_wchar_msvc(utf8str, &wc)) > 0) {
-                int w = wcwidth(wc);
+                int w = nh_wcwidth(wc);
 
                 width += (w > 0) ? w : 1;
                 utf8str += bl;
@@ -139,7 +121,7 @@ utf8_display_width(const char *utf8str)
             width++;
             utf8str++;
         } else {
-            int w = wcwidth(wc);
+            int w = nh_wcwidth(wc);
             /* wcwidth returns -1 for non-printable, treat as 1 */
             width += (w > 0) ? w : 1;
             utf8str += len;
@@ -166,7 +148,7 @@ utf8_char_width(const char *utf8str)
 
 #ifdef _MSC_VER
     if (utf8_one_wchar_msvc(utf8str, &wc)) {
-        w = wcwidth(wc);
+        w = nh_wcwidth(wc);
         return (w > 0) ? w : 1;
     }
 #endif
@@ -174,7 +156,7 @@ utf8_char_width(const char *utf8str)
     if (len <= 0)
         return 1;
 
-    w = wcwidth(wc);
+    w = nh_wcwidth(wc);
     return (w > 0) ? w : 1;
 }
 

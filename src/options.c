@@ -397,6 +397,7 @@ staticfn int handler_align_misc(int);
 staticfn int handler_autounlock(int);
 staticfn int handler_disclose(void);
 staticfn int handler_menu_headings(void);
+staticfn void menu_control_row(winid, const char *, const char *, const char *);
 staticfn int handler_menu_objsyms(void);
 staticfn int handler_menustyle(void);
 staticfn int handler_msg_window(void);
@@ -8204,6 +8205,31 @@ get_menu_key_cmd(char ch)
         if (gm.mapped_menu_cmds[i].key == ch)
             return gm.mapped_menu_cmds[i].cmd;
     return MENUCMD_NONE;
+
+}
+
+/* get the index of the matching entry */
+int
+get_menu_key_cmd_idx_by_key(char ch)
+{
+    int i;
+
+    for (i = 0; i < MAX_MENU_MAPPED_CMDS; i++)
+        if (gm.mapped_menu_cmds[i].key == ch)
+            return i;
+    return MAX_MENU_MAPPED_CMDS;
+}
+
+/* get the index of the matching cmd entry */
+int
+get_menu_key_cmd_idx_by_cmd(enum menu_keyb_cmds cmd)
+{
+    int i;
+
+    for (i = 0; i < MAX_MENU_MAPPED_CMDS; i++)
+        if (gm.mapped_menu_cmds[i].cmd == cmd)
+            return i;
+    return MAX_MENU_MAPPED_CMDS;
 }
 
 /* initialize the default menu command keys */
@@ -9164,6 +9190,19 @@ doset_add_menu(
 }
 
 
+/* Align translated labels by screen columns, not UTF-8 byte count. */
+staticfn void
+menu_control_row(winid win, const char *label, const char *key, const char *desc)
+{
+    char buf[BUFSZ];
+    int left = 9 - utf8_display_width(label);
+    int gap = 11 - utf8_display_width(key);
+
+    Snprintf(buf, sizeof buf, "%*s%s  %s%*s%s", max(0, left), "", label,
+             key, max(1, gap), "", desc);
+    putstr(win, 0, buf);
+}
+
 /* display keys for menu actions; used by cmd.c '?i' and pager.c '?k' */
 void
 show_menu_controls(winid win, boolean dolist)
@@ -9179,10 +9218,8 @@ show_menu_controls(winid win, boolean dolist)
         { "Escape", N_("Cancel menu without making any choice(s)") },
         { (char *) 0, (char *) 0}
     };
-    static const char mc_fmt[] = "%8s     %-6s %s",
-                      mc_altfmt[] = "%9s  %-6s %s";
     char buf[BUFSZ];
-    const char *fmt, *arg;
+    const char *arg = "";
     const struct xtra_cntrls *xcp;
     boolean has_menu_shift = wc2_supported("menu_shift");
 
@@ -9196,79 +9233,65 @@ show_menu_controls(winid win, boolean dolist)
         int i;
         int cmd;
 
-        fmt = "%-7s %s";
         for (i = MENUCMD_NONE+1; i < NUM_MENUCMDS; i++) {
             cmd = default_menu_cmd_info[i].cmd;
             if ((cmd == MENUCMD_SHIFT_RIGHT
                  || cmd == MENUCMD_SHIFT_LEFT) && !has_menu_shift)
                 continue;
-            Sprintf(buf, fmt,
+            Sprintf(buf, "%-7s %s",
                     visctrl(get_menu_cmd_key(cmd)),
                     _(default_menu_cmd_info[i].desc));
             putstr(win, 0, buf);
         }
-        /* no separator before hardcoded */
-        fmt = "%s%-7s %s"; /* extra specifier to absorb 'arg' */
-        arg = ""; /* no extra prefix for 'dolist' */
-    } else { /* menu controls help: '?k' */
+    } else {
         putstr(win, 0, "");
-        Sprintf(buf, mc_altfmt, "", "Whole", "Current");
-        putstr(win, 0, buf);
-        Sprintf(buf, mc_altfmt, "", " Menu", " Page");
-        putstr(win, 0, buf);
-        Sprintf(buf, mc_fmt, "Select",
-                visctrl(get_menu_cmd_key(MENUCMD_SELECT_ALL)),
-                visctrl(get_menu_cmd_key(MENUCMD_SELECT_PAGE)));
-        putstr(win, 0, buf);
-        Sprintf(buf, mc_fmt, "Invert",
-                visctrl(get_menu_cmd_key(MENUCMD_INVERT_ALL)),
-                visctrl(get_menu_cmd_key(MENUCMD_INVERT_PAGE)));
-        putstr(win, 0, buf);
-        Sprintf(buf, mc_fmt, "Deselect",
-                visctrl(get_menu_cmd_key(MENUCMD_UNSELECT_ALL)),
-                visctrl(get_menu_cmd_key(MENUCMD_UNSELECT_PAGE)));
-        putstr(win, 0, buf);
+        menu_control_row(win, "", _("Whole menu"), _("Current page"));
+        menu_control_row(win, _("Select"),
+                         visctrl(get_menu_cmd_key(MENUCMD_SELECT_ALL)),
+                         visctrl(get_menu_cmd_key(MENUCMD_SELECT_PAGE)));
+        menu_control_row(win, _("Invert"),
+                         visctrl(get_menu_cmd_key(MENUCMD_INVERT_ALL)),
+                         visctrl(get_menu_cmd_key(MENUCMD_INVERT_PAGE)));
+        menu_control_row(win, _("Deselect"),
+                         visctrl(get_menu_cmd_key(MENUCMD_UNSELECT_ALL)),
+                         visctrl(get_menu_cmd_key(MENUCMD_UNSELECT_PAGE)));
         putstr(win, 0, "");
-        Sprintf(buf, mc_fmt, "Go to",
-                visctrl(get_menu_cmd_key(MENUCMD_NEXT_PAGE)),
-                "Next page");
-        putstr(win, 0, buf);
-        Sprintf(buf, mc_fmt, "",
-                visctrl(get_menu_cmd_key(MENUCMD_PREVIOUS_PAGE)),
-                "Previous page");
-        putstr(win, 0, buf);
-        Sprintf(buf, mc_fmt, "",
-                visctrl(get_menu_cmd_key(MENUCMD_FIRST_PAGE)),
-                "First page");
-        putstr(win, 0, buf);
-        Sprintf(buf, mc_fmt, "",
-                visctrl(get_menu_cmd_key(MENUCMD_LAST_PAGE)),
-                "Last page");
-        putstr(win, 0, buf);
+        menu_control_row(win, _("Go to"),
+                         visctrl(get_menu_cmd_key(MENUCMD_NEXT_PAGE)),
+                         _("Next page"));
+        menu_control_row(win, "",
+                         visctrl(get_menu_cmd_key(MENUCMD_PREVIOUS_PAGE)),
+                         _("Previous page"));
+        menu_control_row(win, "",
+                         visctrl(get_menu_cmd_key(MENUCMD_FIRST_PAGE)),
+                         _("First page"));
+        menu_control_row(win, "",
+                         visctrl(get_menu_cmd_key(MENUCMD_LAST_PAGE)),
+                         _("Last page"));
         if (has_menu_shift) {
-            Sprintf(buf, mc_fmt, "Pan view",
-                    visctrl(get_menu_cmd_key(MENUCMD_SHIFT_RIGHT)),
-                    "Right (perm_invent only)");
-            putstr(win, 0, buf);
-            Sprintf(buf, mc_fmt, "",
-                    visctrl(get_menu_cmd_key(MENUCMD_SHIFT_LEFT)),
-                    "Left");
-            putstr(win, 0, buf);
+            menu_control_row(win, _("Pan view"),
+                             visctrl(get_menu_cmd_key(MENUCMD_SHIFT_RIGHT)),
+                             _("Right (perm_invent only)"));
+            menu_control_row(win, "",
+                             visctrl(get_menu_cmd_key(MENUCMD_SHIFT_LEFT)),
+                             _("Left"));
         }
         putstr(win, 0, "");
-        Sprintf(buf, mc_fmt, "Search",
-                visctrl(get_menu_cmd_key(MENUCMD_SEARCH)),
-                "Exter a target string and invert all matching entries");
-        putstr(win, 0, buf);
+        menu_control_row(win, _("Search"),
+                         visctrl(get_menu_cmd_key(MENUCMD_SEARCH)),
+                         _("Enter a target string and invert all matching entries"));
         /* separator before hardcoded */
         putstr(win, 0, "");
-        fmt = "%9s  %-8s %s";
-        arg = "Other "; /* prefix for first hardcoded[] entry, then reset */
+        arg = C_("menu_controls", "Other");
     }
     for (xcp = hardcoded; xcp->key; ++xcp) {
-        Sprintf(buf, fmt, arg, xcp->key, _(xcp->desc));
-        putstr(win, 0, buf);
-        arg = "";
+        if (dolist) {
+            Sprintf(buf, "%-7s %s", xcp->key, _(xcp->desc));
+            putstr(win, 0, buf);
+        } else {
+            menu_control_row(win, arg, xcp->key, _(xcp->desc));
+            arg = "";
+        }
     }
 }
 

@@ -566,7 +566,7 @@ doextlist(void)
 {
     const struct ext_func_tab *efp = (struct ext_func_tab *) 0;
     char buf[BUFSZ], searchbuf[BUFSZ], descbuf[BUFSZ], promptbuf[QBUFSZ];
-    const char *cmd_desc;
+    const char *cmd_desc, *display_name, *display_desc;
     winid menuwin;
     anything any;
     menu_item *selected;
@@ -657,11 +657,17 @@ doextlist(void)
                     cmd_desc = strsubst(strcpy(descbuf, cmd_desc),
                                         " been genocided or become extinct",
                                         " been genocided");
-                /* if searching, skip this command if it doesn't match */
+                display_name = C_("extcmd", efp->ef_txt);
+                display_desc = C_("extcmd_desc", cmd_desc);
+                /* Search both the canonical command and the displayed text. */
                 if (*searchbuf
                     /* first try case-insensitive substring match */
                     && !strstri(efp->ef_txt, searchbuf)
                     && !strstri(cmd_desc, searchbuf)
+                    && !strstri(display_name, searchbuf)
+                    && !strstri(display_desc, searchbuf)
+                    && !pmatchi(searchbuf, display_name)
+                    && !pmatchi(searchbuf, display_desc)
                     /* wildcard support; most interfaces use case-insensitive
                        pmatch rather than regexp for menu searching */
                     && !pmatchi(searchbuf, efp->ef_txt)
@@ -673,18 +679,19 @@ doextlist(void)
                    heading with no subordinate entries on the search
                    results menu. */
                 if (!menushown[pass]) {
-                    Strcpy(buf, headings[pass]);
+                    Strcpy(buf, _(headings[pass]));
                     add_menu_heading(menuwin, buf);
                     menushown[pass] = 1;
                 }
                 if (iflags.menu_tab_sep) {
-                    Sprintf(buf, " %s\t%s\t%s", C_("extcmd", efp->ef_txt),
-                            doc_extcmd_flagstr(menuwin, efp), C_("extcmd_desc", cmd_desc));
+                    Snprintf(buf, sizeof buf, " %s\t%s\t%s", display_name,
+                             doc_extcmd_flagstr(menuwin, efp), display_desc);
                 } else {
-                    /* longest ef_txt at present is "wizrumorcheck" (13 chars);
-                       2nd field will be "    " or " [A]" or " [m]" or "[mA]" */
-                    Sprintf(buf, " %-14s %4s %s", C_("extcmd", efp->ef_txt),
-                            doc_extcmd_flagstr(menuwin, efp), C_("extcmd_desc", cmd_desc));
+                    int pad = 14 - utf8_display_width(display_name);
+
+                    Snprintf(buf, sizeof buf, " %s%*s %4s %s", display_name,
+                             max(0, pad), "", doc_extcmd_flagstr(menuwin, efp),
+                             display_desc);
                 }
                 add_menu_str(menuwin, buf);
                 ++n;
@@ -844,8 +851,8 @@ extcmd_via_menu(void)
             }
             prevaccelerator = accelerator;
             if (!acount || one_per_line) {
-                Sprintf(prompt, "%s%s [%s]", wastoolong ? _("or ") : "",
-                        choices[i]->ef_txt, choices[i]->ef_desc);
+                Snprintf(prompt, sizeof prompt, "%s%s [%s]", wastoolong ? _("or ") : "",
+                        choices[i]->ef_txt, C_("extcmd_desc", choices[i]->ef_desc));
             } else if (acount == 1) {
                 Sprintf(prompt, "%s%s or %s", wastoolong ? _("or ") : "",
                         choices[i - 1]->ef_txt, choices[i]->ef_txt);
@@ -2352,7 +2359,7 @@ handler_rebind_keys_add(boolean keyfirst)
             continue;
 
         any.a_int = (i + 1);
-        Sprintf(buf, "%s: %s", ec->ef_txt, ec->ef_desc);
+        Sprintf(buf, "%s: %s", ec->ef_txt, C_("extcmd_desc", ec->ef_desc));
         add_menu(win, &nul_glyphinfo, &any, '\0', 0, ATR_NONE, clr, buf,
              MENU_ITEMFLAGS_NONE);
     }
@@ -2485,7 +2492,7 @@ handler_change_autocompletions(void)
         any.a_int = (i + 1);
         Sprintf(buf, "%c %s: %s",
                 (ec->flags & AUTOCOMP_ADJ) ? '*' : ' ',
-                ec->ef_txt, ec->ef_desc);
+                ec->ef_txt, C_("extcmd_desc", ec->ef_desc));
         add_menu(win, &nul_glyphinfo, &any, '\0', 0, ATR_NONE, clr, buf,
                  (ec->flags & AUTOCOMPLETE)
                  ? MENU_ITEMFLAGS_SELECTED :
@@ -2556,7 +2563,11 @@ extcmds_match(const char *findstr, int ecmflags, int **matchlist)
         if (!findstr) {
             retmatchlist[mi++] = i;
         } else if (exactmatch) {
-            if (!strcmpi(findstr, extcmdlist[i].ef_txt)) {
+            /* Only resolve localized names on submission. Completion
+               appends bytes from the canonical English command. */
+            if (!strcmpi(findstr, extcmdlist[i].ef_txt)
+                || (is_korean_locale()
+                    && !strcmp(findstr, C_("extcmd", extcmdlist[i].ef_txt)))) {
                 retmatchlist[mi++] = i;
             }
         } else {
@@ -2609,18 +2620,23 @@ key2extcmddesc(uchar key)
             continue;
         j = misc_keys[i].nhkf;
         if (key == (uchar) gc.Cmd.spkeys[j])
-            return misc_keys[i].desc;
+            return _(misc_keys[i].desc);
     }
     /* finally, check whether 'key' is a command */
     if ((cmdbind = cmdbind_get(key)) != 0
         && cmdbind->cmd
         && (txt = cmdbind->cmd->ef_txt) != 0) {
-        Sprintf(key2cmdbuf, "%s (#%s)", cmdbind->cmd->ef_desc, txt);
+        Snprintf(key2cmdbuf, sizeof key2cmdbuf, "%s (#%s)",
+                 C_("extcmd_desc", cmdbind->cmd->ef_desc), txt);
 
         /* special case: for reqmenu prefix (normally 'm'), replace
            "prefix: request menu or modify command (#reqmenu)"
            with two-line "movement prefix:...\nnon-movement prefix:..." */
-        if (!strncmpi(key2cmdbuf, "prefix:", 7) && !strcmpi(txt, "reqmenu"))
+        if (is_korean_locale() && !strcmpi(txt, "reqmenu"))
+            Snprintf(key2cmdbuf, sizeof key2cmdbuf, "%s\n%s",
+                     _("movement prefix: move without autopickup and without attacking"),
+                     C_("extcmd_desc", cmdbind->cmd->ef_desc));
+        else if (!strncmpi(key2cmdbuf, "prefix:", 7) && !strcmpi(txt, "reqmenu"))
             (void) strsubst(key2cmdbuf, "prefix:",
                      /* relies on implicit concatenation of literal strings */
                             "movement prefix:"
@@ -2843,12 +2859,12 @@ keylist_putcmds(winid datawin, boolean docount,
                 continue;
             }
             if ((bind->cmd->flags & CMD_PARAM) != 0)
-                Sprintf(buf, "%-7s %-13s %s \"%s\"", key2txt(key, buf2),
-                        bind->cmd->ef_txt, bind->cmd->ef_desc,
+                Snprintf(buf, sizeof buf, "%-7s %-13s %s \"%s\"", key2txt(key, buf2),
+                        bind->cmd->ef_txt, C_("extcmd_desc", bind->cmd->ef_desc),
                         bind->param);
             else
-                Sprintf(buf, "%-7s %-13s %s", key2txt(key, buf2),
-                        bind->cmd->ef_txt, bind->cmd->ef_desc);
+                Snprintf(buf, sizeof buf, "%-7s %-13s %s", key2txt(key, buf2),
+                        bind->cmd->ef_txt, C_("extcmd_desc", bind->cmd->ef_desc));
             putstr(datawin, 0, buf);
             keys_used[i] = TRUE;
         }
@@ -2871,7 +2887,8 @@ keylist_putcmds(winid datawin, boolean docount,
             continue;
         }
         /* '#'+20 for one column here == 7+' '+13 for two columns above */
-        Sprintf(buf, "#%-20s %s", extcmd->ef_txt, extcmd->ef_desc);
+        Snprintf(buf, sizeof buf, "#%-20s %s", extcmd->ef_txt,
+                 C_("extcmd_desc", extcmd->ef_desc));
         putstr(datawin, 0, buf);
     }
     return count;
@@ -2960,7 +2977,7 @@ dokeylist(void)
         key = (uchar) gc.Cmd.spkeys[j];
         if (key && !mov_seen[key]
             && (pfx_seen[key] == j)) {
-            Sprintf(buf, "%-7s %s", key2txt(key, buf2), misc_keys[i].desc);
+            Sprintf(buf, "%-7s %s", key2txt(key, buf2), _(misc_keys[i].desc));
             putstr(datawin, 0, buf);
         }
     }
@@ -5623,7 +5640,7 @@ yn_function(
         /* when idx is still the same as gs.saved_pline_index, the interface
            didn't put the prompt into gs.saved_plines[]; we put a simplified
            version in there now (without response choices or default) */
-        Sprintf(dumplog_buf, "%s ", query);
+        Snprintf(dumplog_buf, sizeof dumplog_buf - 15, "%s ", query);
         (void) key2txt((uchar) res, eos(dumplog_buf));
         dumplogmsg(dumplog_buf);
     }

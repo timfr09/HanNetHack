@@ -2901,7 +2901,7 @@ msgstr "\"삐걱, 삐걱\""
 
 #: ../src/zap.c:6172
 msgid "\"scroll labeled README\", \"elven mithril-coat\", or \"Grimtooth\""
-msgstr "\"README라고 적힌 스크롤\", \"엘프 미스릴 코트\", 또는 \"그림투스\""
+msgstr "예를 들어 \"장검\"이나 \"long sword\"를 입력할 수 있습니다."
 
 #: ../src/sounds.c:149
 msgid "#an animal carcass being offered in sacrifice."
@@ -12557,7 +12557,7 @@ msgstr "(장비됨)"
 
 #: ../src/zap.c:6173
 msgid "(without the quotes)."
-msgstr "(따옴표 없이)."
+msgstr "따옴표는 빼고 입력하세요."
 
 #: ../src/mail.c:502
 msgid "**FR33 P0T10N 0F FULL H34L1NG**"
@@ -12601,7 +12601,7 @@ msgstr ", %3$d개 마디 중 %1$d%2$s"
 #: ../src/insight.c:2469
 #, c-format
 msgid ", %ld failed wish%s"
-msgstr ", 실패한 소원 %1$ld회%2$.0s"
+msgstr " (실패 %1$ld회)%2$.0s"
 
 #: ../src/pager.c:131
 #, c-format
@@ -14890,7 +14890,7 @@ msgstr "%s{을/를} 압축 해제할 수 없다."
 
 #: ../src/options.c:9115
 msgid "Cancel menu without making any choice(s)"
-msgstr "선택 없이 메뉴 취소"
+msgstr "선택을 취소하고 메뉴 닫기"
 
 #: ../src/apply.c:1373
 msgid "Candelabrum with candles but no fuel?"
@@ -15588,7 +15588,7 @@ msgstr "디버그 모드 명령어:"
 # ============================================================
 #: ../src/cmd.c:575
 msgid "Debugging Extended Commands"
-msgstr "확장 명령 목록"
+msgstr "디버그 확장 명령"
 
 #: ../src/eat.c:2183
 msgid "Delicious!  Must be a Macintosh!"
@@ -15846,7 +15846,7 @@ msgstr "둘리틀 박사!"
 
 #: ../src/zap.c:6186
 msgid "Doing so will preserve 'wishless' conduct."
-msgstr "그렇게 하면 '소원 없음' 행동을 유지할 수 있다."
+msgstr "그러면 '소원 빌지 않기' 도전을 이어갈 수 있습니다."
 
 #: ../src/options.c:1742
 msgid "Doing that so many times isn't very fruitful."
@@ -16159,11 +16159,11 @@ msgstr "디버거에 들어갈까요?"
 
 #: ../src/zap.c:6171
 msgid "Enter the name of an object, such as \"potion of monster detection\","
-msgstr "물건의 이름을 입력하세요, 예: \"괴물 탐지의 물약\","
+msgstr "원하는 물건의 이름을 입력하세요."
 
 #: ../src/allmain.c:579
 msgid "Entering the tutorial."
-msgstr "튜토리얼에 진입합니다."
+msgstr "튜토리얼을 시작합니다."
 
 #: ../src/do_name.c:1642
 msgid "Equal Rites"
@@ -16322,7 +16322,7 @@ msgstr "확장 명령 목록 검색어"
 # ============================================================
 #: ../src/cmd.c:574
 msgid "Extended commands"
-msgstr "확장 명령 목록"
+msgstr "확장 명령"
 
 #: ../src/insight.c:3141
 msgid "Extinct"
@@ -16562,7 +16562,7 @@ msgstr "넷핵에 대한 자세한 정보나 버그 신고는,"
 
 #: ../src/zap.c:6175
 msgid "For object types which come in stacks, you may specify a plural name"
-msgstr "묶음으로 오는 물건 유형의 경우 복수형 이름을 지정하거나"
+msgstr "여러 개를 묶을 수 있는 물건은 수량도 지정할 수 있습니다."
 
 #: ../src/zap.c:4972
 msgid "For some reason you are not affected."
@@ -17530,7 +17530,7 @@ msgstr "바보! 스스로를 쐈다!"
 
 #: ../src/options.c:9113
 msgid "If not on last page, advance one page;"
-msgstr "마지막 페이지가 아니면 다음 페이지로"
+msgstr "마지막 페이지가 아니면 다음 페이지로 이동"
 
 #: ../src/read.c:265
 msgid "If we weren't meant to eat animals, why are they made out of meat?"
@@ -17563,7 +17563,7 @@ msgstr "음식이 맘에 안 들면 찔러버릴 거야"
 #: ../src/zap.c:6188
 #, c-format
 msgid "If you specify an unrecognized object name %s%s time%s,"
-msgstr "인식되지 않는 물건 이름을 %1$s번%2$s 지정하면,%3$.0s"
+msgstr "알 수 없는 물건 이름을 %1$s 번%2$s 입력하면%3$.0s"
 
 # eat.c:1990 - 기름진 맛
 #: ../src/eat.c:1993
@@ -19146,7 +19146,7 @@ msgstr "아마도 모든 골드가 이 금고에서 도난당했다."
 
 #: ../src/zap.c:6181
 msgid "Most modifiers shown when viewing your inventory can be specified."
-msgstr "인벤토리에서 볼 수 있는 대부분의 수식어를 지정할 수 있다."
+msgstr "소지품에 표시되는 수식어 대부분을 영어로 쓸 수 있습니다."
 
 #: ../src/artifact.c:2015
 msgid "Most of the"
@@ -21059,7 +21059,7 @@ msgstr "강조 표시할 항목을 선택하세요:"
 
 #: ../src/options.c:320
 msgid "Select all items in entire menu"
-msgstr "전체 메뉴의 모든 항목 선택"
+msgstr "메뉴 전체 선택"
 
 #: ../src/options.c:326
 msgid "Select all items on current page"
@@ -22058,12 +22058,12 @@ msgstr "검색에서 돌아가기"
 
 #: ../src/end.c:96
 msgid "Switch from the tutorial back to regular play?"
-msgstr "튜토리얼에서 일반 게임으로 전환하시겠습니까?"
+msgstr "튜토리얼을 마치고 일반 게임으로 돌아가시겠습니까?"
 
 #: ../src/cmd.c:588
 #, c-format
 msgid "Switch to %s commands that don't autocomplete"
-msgstr "자동완성되지 않는 명령 %s{으로/로} 전환"
+msgstr "자동 완성이 안 되는 명령 %s"
 
 #: ../src/cmd.c:621
 msgid "Switch to showing all alphabetically, including debugging commands"
@@ -24284,7 +24284,7 @@ msgstr "보이지 않는 학자들"
 
 #: ../src/options.c:324
 msgid "Unselect all items in entire menu"
-msgstr "전체 메뉴의 모든 항목 선택 해제"
+msgstr "메뉴 전체 선택 해제"
 
 #: ../src/options.c:330
 msgid "Unselect all items on current page"
@@ -26086,11 +26086,11 @@ msgstr "다른 층에 나타났다!"
 
 #: ../src/zap.c:6179
 msgid "You may also specify various prefix values which might be used to"
-msgstr "물건을 수정하는 데 사용할 수 있는 다양한 접두사 값도"
+msgstr "물건 이름 앞에 수식어를 붙여 상태를 지정할 수도 있습니다."
 
 #: ../src/zap.c:6183
 msgid "You may specify 'nothing' to explicitly decline this wish."
-msgstr "'nothing'을 지정하여 소원을 명시적으로 거부할 수 있다."
+msgstr "소원을 거절하려면 '아무것도' 또는 'nothing'을 입력하세요."
 
 # sit.c:361 - 환각 상태일 때 오리너구리 메시지
 #: ../src/sit.c:365
@@ -27534,7 +27534,7 @@ msgstr "기도"
 
 #: ../src/zap.c:6189
 msgid "a randomly chosen item will be granted."
-msgstr "무작위로 선택된 물건이 주어진다."
+msgstr "무작위로 고른 물건을 받습니다."
 
 #: ../src/fountain.c:819
 msgid "a ring shining in its midst."
@@ -29991,12 +29991,12 @@ msgstr "획득 시도"
 # [조합] insight.c #conduct — 소원 시도(성공·실패 포함; 예전 "used"에서 변경)
 #: ../src/insight.c:2445
 msgid "attempted no wishes"
-msgstr "소원을 시도한 적이 없다"
+msgstr "소원을 한 번도 빌지 않았다"
 
 #: ../src/insight.c:2447
 #, c-format
 msgid "attempted %ld wish%s"
-msgstr "소원을 %1$ld회 시도했다%2$.0s"
+msgstr "소원을 %1$ld번 빌었다%2$.0s"
 
 #: ../src/trap.c:5149
 msgid "attempted teleport spell fails."
@@ -37127,8 +37127,8 @@ msgstr "폭발했다"
 
 #: ../src/trap.c:6379
 #, c-format
-msgid "exploding %s"
-msgstr "폭발하는 %s"
+msgid "an exploding %s"
+msgstr "%s 폭발"
 
 #: ../src/detect.c:1253
 msgid "exploding crystal ball"
@@ -44795,7 +44795,7 @@ msgstr "물체, 괴물, 또는 특수 지도 기호를 찾을 수 있다."
 
 #: ../src/zap.c:6327
 msgid "may wish for an object."
-msgstr "물건을 소원할 수 있다."
+msgstr "원하는 물건을 말해 보세요."
 
 #: ../src/zap.c:5883
 #, c-format
@@ -45295,7 +45295,7 @@ msgstr "적당히"
 
 #: ../src/zap.c:6180
 msgid "modify the item, such as \"uncursed\" or \"rustproof\" or \"+1\"."
-msgstr "\"저주받지 않은\" 또는 \"녹슬지 않는\" 또는 \"+1\"처럼 지정할 수 있다."
+msgstr "예를 들어 \"+1 장검\"이나 \"uncursed long sword\"를 입력하세요."
 
 #: ../src/obj_descr_i18n.c:516 ../src/objnam.c:698
 msgid "moist "
@@ -47551,7 +47551,7 @@ msgstr "파이"
 
 #: ../src/zap.c:6177
 msgid "pieces\"), although that aspect of your wish might not be granted."
-msgstr "조각\"처럼 수량을 지정할 수 있지만, 그 부분은 허락되지 않을 수 있다."
+msgstr "다만 원하는 수량을 모두 받지 못할 수도 있습니다."
 
 #: ../src/polyself.c:1240
 msgid "pierce"
@@ -53400,7 +53400,7 @@ msgstr "서큐버스"
 
 #: ../src/zap.c:6176
 msgid "such as \"potions of healing\", or specify a count, such as \"1000 gold"
-msgstr "\"치유의 물약들\"처럼, 또는 \"1000골드"
+msgstr "예를 들어 \"2 식량\"처럼 이름 앞에 숫자를 붙이세요."
 
 #: ../src/uhitm.c:3194
 msgid "suck in some slime and don't feel very well."
@@ -57370,7 +57370,7 @@ msgstr "아무것도 들고 있지 않다."
 
 #: ../src/options.c:9114
 msgid "when on last page, treat like Return"
-msgstr "마지막 페이지면 Return처럼 동작"
+msgstr "마지막 페이지에서는 Return과 동일"
 
 #: ../src/weapon.c:1369
 msgid "when you're more experienced"
@@ -60233,7 +60233,7 @@ msgid "pick-axe"
 msgstr "곡괭이"
 
 msgid "pieces\", although that aspect of your wish might not be granted."
-msgstr "조각\"처럼 수량을 지정할 수 있지만, 그 부분은 허락되지 않을 수 있다."
+msgstr "다만 원하는 수량을 모두 받지 못할 수도 있습니다."
 
 msgid "pole cleaver"
 msgstr "장대 절단기"
@@ -60971,7 +60971,7 @@ msgstr "도전 과제"
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "debugfuzzer"
-msgstr "debugfuzzer"
+msgstr "퍼즈 테스트"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
@@ -61016,7 +61016,7 @@ msgstr "탐험 모드"
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "fight"
-msgstr "fight"
+msgstr "강제 공격"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
@@ -61091,12 +61091,12 @@ msgstr "클래스별 발견"
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "levelchange"
-msgstr "levelchange"
+msgstr "레벨 변경"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "lightsources"
-msgstr "lightsources"
+msgstr "광원 목록"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
@@ -61151,7 +61151,7 @@ msgstr "던전 정보 보기"
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "panic"
-msgstr "panic"
+msgstr "패닉 테스트"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
@@ -61221,7 +61221,7 @@ msgstr "반복"
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "reqmenu"
-msgstr "reqmenu"
+msgstr "메뉴 요청"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
@@ -61241,12 +61241,12 @@ msgstr "문지르기"
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "run"
-msgstr "run"
+msgstr "달리기"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "rush"
-msgstr "rush"
+msgstr "돌진"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
@@ -61321,7 +61321,7 @@ msgstr "앉기"
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "stats"
-msgstr "stats"
+msgstr "메모리 통계"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
@@ -61346,7 +61346,7 @@ msgstr "갑옷 모두 벗기"
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "teleport"
-msgstr "teleport"
+msgstr "순간이동"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
@@ -61366,7 +61366,7 @@ msgstr "던지기"
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "timeout"
-msgstr "timeout"
+msgstr "시간 효과"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
@@ -61421,7 +61421,7 @@ msgstr "빌드 정보"
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "vision"
-msgstr "vision"
+msgstr "시야 정보"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
@@ -61456,132 +61456,132 @@ msgstr "얼굴 닦기"
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizborn"
-msgstr "wizborn"
+msgstr "생성 통계"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizbury"
-msgstr "wizbury"
+msgstr "매장"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizcast"
-msgstr "wizcast"
+msgstr "자유 시전"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizcustom"
-msgstr "wizcustom"
+msgstr "기호 설정 확인"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizdetect"
-msgstr "wizdetect"
+msgstr "주변 탐지"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizdispmacros"
-msgstr "wizdispmacros"
+msgstr "표시 매크로 검사"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizfliplevel"
-msgstr "wizfliplevel"
+msgstr "층 뒤집기"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizgenesis"
-msgstr "wizgenesis"
+msgstr "몬스터 생성"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizidentify"
-msgstr "wizidentify"
+msgstr "전체 감정"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizintrinsic"
-msgstr "wizintrinsic"
+msgstr "특성 설정"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizkill"
-msgstr "wizkill"
+msgstr "몬스터 처치"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizlevelport"
-msgstr "wizlevelport"
+msgstr "층 이동"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizloaddes"
-msgstr "wizloaddes"
+msgstr "지형 불러오기"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizloadlua"
-msgstr "wizloadlua"
+msgstr "루아 실행"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizobjprobs"
-msgstr "wizobjprobs"
+msgstr "아이템 확률"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizmakemap"
-msgstr "wizmakemap"
+msgstr "층 재생성"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizmap"
-msgstr "wizmap"
+msgstr "지도 밝히기"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizmondiff"
-msgstr "wizmondiff"
+msgstr "난이도 검사"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizrumorcheck"
-msgstr "wizrumorcheck"
+msgstr "소문 검사"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizseenv"
-msgstr "wizseenv"
+msgstr "시야 벡터"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizshownhuuid"
-msgstr "wizshownhuuid"
+msgstr "게임 식별자"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizsmell"
-msgstr "wizsmell"
+msgstr "냄새 맡기"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wiztelekinesis"
-msgstr "wiztelekinesis"
+msgstr "염동력"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizwhere"
-msgstr "wizwhere"
+msgstr "특수 층 위치"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wizwish"
-msgstr "wizwish"
+msgstr "소원"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
 msgid "wmode"
-msgstr "wmode"
+msgstr "벽 표시 모드"
 
 #. # Extended command menu (cmd.c doextlist)
 msgctxt "extcmd"
@@ -61841,7 +61841,7 @@ msgstr "자물쇠 부수기"
 #. # Extended command descriptions (cmd.c doextlist)
 msgctxt "extcmd_desc"
 msgid "list monsters that have been genocided or become extinct"
-msgstr "멸종된 몬스터 목록"
+msgstr "학살했거나 멸종한 몬스터 목록"
 
 #. # Extended command descriptions (cmd.c doextlist)
 msgctxt "extcmd_desc"
@@ -63944,3 +63944,74 @@ msgstr "%s\"%s\"라고 쓰여 있다."
 
 msgid "손으로 더듬어 보니 "
 msgstr "손으로 더듬어 보니 "
+
+#: ../src/nhlua.c:1840
+msgid "Note that your AC changed because your armor has been removed for the tutorial."
+msgstr "튜토리얼을 시작하면서 방어구를 벗었기 때문에 방어도(AC)가 달라졌습니다."
+
+#: ../src/options.c:9284
+msgid "Search"
+msgstr "검색"
+
+#: ../src/options.c:9286
+msgid "Enter a target string and invert all matching entries"
+msgstr "검색어와 일치하는 모든 항목의 선택 상태 반전"
+
+msgctxt "extcmd"
+msgid "wizthrowranges"
+msgstr "투척 거리"
+
+msgctxt "extcmd_desc"
+msgid "throw/hurtle range calc"
+msgstr "투척 거리와 날아가는 거리 계산"
+
+msgctxt "extcmd_desc"
+msgid "list monsters that have been genocided"
+msgstr "학살한 몬스터 목록"
+
+msgid "Wish what?"
+msgstr "어떤 소원을 빌겠습니까?"
+
+msgctxt "menu_controls"
+msgid "Other"
+msgstr "기타"
+
+msgid "Whole menu"
+msgstr "메뉴 전체"
+
+msgid "Current page"
+msgstr "현재 페이지"
+
+msgid "Select"
+msgstr "선택"
+
+msgid "Deselect"
+msgstr "선택 해제"
+
+msgid "Invert"
+msgstr "선택 반전"
+
+msgid "Go to"
+msgstr "이동"
+
+msgid "Next page"
+msgstr "다음 페이지"
+
+msgid "Previous page"
+msgstr "이전 페이지"
+
+msgid "First page"
+msgstr "첫 페이지"
+
+msgid "Last page"
+msgstr "마지막 페이지"
+
+msgid "Pan view"
+msgstr "화면 이동"
+
+msgid "Right (perm_invent only)"
+msgstr "오른쪽 (고정 소지품 창 전용)"
+
+#: ../src/cmd.c
+msgid "movement prefix: move without autopickup and without attacking"
+msgstr "이동 접두 키: 자동으로 줍거나 공격하지 않고 이동"

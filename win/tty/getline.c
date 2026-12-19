@@ -46,6 +46,8 @@ hooked_tty_getlin(
     getlin_hook_proc hook)
 {
     char *obufp = bufp;
+    char sequence[5];
+    int pending = 0, needed = 0;
     int c;
     struct WinDesc *cw = wins[WIN_MESSAGE];
     boolean doprev = FALSE;
@@ -85,6 +87,44 @@ hooked_tty_getlin(
         term_curs_set(1);
         c = pgetchar();
         term_curs_set(0);
+        /* Echo a complete UTF-8 character in one putsyms() call. Never
+           pass partial bytes to the display or the completion hook. */
+        if (pending && (c == EOF || (c & 0xc0) != 0x80))
+            pending = 0;
+        if (c != EOF && (unsigned char) c >= 0x80 && is_korean_locale()) {
+            if (!pending) {
+                if ((unsigned char) c < 0xc2 || (unsigned char) c > 0xf4) {
+                    tty_nhbell();
+                    continue;
+                }
+                needed = utf8_char_len((unsigned char) c);
+            }
+            sequence[pending++] = (char) c;
+            if (pending < needed)
+                continue;
+            pending = 0;
+            if (bufp - obufp + needed >= BUFSZ
+                || bufp - obufp + needed > COLNO) {
+                tty_nhbell();
+                continue;
+            }
+#ifdef NEWAUTOCOMP
+            /* Remove a previous ASCII completion before replacing it. */
+            if (*bufp) {
+                int n = (int) strlen(bufp), i;
+
+                for (i = 0; i < n; ++i)
+                    putsyms(" ");
+                for (i = 0; i < n; ++i)
+                    putsyms("\b");
+            }
+#endif
+            sequence[needed] = '\0';
+            Strcpy(bufp, sequence);
+            putsyms(sequence);
+            bufp += needed;
+            continue;
+        }
         if (c == '\033' || c == EOF) {
             if (c == EOF)
                 iflags.term_gone = 1;
@@ -142,12 +182,25 @@ hooked_tty_getlin(
             *bufp = 0;
             addtopl(obufp);
         }
-        if (c == erase_char || c == '\b') {
+        if (c == erase_char || c == '\b'
+            || (c == '\177' && is_korean_locale())) {
             if (bufp != obufp) {
 #ifdef NEWAUTOCOMP
                 char *i;
 
 #endif /* NEWAUTOCOMP */
+                if (is_korean_locale() && (unsigned char) bufp[-1] >= 0x80) {
+                    int width;
+
+                    do {
+                        --bufp;
+                    } while (bufp > obufp && (*bufp & 0xc0) == 0x80);
+                    width = utf8_char_width(bufp);
+                    *bufp = '\0';
+                    while (width-- > 0)
+                        putsyms("\b \b");
+                    continue;
+                }
                 bufp--;
 #ifndef NEWAUTOCOMP
                 putsyms("\b \b"); /* putsym converts \b */
@@ -196,7 +249,7 @@ hooked_tty_getlin(
                     putsyms("\b");
 #endif /* NEWAUTOCOMP */
             }
-        } else if (c == kill_char || c == '\177') { /* Robert Viduya */
+        } else if (c == kill_char || c == '\177') {
             /* this test last - @ might be the kill_char */
 #ifndef NEWAUTOCOMP
             while (bufp != obufp) {
@@ -204,10 +257,13 @@ hooked_tty_getlin(
                 putsyms("\b \b");
             }
 #else  /* NEWAUTOCOMP */
+            int width = utf8_display_width(obufp);
+
             for (; *bufp; ++bufp)
                 putsyms(" ");
-            for (; bufp != obufp; --bufp)
+            while (width-- > 0)
                 putsyms("\b \b");
+            bufp = obufp;
             *bufp = 0;
 #endif /* NEWAUTOCOMP */
         } else

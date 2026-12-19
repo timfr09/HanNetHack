@@ -2465,11 +2465,11 @@ show_conduct(int final)
             Sprintf(eos(buf), _("for %s)"),
                     (u.uconduct.wisharti == 1L) ? _("an artifact")
                                                 : _("artifacts"));
-            if (u.uconduct.failed_wishes) {
-                Sprintf(eos(buf), _(", %ld failed wish%s"),
-                        u.uconduct.failed_wishes,
-                        (u.uconduct.failed_wishes > 1L) ? _("es") : "");
-            }
+        }
+        if (u.uconduct.failed_wishes) {
+            Sprintf(eos(buf), _(", %ld failed wish%s"),
+                    u.uconduct.failed_wishes,
+                    (u.uconduct.failed_wishes > 1L) ? _("es") : "");
         }
         you_have_X(buf);
 

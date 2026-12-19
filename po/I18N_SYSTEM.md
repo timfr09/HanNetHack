@@ -261,6 +261,15 @@ void ko_process_string(char *outbuf, size_t size, const char *input);
 char *process_korean_postpositions(char *buf, const char *format, ...);
 ```
 
+### Korean extended commands
+
+In a Korean text prompt, type the full name displayed by `#?` (for example,
+`#소지품`, `#말 걸기` or `#종료`) and press Enter. `extcmds_match()` resolves
+the `extcmd` translation only for exact matches after filtering unavailable,
+internal and wizard-only commands. English names and their autocomplete
+remain available. Search in `#?` accepts either language. Keep translated
+command names unique and preserve spaces inside a name.
+
 ### Korean input normalization (`ko_input.c`)
 
 Stock parsers (`name_to_mon`, `readobjnam`) keep English keys. After `getlin()` on

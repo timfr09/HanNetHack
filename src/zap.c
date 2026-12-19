@@ -6359,7 +6359,7 @@ wish_history_menu(char *buf)
         }
     }
 
-    end_menu(win, "Wish what?");
+    end_menu(win, _("Wish what?"));
     npick = select_menu(win, PICK_ONE, &picks);
     destroy_nhwindow(win);
     if (npick > 0) {
@@ -6444,14 +6444,10 @@ makewish(void)
         livelog_printf(LL_WISH, "declined to make a wish");
         return;
     } else if (otmp == &pseudoobj[pseudo_terrain]) {
-        /* wizard mode terrain wish: skip livelogging, etc */
         /* don't return; drop down to tally_wish() */
     } else if (otmp == &pseudoobj[pseudo_failedwish]) {
-       /* placeholder: livelog_printf(LL_WISH,
-                                      "tried, but failed to make a wish"); */
         /* don't return; drop down to tally_wish() */
     } else if (otmp == &pseudoobj[pseudo_failedterrain]) {
-        /* wizard mode terrain wish: skip livelogging, etc */
         /* don't return; drop down to tally_wish() */
     }
 
@@ -6516,17 +6512,23 @@ tally_wish(char *bufcpy, struct obj *otmp, long oldwishconduct[3])
             Snprintf(wish, sizeof wish, "\"%s\"", bufcpy);
         }
 
-        if (!u.uconduct.wishes++)
+        if (!u.uconduct.wishes++) {
             livelog_printf((LL_CONDUCT | LL_WISH | maybe_LL_arti),
                            "made %s first wish - %s", uhis(), wish);
-        else if (oldwishconduct[1] < u.uconduct.wisharti)
+        } else if (oldwishconduct[1] < u.uconduct.wisharti) {
             livelog_printf((LL_CONDUCT | LL_WISH | LL_ARTIFACT),
                            "made %s%s artifact wish - %s",
                            !oldwishconduct[1] ? uhis() : "an",
                            !oldwishconduct[1] ? " first" : "",
                            wish);
-        if (oldwishconduct[2] < u.uconduct.failed_wishes)
+        } else if (oldwishconduct[0] < u.uconduct.wishes) {
+            livelog_printf((LL_CONDUCT | LL_WISH | maybe_LL_arti),
+                           "made a wish - %s", wish);
+        }
+
+        if (oldwishconduct[2] < u.uconduct.failed_wishes) {
             livelog_printf((LL_WISH | maybe_LL_arti), "wish failed for %s", wish);
+        }
 
         /* TODO? maybe generate a second event describing what was received
          * since these just echo player's request rather than show actual

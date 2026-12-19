@@ -443,7 +443,7 @@ curses_ext_cmd(void)
         waddstr(extwin, "# ");
         wmove(extwin, starty, startx + 2);
         waddstr(extwin, cur_choice);
-        wmove(extwin, starty, (int) strlen(cur_choice) + startx + 2);
+        wmove(extwin, starty, utf8_display_width(cur_choice) + startx + 2);
 
         /* if we have an autocomplete command, AND it matches uniquely */
         if (matches == 1 && ecmatches) {
@@ -451,7 +451,7 @@ curses_ext_cmd(void)
 
             if (ec) {
                 curses_toggle_color_attr(extwin, NONE, A_UNDERLINE, ON);
-                wmove(extwin, starty, (int) strlen(cur_choice) + startx + 2);
+                wmove(extwin, starty, utf8_display_width(cur_choice) + startx + 2);
                 wprintw(extwin, "%s", ec->ef_txt + (int) strlen(cur_choice));
                 curses_toggle_color_attr(extwin, NONE, A_UNDERLINE, OFF);
             }
@@ -490,9 +490,11 @@ curses_ext_cmd(void)
                 ret = -1;
                 break;
             } else {
-                cur_choice[prompt_width - 1] = '\0';
+                do {
+                    --prompt_width;
+                } while (prompt_width && (cur_choice[prompt_width] & 0xc0) == 0x80);
+                cur_choice[prompt_width] = '\0';
                 letter = '*';
-                prompt_width--;
                 ret = -1;
             }
 
@@ -1463,9 +1465,14 @@ curs_nonselect_menu_action(
     default: {
         int cmd = get_menu_key_cmd(menucmd);
 
-	switch (cmd) {
+        switch (cmd) {
         case MENUCMD_NONE:
-            dismiss = TRUE;
+            /* unbound or unhandled key: informational menus (e.g. #overview)
+               close on it, selection menus ignore it */
+            if (how == PICK_NONE) {
+                *num_selected_p = 0;
+                dismiss = TRUE;
+            }
             break;
         case MENUCMD_FIRST_PAGE:
             if (*curpage_p != 1) {
@@ -1532,12 +1539,6 @@ curs_nonselect_menu_action(
         break;
         } /* case MENUCMD_SEARCH */
         default:
-            break;
-        }
-
-        if (how == PICK_NONE) {
-            *num_selected_p = 0;
-            dismiss = TRUE;
             break;
         }
     }   /* default */

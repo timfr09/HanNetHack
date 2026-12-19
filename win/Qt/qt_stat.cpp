@@ -160,10 +160,6 @@ NetHackQtStatusWindow::NetHackQtStatusWindow() :
     prev_versinfo(0U)
 /* clang-format on */
 {
-    if (!qt_compact_mode) {
-        int w = NetHackQtBind::mainWidget()->width();
-        setMaximumWidth(w / 2);
-    }
     // for tool tips; they mostly work without this but sometimes changes
     // to hunger or encumbrance seemed to cause tip display to stop
     setMouseTracking(true);
@@ -282,6 +278,7 @@ NetHackQtStatusWindow::NetHackQtStatusWindow() :
     vbox->addWidget(&dlevel);
     vbox->addWidget(&hline1);
     QHBoxLayout *charbox = new QHBoxLayout(); // Characteristics
+    charbox->setSpacing(6);
     charbox->addWidget(&str);
     charbox->addWidget(&dex);
     charbox->addWidget(&con);
@@ -296,6 +293,7 @@ NetHackQtStatusWindow::NetHackQtStatusWindow() :
     vbox->addLayout(charbox);
     vbox->addWidget(&hline2);
     QHBoxLayout *statbox = new QHBoxLayout(); // core status fields
+    statbox->setSpacing(6);
     statbox->addWidget(&hp);
     statbox->addWidget(&power);
     statbox->addWidget(&ac);
@@ -340,6 +338,9 @@ NetHackQtStatusWindow::NetHackQtStatusWindow() :
         // space (the height of the row) for later conditions
         condbox->addWidget(&blank2);
     }
+    // Before the first status update every condition would otherwise
+    // contribute to the splitter minimum, even on a healthy character.
+    int firstCondition = condbox->count();
     condbox->addWidget(&hunger);
     condbox->addWidget(&encumber);
     condbox->addWidget(&stoned);
@@ -355,6 +356,8 @@ NetHackQtStatusWindow::NetHackQtStatusWindow() :
     condbox->addWidget(&lev);
     condbox->addWidget(&fly);
     condbox->addWidget(&ride);
+    for (int i = firstCondition; i < condbox->count(); ++i)
+        condbox->itemAt(i)->widget()->hide();
     condbox->setAlignment(Qt::AlignLeft | Qt::AlignVCenter);
     // left justify conditions, whether 'vers' is present or absent
     int stretch = 0;
@@ -929,7 +932,7 @@ NetHackQtStatusWindow::updateStats()
     name.setLabel(buf2, NetHackQtLabelledIcon::NoNum, u.ulevel);
 
     if (!describe_level(buf3, 0)) {
-        Sprintf(buf3, _("%s, level %d"), svd.dungeons[u.uz.dnum].dname,
+        Sprintf(buf3, _("%s, level %d"), _(svd.dungeons[u.uz.dnum].dname),
                 ::depth(&u.uz));
     }
     dlevel.setLabel(buf3);

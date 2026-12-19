@@ -149,8 +149,8 @@ NetHackQtExtCmdRequestor::NetHackQtExtCmdRequestor(QWidget *parent) :
     exactmatchindx(xcmdNoMatch)
 /* clang-format on */
 {
-    if (!WizardMode && set != normal_cmds)
-        set = autocomplete_cmds; // {all,wizard}_cmds are wizard mode only
+    if (!WizardMode && set != autocomplete_cmds)
+        set = normal_cmds; // all available commands, except wizard commands
 
     QVBoxLayout *xl = new QVBoxLayout(this); // overall xcmd layout
     int butw = 50; // initial button width; will be increased if too small
@@ -159,9 +159,7 @@ NetHackQtExtCmdRequestor::NetHackQtExtCmdRequestor(QWidget *parent) :
     // medium or bigger, default margins (9 or 11?)
     int spacing = qt_compact_mode ? 3 : -1; // 0 would abut; -1 gives default
 
-    // first, the popup's controls: a row of buttons along the top;
-    // the two padding widgets make the control buttons line up better
-    // with the grid of xcmd choice buttons (closer but not exactly)
+    // Keep controls above the scrolling grid.
     QHBoxLayout *ctrls = new QHBoxLayout();
     ctrls->setSpacing(spacing); // only seems to affect horizontal, not vert.
     ctrls->addWidget(new QLabel(" ")); // padding
@@ -171,8 +169,7 @@ NetHackQtExtCmdRequestor::NetHackQtExtCmdRequestor(QWidget *parent) :
     butw = std::max(butw, cancel_btn->width());
     ctrls->addWidget(cancel_btn);
     ctrls->addStretch(0); // Cancel will be left justified, others far right
-    // Filter: change the [sub]set of commands that get shown;
-    // presently only useful when running in wizard mode
+    // Filter: change the subset of commands shown.
     QPushButton *filter_btn = new QPushButton(_("Filter"), this);
 #if 0  /* [later] normal vs autocomplete matters regardless of wizard mode */
     if (!WizardMode) { // nothing to filter if not in wizard mode
@@ -228,7 +225,11 @@ NetHackQtExtCmdRequestor::NetHackQtExtCmdRequestor(QWidget *parent) :
     pl->addWidget(tt);
     pl->addWidget(new QLabel(" ")); // padding to balance prompt
     xl->addLayout(pl);
-    xl->addWidget(grid);
+    QScrollArea *scroll = new QScrollArea(this);
+    scroll->setFrameShape(QFrame::NoFrame);
+    scroll->setWidgetResizable(true);
+    scroll->setFocusPolicy(Qt::NoFocus);
+    xl->addWidget(scroll);
 
     // having the controls in the same button group as the extended command
     // choices means that they use the same click callback [a holdover from
@@ -249,17 +250,6 @@ NetHackQtExtCmdRequestor::NetHackQtExtCmdRequestor(QWidget *parent) :
             butw = std::max(butw, 30 + fm.QFM_WIDTH(QString::fromUtf8(C_("extcmd", extcmdlist[i].ef_txt))));
         }
     }
-    // if any of the choice buttons were bigger than the control buttons,
-    // make the control buttons bigger to match
-    if (cancel_btn->width() < butw)
-        cancel_btn->setMinimumWidth(butw);
-    if (filter_btn->width() < butw)
-        filter_btn->setMinimumWidth(butw);
-    if (layout_btn->width() < butw)
-        layout_btn->setMinimumWidth(butw);
-    if (reset__btn->width() < butw)
-        reset__btn->setMinimumWidth(butw);
-
     QVBoxLayout *bl = new QVBoxLayout(grid);
     QGridLayout *gl = new QGridLayout();
     // for qt_compact_mode, put buttons closer together
@@ -269,17 +259,15 @@ NetHackQtExtCmdRequestor::NetHackQtExtCmdRequestor(QWidget *parent) :
     // know the ultimate size, grow to that in one operation
     buttons.resize((int) ncmds);
 
-    /* 'ncols' could be calculated to fit (or enable a vertical scrollbar
-       when resulting 'nrows' is too big, if GroupBox supports that);
-       it used to be hardcoded 4, but once every command became accessible
-       as an extended command, that resulted in so many rows that some of
-       the grid was chopped off at the bottom of the screen and the buttons
-       in that portion were out of reach */
-    unsigned ncols = (set == all_cmds)            ? 9
-                     : (set == normal_cmds)       ? 8
-                     : (set == autocomplete_cmds) ? (WizardMode ? 6 : 5)
-                     : (set == wizard_cmds)       ? (byRow ? 6 : 5)
-                                                  : 1; // can't happen
+    // Leave room for dialog margins and a vertical scrollbar.
+#if QT_VERSION < 0x060000
+    QRect avail = QApplication::desktop()->availableGeometry(this);
+#else
+    QRect avail = screen()->availableGeometry();
+#endif
+    int maxw = avail.width() * 9 / 10;
+    unsigned ncols = std::max(1, (maxw - 64) / (butw + gl->spacing()));
+    ncols = std::min(ncols, set == autocomplete_cmds ? 5U : 8U);
     unsigned nrows = (ncmds + ncols - 1) / ncols;
     /*
      * Grid layout:  by-column is the default.  Can be toggled by clicking
@@ -348,7 +336,10 @@ NetHackQtExtCmdRequestor::NetHackQtExtCmdRequestor(QWidget *parent) :
 
     setAttribute(Qt::WA_InputMethodEnabled);
     setFocus(Qt::OtherFocusReason);
+    scroll->setWidget(grid);
     bl->activate();
+    scroll->setMinimumSize(std::min(maxw - 32, grid->sizeHint().width() + 20),
+                           std::min(avail.height() * 2 / 3, grid->sizeHint().height() + 4));
     xl->activate();
     resize(1, 1);
 }
@@ -546,6 +537,12 @@ NetHackQtExtCmdRequestor::keyPressEvent(QKeyEvent *event)
          *  common, allow <tab> to add the common letters to promptstr.
          */
         bool checkexact = (uc == '\n' || uc == '\r' || uc == ' ');
+        // Korean labels can contain spaces between IME commits.
+        if (uc == ' ' && promptstr.toUtf8().size() != promptstr.size()) {
+            prompt->setText(promptstr + QChar(' '));
+            enableButtons();
+            return;
+        }
         if (!checkexact) {
             // force lower case instead of rejecting upper case
             if (isupper(uc))
@@ -555,6 +552,19 @@ NetHackQtExtCmdRequestor::keyPressEvent(QKeyEvent *event)
         QString typedstr = promptstr.mid(1); // skip the '#'
         if (typedstr == rest)
             typedstr = "wait";
+        // A filter only limits suggestions. Accept a complete localized
+        // name even if the user kept the traditional command subset.
+        if (checkexact && !typedstr.isEmpty()) {
+            int *matched = nullptr;
+            int count = extcmds_match(typedstr.toUtf8().constData(),
+                                      ECM_IGNOREAC | ECM_EXACTMATCH, &matched);
+            if (count == 1 && interesting_command(matched[0], all_cmds)) {
+                done(matched[0] + 1);
+                return;
+            }
+            if (count > 1)
+                return; // ambiguous translation: let the player choose
+        }
         std::size_t len = typedstr.size();
         unsigned matches = 0;
         unsigned matchindx = 0;

@@ -25,6 +25,7 @@
 #define CMD_PARAM    0x4000 /* command requires a param from key bind */
 
 /* flags for extcmds_match() */
+#define ECM_LOCALPREFIX 0x08 /* search translated names in list views */
 #define ECM_NOFLAGS       0
 #define ECM_IGNOREAC   0x01 /* ignore !autocomplete commands */
 #define ECM_EXACTMATCH 0x02 /* needs exact match of findstr */

@@ -249,6 +249,7 @@ NetHackQtLabelledIcon::dissipateHighlight()
 void
 NetHackQtLabelledIcon::ForceResize()
 {
+    updateGeometry(); // label or pixmap changed the minimum width
     this->resizeEvent((QResizeEvent *) NULL);
 }
 

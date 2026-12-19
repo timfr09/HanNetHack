@@ -1901,7 +1901,7 @@ mswin_get_ext_cmd(void)
 
     if (!iflags.wc_popup_dialog) {
         char c;
-        int i, len;
+        int i, len, *matches;
         int createcaret;
 
         createcaret = 1;
@@ -1924,11 +1924,10 @@ mswin_get_ext_cmd(void)
             case '\n':
             case '\r':
             case -115:
-                for (i = 0; extcmdlist[i].ef_txt != (char *) 0; i++)
-                    if (!strcmpi(cmd, extcmdlist[i].ef_txt))
-                        break;
-
-                if (extcmdlist[i].ef_txt == (char *) 0) {
+                if (extcmds_match(cmd, ECM_IGNOREAC | ECM_EXACTMATCH,
+                                  &matches) == 1) {
+                    i = matches[0];
+                } else {
                     pline(_("%s%s: unknown extended command."),
                           visctrl(extcmd_initiator()), cmd);
                     i = -1;
@@ -1939,10 +1938,13 @@ mswin_get_ext_cmd(void)
                     mswin_putstr_ex(WIN_MESSAGE, ATR_BOLD, cmd,
                                     -(int) strlen(cmd));
                 if (c == VK_BACK) {
-                    if (len > 0)
-                        len--;
+                    if (len > 0) {
+                        do {
+                            --len;
+                        } while (len && (cmd[len] & 0xc0) == 0x80);
+                    }
                     cmd[len] = '\0';
-                } else {
+                } else if (len < (int) sizeof cmd - 1) {
                     cmd[len++] = c;
                     cmd[len] = '\0';
                     /* Find a command with this prefix in extcmdlist */

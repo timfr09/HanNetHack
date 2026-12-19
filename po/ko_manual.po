@@ -65306,3 +65306,38 @@ msgstr "같은 이름으로 진행 중인 게임이 있습니다. 이전 게임�
 
 msgid "\nand it may be possible to rebuild."
 msgstr "\n게임을 복구할 수 있을지도 모릅니다."
+
+msgid "Extended Commands"
+msgstr "확장 명령"
+
+#, c-format
+msgid "%s: depths %d to %d"
+msgstr "%s: 깊이 %d부터 %d까지"
+
+#, c-format
+msgid "%s: depth %d"
+msgstr "%s: 깊이 %d"
+
+#, c-format
+msgid ", entrance on %d"
+msgstr ", 입구는 %d층"
+
+#, c-format
+msgid ", level %d"
+msgstr ", %d층"
+
+#, c-format
+msgid "%s%s to %s"
+msgstr "%s%s -> %s"
+
+msgid " <- You are here."
+msgstr " <- 현재 위치"
+
+msgid " <- You left from here."
+msgstr " <- 탈출한 곳"
+
+msgid " <- You were here."
+msgstr " <- 마지막 위치"
+
+msgid "START=save SEL=help hold=opts k=keyboard"
+msgstr "START 저장 SEL 도움말 길게 설정 k 자판"

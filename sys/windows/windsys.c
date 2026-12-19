@@ -422,7 +422,7 @@ void port_insert_pastebuf(char *buf)
         /* put it on the clipboard */
         hresult = SetClipboardData(CF_UNICODETEXT, hglbCopy);
         if (!hresult) {
-            raw_printf("Error copying to clipboard.\n");
+            raw_printf(_("Error copying to clipboard.\n"));
             GlobalFree(
                 hglbCopy); /* only needed if clipboard didn't accept data */
         }
@@ -737,7 +737,7 @@ windows_early_options(const char *window_opt)
         return 1;
     } else {
         raw_printf(
-            "-%s windows:cursorblink is the only supported option.\n",
+            _("-%s windows:cursorblink is the only supported option.\n"),
             window_opt);
     }
     return 0;

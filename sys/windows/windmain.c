@@ -288,7 +288,7 @@ _CrtSetReportFile(_CRT_ASSERT, _CRTDBG_FILE_STDERR);*/
     check_recordfile((char *) 0);
     /* did something earlier flag a need to exit without starting a game? */
     if (windows_startup_state > 0) {
-        raw_printf("Exiting.");
+        raw_printf(_("Exiting."));
         nethack_exit(EXIT_FAILURE);
     }
 
@@ -300,7 +300,7 @@ _CrtSetReportFile(_CRT_ASSERT, _CRTDBG_FILE_STDERR);*/
         fqn_prefix_locked[i] = TRUE;
 
     if (!validate_prefix_locations(failbuf)) {
-        raw_printf("Some invalid directory locations were specified:\n\t%s\n",
+        raw_printf(_("Some invalid directory locations were specified:\n\t%s\n"),
                    failbuf);
         nethack_exit(EXIT_FAILURE);
     }

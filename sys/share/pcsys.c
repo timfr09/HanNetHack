@@ -100,7 +100,7 @@ dosh(void)
 
         if (spawnstat < 0) {
 #endif
-            raw_printf("Can't spawn \"%s\"!", comspec);
+            raw_printf(_("Can't spawn \"%s\"!"), comspec);
             getreturn("to continue");
         }
 #ifdef TOS

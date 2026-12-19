@@ -604,8 +604,8 @@ argcheck(int argc, char *argv[], enum earlyarg e_arg)
                     dump_version_info();
                     return 2; /* done */
                 } else if (!match_optname(extended_opt, "show", 4, FALSE)) {
-                    raw_printf("-%sversion can only be extended with"
-                               " -%sversion:copy or :dump or :show.\n",
+                    raw_printf(_("-%sversion can only be extended with"
+                               " -%sversion:copy or :dump or :show.\n"),
                                dashdash, dashdash);
                     /* exit after we've reported bad command line argument */
                     return 2;

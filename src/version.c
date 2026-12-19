@@ -787,8 +787,8 @@ compare_critical_bytes(NHFILE *nhfp, int *idx_1st_mismatch, unsigned long utdfla
     Sfi_char(nhfp, &file_csc_count, "count-critical_sizes", 1);
     if (file_csc_count > cnt) {
         if (!quietly)
-            raw_printf("critical byte counts do not match"
-                       ", file:%d, critical_sizes:%d.",
+            raw_printf(_("critical byte counts do not match"
+                       ", file:%d, critical_sizes:%d."),
                        file_csc_count, SIZE(critical_sizes));
         return SF_CRITICAL_BYTE_COUNT_MISMATCH;
     }

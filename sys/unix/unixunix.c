@@ -103,8 +103,8 @@ void
 getlock(void)
 {
 #ifndef SELF_RECOVER
-    static const char destroy_old_game_prompt[] =
-    "There is already a game in progress under your name.  Destroy old game?";
+    const char *destroy_old_game_prompt =
+    _("There is already a game in progress under your name.  Destroy old game?");
 #endif
     int i = 0, fd, c, too_old;
     const char *fq_lock;
@@ -183,7 +183,7 @@ getlock(void)
         if (iflags.window_inited) {
 #ifdef SELF_RECOVER
             c = yn_function(
-             "Old game in progress. Destroy [y], Recover [r], or Cancel [n]?",
+             _("Old game in progress. Destroy [y], Recover [r], or Cancel [n]?"),
                             "ynr", 'n', FALSE);
 #else
             /* this is a candidate for paranoid_confirmation */
@@ -192,10 +192,10 @@ getlock(void)
         } else {
 #ifdef SELF_RECOVER
             (void) raw_printf(
-        "\nThere is already a game in progress under your name.  Do what?\n");
-            (void) raw_printf("\n  y - Destroy old game");
-            (void) raw_printf("\n  r - Try to recover it");
-            (void) raw_printf("\n  n - Cancel");
+        _("\nThere is already a game in progress under your name.  Do what?\n"));
+            (void) raw_printf(_("\n  y - Destroy old game"));
+            (void) raw_printf(_("\n  r - Try to recover it"));
+            (void) raw_printf(_("\n  n - Cancel"));
             (void) raw_printf("\n\n  => ");
             (void) fflush(stdout);
             do {

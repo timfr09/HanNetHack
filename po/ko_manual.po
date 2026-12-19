@@ -64889,9 +64889,6 @@ msgstr "메시지 기록"
 msgid "sh: cannot execute."
 msgstr "sh를 실행할 수 없습니다."
 
-msgid "\r\nOops..."
-msgstr "\r\n이런..."
-
 msgid "\nError save file being written.\n"
 msgstr "\n오류 복구용 저장 파일을 작성하고 있습니다.\n"
 
@@ -65059,3 +65056,253 @@ msgstr "명령어 이름"
 
 msgid "\nAre you perhaps trying to run NetHack within a zip utility?"
 msgstr "\n혹시 압축 프로그램 안에서 NetHack을 실행하려고 하셨나요?"
+
+#, c-format
+msgid "Access to %s denied (%d)."
+msgstr "%s 접근이 거부되었습니다(%d)."
+
+#, c-format
+msgid "Couldn't open requested config file %s (%d)."
+msgstr "요청한 설정 파일 %s 열기 실패(%d)."
+
+#, c-format
+msgid "Couldn't open default config file %s %s(%d)."
+msgstr "기본 설정 파일 %s %s열기 실패(%d)."
+
+#, c-format
+msgid "Syntax error in %s"
+msgstr "%s 문법 오류"
+
+msgid "Unable to open SYSCF_FILE.\n"
+msgstr "SYSCF_FILE을 열 수 없습니다.\n"
+
+#, c-format
+msgid "Bad autocomplete: invalid extended command '%s'."
+msgstr "자동 완성 오류: 잘못된 확장 명령 '%s'."
+
+#, c-format
+msgid "-%sversion can only be extended with -%sversion:copy or :dump or :show.\n"
+msgstr "-%sversion 옵션은 -%sversion:copy, :dump 또는 :show 형식으로만 확장할 수 있습니다.\n"
+
+#, c-format
+msgid "Report the following error to \"%s\" or at \"%s\"."
+msgstr "다음 오류를 \"%s\" 또는 \"%s\"에 보고해 주세요."
+
+#, c-format
+msgid "To report this error, %s%s"
+msgstr "오류 신고 방법: %s%s"
+
+#, c-format
+msgid "To report this error, contact %s%s"
+msgstr "오류를 신고하려면 %s에 연락하세요%s"
+
+#, c-format
+msgid "Report error to \"%s\"%s"
+msgstr "오류를 \"%s\"에 보고하세요%s"
+
+#, c-format
+msgid "Unable to uncompress %s"
+msgstr "%s 압축을 풀 수 없습니다"
+
+#, c-format
+msgid "Cannot open file %s.  Is NetHack installed correctly?"
+msgstr "%s 파일을 열 수 없습니다. NetHack이 올바르게 설치되었나요?"
+
+#, c-format
+msgid "Waiting for release of fcntl lock on %s.  (%d retries left.)"
+msgstr "%s의 fcntl 잠금이 풀리기를 기다리는 중입니다. (남은 재시도 횟수 %d회)"
+
+#, c-format
+msgid "Waiting for access to %s.  (%d retries left)."
+msgstr "%s에 접근할 수 있을 때까지 기다리는 중입니다. (남은 재시도 횟수 %d회)"
+
+#, c-format
+msgid "Can't find file %s to lock!"
+msgstr "잠글 파일 %s을(를) 찾을 수 없습니다!"
+
+#, c-format
+msgid "No write permission to lock %s!"
+msgstr "%s을(를) 잠글 쓰기 권한이 없습니다!"
+
+#, c-format
+msgid "Can't lock %s due to directory protection."
+msgstr "디렉터리 보호 설정으로 인해 %s을(를) 잠글 수 없습니다."
+
+#, c-format
+msgid "Cannot lock %s."
+msgstr "%s을(를) 잠글 수 없습니다."
+
+msgid "(Perhaps you are running NetHack from inside the distribution package?)."
+msgstr "(혹시 배포용 압축 파일 안에서 NetHack을 실행하셨나요?)"
+
+#, c-format
+msgid "Cannot lock %s for unknown reason (%d)."
+msgstr "알 수 없는 이유로 %s을(를) 잠글 수 없습니다(%d)."
+
+#, c-format
+msgid "Can't remove fcntl lock on %s."
+msgstr "%s의 fcntl 잠금을 해제할 수 없습니다."
+
+#, c-format
+msgid "Can't unlink %s."
+msgstr "%s을(를) 삭제할 수 없습니다."
+
+#, c-format
+msgid "Couldn't open requested wizkit file %s (%d)."
+msgstr "요청한 wizkit 파일 %s 열기 실패(%d)."
+
+#, c-format
+msgid "Couldn't open default gw.wizkit file %s (%d)."
+msgstr "기본 gw.wizkit 파일 %s 열기 실패(%d)."
+
+#, c-format
+msgid "Warning: scoreboard file '%s' is not in stream_lf format"
+msgstr "경고: 점수판 파일 '%s'의 형식이 stream_lf가 아닙니다"
+
+#, c-format
+msgid "Warning: cannot write scoreboard file '%s'"
+msgstr "경고: 점수판 파일 '%s'에 쓸 수 없습니다"
+
+#, c-format
+msgid "Warning: cannot write record '%s'"
+msgstr "경고: 기록 파일 '%s'에 쓸 수 없습니다"
+
+#, c-format
+msgid "\nError reading %s -- can't recover.\n"
+msgstr "\n%s 읽기 오류로 복구할 수 없습니다.\n"
+
+#, c-format
+msgid "\nCannot recover savefile %s.\n"
+msgstr "\n저장 파일 %s을(를) 복구할 수 없습니다.\n"
+
+#, c-format
+msgid "\nError writing %s; recovery failed (%s).\n"
+msgstr "\n%s 쓰기 오류로 복구에 실패했습니다(%s).\n"
+
+#, c-format
+msgid "NetHack Git Secure Hash: %s"
+msgstr "NetHack Git 해시: %s"
+
+#, c-format
+msgid "NOTE: The %s above is missing or inaccessible!"
+msgstr "참고: 위의 %s 파일이 없거나 접근할 수 없습니다!"
+
+#, c-format
+msgid "Basic data files%s are collected inside:"
+msgstr "기본 데이터 파일%s이 들어 있는 파일:"
+
+#, c-format
+msgid "Basic data files%s are in many separate files."
+msgstr "기본 데이터 파일%s은 여러 파일로 나뉘어 있습니다."
+
+msgid "portable_device_paths (set in sysconf):"
+msgstr "portable_device_paths (sysconf에서 설정):"
+
+#, c-format
+msgid "Your personal configuration file%s:"
+msgstr "개인 설정 파일%s:"
+
+#, c-format
+msgid "Status highlighting not supported for %s interface."
+msgstr "%s 인터페이스는 상태 강조를 지원하지 않습니다."
+
+#, c-format
+msgid "prscore: bad arguments (%d)"
+msgstr "prscore: 잘못된 인수(%d)"
+
+#, c-format
+msgid "Usage: %s -s [-v] <playertypes> [maxrank] [playernames]"
+msgstr "사용법: %s -s [-v] <플레이어 유형> [최대 순위] [플레이어 이름]"
+
+msgid "Player types are: [-p role] [-r race]"
+msgstr "플레이어 유형: [-p 직업] [-r 종족]"
+
+#, c-format
+msgid "critical byte counts do not match, file:%d, critical_sizes:%d."
+msgstr "필수 바이트 수 불일치. 파일 %d, critical_sizes %d."
+
+msgid "No window types supported?"
+msgstr "지원하는 창 유형이 없습니다."
+
+#, c-format
+msgid "Window processor %s not recognized.  Choices are:"
+msgstr "창 처리기 %s을(를) 인식할 수 없습니다. 선택 가능한 항목:"
+
+msgid "Can't locate processor '-chainin'"
+msgstr "처리기 '-chainin'을 찾을 수 없습니다"
+
+msgid "Can't locate processor '-chainout'"
+msgstr "처리기 '-chainout'을 찾을 수 없습니다"
+
+#, c-format
+msgid "Cannot open %s as stdin."
+msgstr "%s을(를) 표준 입력으로 열 수 없습니다."
+
+#, c-format
+msgid "Cannot exec %s."
+msgstr "%s을(를) 실행할 수 없습니다."
+
+msgid "\nThere is already a game in progress under your name.  Do what?\n"
+msgstr "\n같은 이름으로 진행 중인 게임이 있습니다. 어떻게 할까요?\n"
+
+msgid "\n  y - Destroy old game"
+msgstr "\n  y - 이전 게임 삭제"
+
+msgid "\n  r - Try to recover it"
+msgstr "\n  r - 복구 시도"
+
+msgid "\n  n - Cancel"
+msgstr "\n  n - 취소"
+
+msgid "Exiting."
+msgstr "종료합니다."
+
+#, c-format
+msgid "Some invalid directory locations were specified:\n\t%s\n"
+msgstr "잘못된 디렉터리 경로가 지정되었습니다.\n\t%s\n"
+
+msgid "Error copying to clipboard.\n"
+msgstr "클립보드에 복사하는 중 오류가 발생했습니다.\n"
+
+#, c-format
+msgid "-%s windows:cursorblink is the only supported option.\n"
+msgstr "-%s windows:cursorblink 옵션만 지원됩니다.\n"
+
+#, c-format
+msgid "\nUnknown switch: %s"
+msgstr "\n알 수 없는 스위치: %s"
+
+#, c-format
+msgid "Can't spawn \"%s\"!"
+msgstr "\"%s\"을(를) 실행할 수 없습니다!"
+
+#, c-format
+msgid "Unknown option: %s"
+msgstr "알 수 없는 옵션: %s"
+
+#, c-format
+msgid "Wait when uncompressing %s failed; %s."
+msgstr "%s 압축 해제 대기 중 오류가 발생했습니다. %s."
+
+#, c-format
+msgid "Wait when compressing %s failed; %s."
+msgstr "%s 압축 대기 중 오류가 발생했습니다. %s."
+
+#, c-format
+msgid " (in %s)"
+msgstr " (위치: %s)"
+
+msgid "disabled"
+msgstr "비활성화"
+
+msgid "not supported"
+msgstr "지원되지 않음"
+
+msgid "Old game in progress. Destroy [y], Recover [r], or Cancel [n]?"
+msgstr "이전 게임이 있습니다. 삭제[y], 복구[r], 취소[n] 중 선택하세요."
+
+msgid "There is already a game in progress under your name.  Destroy old game?"
+msgstr "같은 이름으로 진행 중인 게임이 있습니다. 이전 게임을 삭제할까요?"
+
+msgid "\nand it may be possible to rebuild."
+msgstr "\n게임을 복구할 수 있을지도 모릅니다."

@@ -279,7 +279,7 @@ _CrtSetReportFile(_CRT_ASSERT, _CRTDBG_FILE_STDERR);*/
 
 #ifdef NOCWD_ASSUMPTIONS
     if (!validate_prefix_locations(failbuf)) {
-        raw_printf("Some invalid directory locations were specified:\n\t%s\n",
+        raw_printf(_("Some invalid directory locations were specified:\n\t%s\n"),
                    failbuf);
         nethack_exit(EXIT_FAILURE);
     }
@@ -625,7 +625,7 @@ process_options(int argc, char *argv[])
                 flags.initrole = i;
                 break;
             } else
-                raw_printf("\nUnknown switch: %s", argv[0]);
+                raw_printf(_("\nUnknown switch: %s"), argv[0]);
         /* FALL THROUGH */
         case '?':
             nhusage();

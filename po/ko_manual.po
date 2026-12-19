@@ -65482,3 +65482,9 @@ msgstr "잠수"
 
 msgid "HurtLegs"
 msgstr "다리부상"
+
+msgid "Select all"
+msgstr "전체 선택"
+
+msgid "Deselect all"
+msgstr "선택 해제"

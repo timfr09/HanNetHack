@@ -81,6 +81,7 @@
 #include "config.h" /* #define for const for non __STDC__ compilers */
 #undef X11_BUILD
 
+#include "i18n.h"
 #include "lint.h"   /* for nethack's nhStr() macro */
 #include "winX.h"   /* to make sure prototypes match corresponding functions */
 
@@ -168,6 +169,9 @@ CreateDialog(Widget parent, String name, XtCallbackProc okay_callback,
     XtSetArg(args[num_args], nhStr(XtNresizable), True); num_args++;
     XtSetArg(args[num_args], nhStr(XtNaccelerators),
              XtParseAcceleratorTable(okay_accelerators)); num_args++;
+    if (is_korean_locale()) {
+        XtSetArg(args[num_args], nhStr(XtNlabel), _("Okay")); num_args++;
+    }
     okay = XtCreateManagedWidget("okay", commandWidgetClass, form,
                                  args, num_args);
     X11_wrap_widget_if_Xft(okay, NHW_MENU);
@@ -193,6 +197,9 @@ CreateDialog(Widget parent, String name, XtCallbackProc okay_callback,
         XtSetArg(args[num_args], nhStr(XtNresizable), True); num_args++;
         XtSetArg(args[num_args], nhStr(XtNaccelerators),
                  XtParseAcceleratorTable(cancel_accelerators)); num_args++;
+        if (is_korean_locale()) {
+            XtSetArg(args[num_args], nhStr(XtNlabel), _("Cancel")); num_args++;
+        }
         cancel = XtCreateManagedWidget("cancel", commandWidgetClass, form,
                                        args, num_args);
         X11_wrap_widget_if_Xft(cancel, NHW_MENU);

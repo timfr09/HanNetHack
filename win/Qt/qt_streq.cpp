@@ -29,16 +29,16 @@ NetHackQtStringRequestor::NetHackQtStringRequestor(QWidget *parent,
                                                    const char *p,
                                                    const char *cancelstr,
                                                    const char *okaystr)
-    : QDialog(parent), prompt(QString::fromLatin1(p), this),
+    : QDialog(parent), prompt(QString::fromUtf8(p), this),
       input(this, "input")
 {
     if (qt_settings)
         input.setFont(qt_settings->normalFixedFont());
 
-    cancel = new QPushButton(cancelstr, this);
+    cancel = new QPushButton(_(cancelstr), this);
     connect(cancel, SIGNAL(clicked()), this, SLOT(reject()));
 
-    okay = new QPushButton(okaystr, this);
+    okay = new QPushButton(_(okaystr), this);
     connect(okay, SIGNAL(clicked()), this, SLOT(accept()));
     connect(&input, SIGNAL(returnPressed()), this, SLOT(accept()));
     okay->setDefault(true);
@@ -107,7 +107,7 @@ NetHackQtStringRequestor::Get(char *buffer, int maxchar, int minchar)
     exec();
 
     if (result()) {
-        str_copy(buffer, input.text().toLatin1().constData(), maxchar);
+        str_copy(buffer, input.text().toUtf8().constData(), maxchar);
         return true;
     } else {
         return false;

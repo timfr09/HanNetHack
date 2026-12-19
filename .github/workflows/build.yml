@@ -245,7 +245,7 @@ jobs:
       - name: Install host build tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends bison flex gettext python3 libncurses-dev
+          apt-get install -y --no-install-recommends bison flex gettext python3 python3-pil fonts-noto-cjk libncurses-dev
 
       - name: Generate makefiles
         run: sh sys/unix/setup.sh sys/unix/hints/linux.501

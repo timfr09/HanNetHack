@@ -26,6 +26,8 @@ LANGUAGES = ko
 # Source files to extract strings from (C files)
 # sys/unix, sys/share: portability shell/panic/suspend messages (not under src/)
 SOURCES = $(wildcard $(SRCDIR)/*.c) \
+          $(wildcard $(WINDIR)/Qt/*.cpp) \
+          $(wildcard ../sys/3ds/*.c) \
           $(wildcard $(WINDIR)/tty/*.c) \
           $(wildcard $(WINDIR)/curses/*.c) \
           $(wildcard $(WINDIR)/win32/*.c) \
@@ -42,7 +44,7 @@ LUA_SOURCES = $(filter-out $(KO_LOCALE_LUA), $(wildcard $(DATDIR)/*.lua))
 
 # xgettext options for C files
 XGETTEXT_OPTS = --keyword=_ --keyword=N_ \
-                --keyword=C_:1c,2 \
+                --keyword=C_:1c,2 --keyword=NC_:1c,2 \
                 --from-code=UTF-8 \
                 --add-comments=TRANSLATORS: \
                 --package-name=HanNetHack \

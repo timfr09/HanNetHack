@@ -22,6 +22,9 @@ str_copy(char *dest, const char *src, size_t max)
         len = strlen(src);
         if (len > max - 1) {
             len = max - 1;
+            // Never leave a partial UTF-8 code point in a game buffer.
+            while (len && (static_cast<unsigned char>(src[len]) & 0xc0) == 0x80)
+                --len;
         }
         memcpy(dest, src, len);
         dest[len] = '\0';

@@ -77,8 +77,8 @@ void centerOnMain(QWidget *w);
 // hack: padded with blank lines by inserting breaks above and below in
 // order to force window to be tall enough to show all the roles at once
 static const char nh_attribution[] =
-    "<br><center><big>NetHack %1</big>"
-    "<br><small>by the NetHack DevTeam</small></center><br>";
+    N_("<br><center><big>NetHack %1</big>"
+    "<br><small>by the NetHack DevTeam</small></center><br>");
 
 //
 // None of these extra classes seem to be used except for NhPSListView. [pr]
@@ -204,9 +204,9 @@ NetHackQtPlayerSelector::NetHackQtPlayerSelector(
     chosen_align(ROLE_NONE),
     cleric_role_row(0),
     human_race_row(0),
-    rand_btn(new QPushButton("Random")),
-    play_btn(new QPushButton("Play")),
-    quit_btn(new QPushButton("Quit"))
+    rand_btn(new QPushButton(_("Random"))),
+    play_btn(new QPushButton(_("Play"))),
+    quit_btn(new QPushButton(_("Quit")))
 {
     /*
                0              1              2
@@ -262,12 +262,12 @@ NetHackQtPlayerSelector::NetHackQtPlayerSelector(
     l->setColumnStretch(2, 1);
     sizePolicy().setHorizontalPolicy(QSizePolicy::Minimum);
 
-    QGroupBox *namebox = new QGroupBox("Name", this);
+    QGroupBox *namebox = new QGroupBox(C_("qt", "Name"), this);
     QVBoxLayout *namelayout = new QVBoxLayout(namebox);
     QLineEdit *name = new QLineEdit(namebox);
     namelayout->addWidget(name);
     name->setMaxLength(PL_NSIZ - 1);
-    name->setPlaceholderText(QString("  (required)")); // grayed out
+    name->setPlaceholderText(QString(_("  (required)"))); // grayed out
 
     // if plname[] contains a generic user name, clear it
     if (generic_plname())
@@ -288,7 +288,7 @@ NetHackQtPlayerSelector::NetHackQtPlayerSelector(
     QVBoxLayout *vbab UNUSED = new QVBoxLayout(alignbox);
     char versionbuf[QBUFSZ];
     QLabel *logo =
-        new QLabel(QString(nh_attribution)
+        new QLabel(QString(_(nh_attribution))
                        .arg(version_string(versionbuf, sizeof versionbuf)),
                    this);
 
@@ -347,12 +347,12 @@ NetHackQtPlayerSelector::NetHackQtPlayerSelector(
 
     connect(role, SIGNAL(currentCellChanged(int, int, int, int)), this,
             SLOT(selectRole(int, int, int, int)));
-    role->setHorizontalHeaderLabels(QStringList("Role"));
+    role->setHorizontalHeaderLabels(QStringList(_("Role")));
     role->resizeColumnToContents(0);
 
     connect(race, SIGNAL(currentCellChanged(int, int, int, int)), this,
             SLOT(selectRace(int, int, int, int)));
-    race->setHorizontalHeaderLabels(QStringList("Race"));
+    race->setHorizontalHeaderLabels(QStringList(_("Race")));
     race->resizeColumnToContents(0);
 
     // TODO:
@@ -360,11 +360,11 @@ NetHackQtPlayerSelector::NetHackQtPlayerSelector(
     //  horizontal header labels for role and race.  (Getting the font from
     //  race table above and setting it for labels below made no difference.)
 
-    QLabel *gendlabel = new QLabel("Gender");
+    QLabel *gendlabel = new QLabel(_("Gender"));
     genderbox->layout()->addWidget(gendlabel);
     gender = new QRadioButton *[ROLE_GENDERS];
     for (i = 0; i < ROLE_GENDERS; i++) {
-        gender[i] = new QRadioButton(genders[i].adj, genderbox);
+        gender[i] = new QRadioButton(_(genders[i].adj), genderbox);
         genderbox->layout()->addWidget(gender[i]);
         gendergroup->addButton(gender[i], i);
     }
@@ -376,11 +376,11 @@ NetHackQtPlayerSelector::NetHackQtPlayerSelector(
             SLOT(selectGender(int)));
 #endif
 
-    QLabel *alignlabel = new QLabel("Alignment");
+    QLabel *alignlabel = new QLabel(_("Alignment"));
     alignbox->layout()->addWidget(alignlabel);
     alignment = new QRadioButton *[ROLE_ALIGNS];
     for (i = 0; i < ROLE_ALIGNS; i++) {
-        alignment[i] = new QRadioButton(aligns[i].adj, alignbox);
+        alignment[i] = new QRadioButton(_(aligns[i].adj), alignbox);
         alignbox->layout()->addWidget(alignment[i]);
         aligngroup->addButton(alignment[i], i);
     }
@@ -431,7 +431,7 @@ NetHackQtPlayerSelector::populate_roles()
              && (gn < 0 || validgend(i, (ra >= 0) ? ra : hu, gn))
              && (al < 0 || validalign(i, (ra >= 0) ? ra : hu, al)));
         item = role->item(i, 0);
-        item->setText(rolename);
+        item->setText(_(rolename));
         item->setIcon(QIcon(glyphs.glyph(gf, gi.gm.tileidx)));
         item->setFlags(v ? Qt::ItemIsEnabled | Qt::ItemIsSelectable
                          : Qt::NoItemFlags);
@@ -460,7 +460,7 @@ NetHackQtPlayerSelector::populate_races()
         v = ((ro < 0 || validrace(ro, j))
              && (al < 0 || validalign((ro >= 0) ? ro : cl, j, al)));
         item = race->item(j, 0);
-        item->setText(races[j].noun);
+        item->setText(_(races[j].noun));
         item->setIcon(QIcon(glyphs.glyph(gf, gi.gm.tileidx)));
         item->setFlags(v ? Qt::ItemIsEnabled | Qt::ItemIsSelectable
                          : Qt::NoItemFlags);
@@ -582,8 +582,8 @@ void
 NetHackQtPlayerSelector::selectName(const QString& n)
 {
     // the QByteArray has to outlive name_str; calling constData() on
-    // the temporary returned by toLatin1() leaves it dangling
-    QByteArray name_bytes = n.toLatin1();
+    // the temporary returned by toUtf8() leaves it dangling
+    QByteArray name_bytes = n.toUtf8();
     const char *name_str = name_bytes.constData();
     // skip any leading spaces
     // (it would be better to set up a validator that rejects leading spaces)

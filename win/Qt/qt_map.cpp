@@ -529,7 +529,7 @@ NetHackQtMapViewport::Display(bool block)
     change.clear();
 
     if (block) {
-        yn_function("Press a key when done viewing", NULL, '\0', TRUE);
+        yn_function(_("Press a key when done viewing"), NULL, '\0', TRUE);
     }
 }
 
@@ -1026,7 +1026,7 @@ void NetHackQtMapWindow::Display(bool block)
     change.clear();
 
     if (block) {
-	yn_function("Press a key when done viewing",0,'\0');
+	yn_function(_("Press a key when done viewing"),0,'\0');
     }
 }
 

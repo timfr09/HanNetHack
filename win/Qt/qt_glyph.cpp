@@ -64,11 +64,11 @@ NetHackQtGlyphs::NetHackQtGlyphs()
 
     if (!tile_file) {
         tilesok = FALSE;
-        QString msg = nh_qsprintf("Cannot load '%s'.",
+        QString msg = nh_qsprintf(_("Cannot load '%s'."),
                                   user_tiles ? tile_list[0]
                                              // mismatched quotes match format
                                              : "nhtiles.bmp' or 'x11tiles");
-        QMessageBox::warning(0, "IO Error", msg);
+        QMessageBox::warning(0, _("IO Error"), msg);
     } else {
         if (img.width() % tiles_per_row) {
             tilesok = FALSE;

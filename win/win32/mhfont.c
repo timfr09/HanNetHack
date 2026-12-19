@@ -190,6 +190,13 @@ mswin_get_font(int win_type, int attr, HDC hdc, BOOL replace)
         break;
     }
 
+    /* Keep explicit font choices. Otherwise request a Hangul-capable
+       face, with a fixed-cell preference for preformatted text. */
+    if (is_korean_locale() && !lgfnt.lfFaceName[0]) {
+        lgfnt.lfCharSet = HANGUL_CHARSET;
+        NH_A2W(win_type == NHW_TEXT ? "GulimChe" : "Malgun Gothic",
+               lgfnt.lfFaceName, LF_FACESIZE);
+    }
     fnt = CreateFontIndirect(&lgfnt);
 
     /* add font to the table */

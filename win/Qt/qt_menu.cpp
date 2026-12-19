@@ -179,7 +179,7 @@ NetHackQtMenuWindow::NetHackQtMenuWindow(QWidget *parent)
 {
     // setFont() was in SelectMenu(), in time to be rendered but too late
     // when measuring the width and height that will be needed
-    QFont tablefont(qt_settings->normalFont());
+    QFont tablefont(qt_settings->areaFont(NetHackQtSettings::Menu));
     table->setFont(tablefont);
 
     QGridLayout *grid = new QGridLayout();
@@ -1153,9 +1153,9 @@ NetHackQtTextWindow::Display(bool block UNUSED)
         PutStr(ATR_NONE, "");
 
     if (str_fixed) {
-        lines->setFont(qt_settings->normalFixedFont());
+        lines->setFont(qt_settings->areaFont(NetHackQtSettings::Text, true));
     } else {
-        lines->setFont(qt_settings->normalFont());
+        lines->setFont(qt_settings->areaFont(NetHackQtSettings::Text));
     }
 
     /* int h=0; */

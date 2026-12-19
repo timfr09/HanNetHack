@@ -491,7 +491,7 @@ search_menu(struct xwindow *wp)
     buf[0] = buf[1] = '\0';
     pat = &buf[1]; /* leave room to maybe insert '*' at front */
     if (menu_info->how != PICK_NONE) {
-        X11_getlin("Search for:", pat);
+        X11_getlin(_("Search for:"), pat);
         if (!*pat || *pat == '\033')
             return;
         /* convert "string" into "*string*" for use with pmatch() */
@@ -1197,6 +1197,9 @@ menu_create_buttons(struct xwindow *wp, Widget form, Widget under)
     XtSetArg(args[num_args], nhStr(XtNbottom), XtChainTop); num_args++;
     XtSetArg(args[num_args], nhStr(XtNleft), XtChainLeft); num_args++;
     XtSetArg(args[num_args], nhStr(XtNright), XtChainLeft); num_args++;
+    if (is_korean_locale()) {
+        XtSetArg(args[num_args], nhStr(XtNlabel), _("Okay")); num_args++;
+    }
     ok = XtCreateManagedWidget("OK", commandWidgetClass, form,
                                args, num_args);
     X11_wrap_widget_if_Xft(ok, NHW_MENU);
@@ -1216,6 +1219,9 @@ menu_create_buttons(struct xwindow *wp, Widget form, Widget under)
     XtSetArg(args[num_args], nhStr(XtNbottom), XtChainTop); num_args++;
     XtSetArg(args[num_args], nhStr(XtNleft), XtChainLeft); num_args++;
     XtSetArg(args[num_args], nhStr(XtNright), XtChainLeft); num_args++;
+    if (is_korean_locale()) {
+        XtSetArg(args[num_args], nhStr(XtNlabel), _("Cancel")); num_args++;
+    }
     cancel = XtCreateManagedWidget("cancel", commandWidgetClass, form,
                                    args, num_args);
     X11_wrap_widget_if_Xft(cancel, NHW_MENU);
@@ -1234,6 +1240,9 @@ menu_create_buttons(struct xwindow *wp, Widget form, Widget under)
     XtSetArg(args[num_args], nhStr(XtNbottom), XtChainTop); num_args++;
     XtSetArg(args[num_args], nhStr(XtNleft), XtChainLeft); num_args++;
     XtSetArg(args[num_args], nhStr(XtNright), XtChainLeft); num_args++;
+    if (is_korean_locale()) {
+        XtSetArg(args[num_args], nhStr(XtNlabel), _("Select all")); num_args++;
+    }
     all = XtCreateManagedWidget("all", commandWidgetClass, form,
                                 args, num_args);
     X11_wrap_widget_if_Xft(all, NHW_MENU);
@@ -1251,6 +1260,9 @@ menu_create_buttons(struct xwindow *wp, Widget form, Widget under)
     XtSetArg(args[num_args], nhStr(XtNbottom), XtChainTop); num_args++;
     XtSetArg(args[num_args], nhStr(XtNleft), XtChainLeft); num_args++;
     XtSetArg(args[num_args], nhStr(XtNright), XtChainLeft); num_args++;
+    if (is_korean_locale()) {
+        XtSetArg(args[num_args], nhStr(XtNlabel), _("Deselect all")); num_args++;
+    }
     none = XtCreateManagedWidget("none", commandWidgetClass, form,
                                  args, num_args);
     X11_wrap_widget_if_Xft(none, NHW_MENU);
@@ -1268,6 +1280,9 @@ menu_create_buttons(struct xwindow *wp, Widget form, Widget under)
     XtSetArg(args[num_args], nhStr(XtNbottom), XtChainTop); num_args++;
     XtSetArg(args[num_args], nhStr(XtNleft), XtChainLeft); num_args++;
     XtSetArg(args[num_args], nhStr(XtNright), XtChainLeft); num_args++;
+    if (is_korean_locale()) {
+        XtSetArg(args[num_args], nhStr(XtNlabel), _("Invert")); num_args++;
+    }
     invert = XtCreateManagedWidget("invert", commandWidgetClass, form,
                                    args, num_args);
     X11_wrap_widget_if_Xft(invert, NHW_MENU);
@@ -1286,6 +1301,9 @@ menu_create_buttons(struct xwindow *wp, Widget form, Widget under)
     XtSetArg(args[num_args], nhStr(XtNbottom), XtChainTop); num_args++;
     XtSetArg(args[num_args], nhStr(XtNleft), XtChainLeft); num_args++;
     XtSetArg(args[num_args], nhStr(XtNright), XtChainLeft); num_args++;
+    if (is_korean_locale()) {
+        XtSetArg(args[num_args], nhStr(XtNlabel), _("Find")); num_args++;
+    }
     search = XtCreateManagedWidget("search", commandWidgetClass, form,
                                    args, num_args);
     X11_wrap_widget_if_Xft(search, NHW_MENU);

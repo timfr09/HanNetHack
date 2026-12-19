@@ -16,6 +16,9 @@ extern "C" {
 # include <QtWidgets/QtWidgets>
 #endif
 #include "qt_post.h"
+#ifdef Q_OS_UNIX
+#include <sys/stat.h>
+#endif
 #include "qt_set.h"
 #include "qt_set.moc"
 #include "qt_glyph.h"
@@ -45,10 +48,8 @@ extern "C" {
 // (It only remembers one tile size pair and that only matters when shown.
 // The size could be different from both map settings but it is highly
 // recommended that it match one of those unless Zoomed is never toggled.)
-// Font size is used for message window and for text in the status window.
-// (TODO: support separate font sizes for the two windows.)
-// There's no way to undo or avoid saving any changes which player makes but
-// all of the fields can be manually reversed.
+// The size preset supplies defaults for areas without a point size.
+// Explicit NetHack font options take precedence over Qt preferences.
 
 /* Used by tile/font-size patch below and in ../../src/files.c */
 char *qt_tilewidth = NULL;
@@ -81,18 +82,19 @@ NetHackQtSettings::NetHackQtSettings() :
     dollheightlbl(_("Doll height:"), this), // ...but that's too verbose
 #endif
     fontsize(this),
-    normal("times"),
-#ifdef WS_WIN
-    normalfixed("courier new"),
-#else
-    normalfixed("courier"),
-#endif
-    large("times"),
-    small("times"),
     theglyphs(0)
 /* clang-format on */
 {
     int default_fontsize;
+#ifdef Q_OS_UNIX
+    // The game masks directory execute bits for its data files. Create
+    // the user's Qt settings directory privately before QSettings writes.
+    if (settings.scope() == QSettings::UserScope) {
+        mode_t savedMask = umask(0077);
+        QDir().mkpath(QFileInfo(settings.fileName()).absolutePath());
+        umask(savedMask);
+    }
+#endif
 
     widthlbl.setBuddy(&tilewidth);
     tilewidth.setRange(TILEWMIN, 128);
@@ -130,6 +132,7 @@ NetHackQtSettings::NetHackQtSettings() :
         free(qt_tileheight);
         qt_tileheight = NULL;
     }
+    initialSize = 2;
     if (qt_fontsize != NULL) {
         switch (tolower(qt_fontsize[0])) {
         case 'h':
@@ -148,6 +151,7 @@ NetHackQtSettings::NetHackQtSettings() :
             default_fontsize = 4;
             break;
         }
+        initialSize = qBound(0, default_fontsize, 4);
         free(qt_fontsize);
         qt_fontsize = NULL;
     }
@@ -176,13 +180,13 @@ NetHackQtSettings::NetHackQtSettings() :
         doll_is_shown = false;
     }
 
-    fontsize.setMinimumContentsLength((int) strlen(_("Medium")));
+    fontsize.setObjectName("fontsize");
     fontsize.addItem(_("Huge"));
     fontsize.addItem(_("Large"));
     fontsize.addItem(_("Medium"));
     fontsize.addItem(_("Small"));
     fontsize.addItem(_("Tiny"));
-    fontsize.setCurrentIndex(default_fontsize);
+    fontsize.setCurrentIndex(qBound(0, default_fontsize, 4));
     connect(&fontsize, SIGNAL(activated(int)), this, SLOT(changedFont()));
 
     int row = 0; // used like X11-style XtSetArg(), ++argc
@@ -213,10 +217,12 @@ NetHackQtSettings::NetHackQtSettings() :
         grid->addWidget(&dollheight, row, 2), ++row;
 #endif
 
-    QLabel *flabel = new QLabel(_("&Font:"), this);
+    QLabel *flabel = new QLabel(_("&Base size:"), this);
     flabel->setBuddy(&fontsize);
     grid->addWidget(flabel, row, 0), grid->addWidget(&fontsize, row, 1),
         ++row;
+
+    setupFonts(grid, row);
 
     QPushButton *dismiss = new QPushButton(_("Dismiss"), this);
     dismiss->setDefault(true);
@@ -227,7 +233,7 @@ NetHackQtSettings::NetHackQtSettings() :
     grid->activate();
 
     connect(dismiss, SIGNAL(clicked()), this, SLOT(accept()));
-    resize(150, 140);
+    adjustSize();
 }
 
 NetHackQtGlyphs&
@@ -239,12 +245,140 @@ NetHackQtSettings::glyphs()
     return *theglyphs;
 }
 
+// Use the same names as NetHack's window options. Configured values
+// are read-only here and never copied into another profile's QSettings.
+void
+NetHackQtSettings::setupFonts(QGridLayout *grid, int& row)
+{
+    const char *areas[] = { "message", "status", "menu", "text" };
+    const char *labels[] = { _("Messages"), _("Status"), _("Menus"), _("Text windows") };
+    const char *configured[] = { iflags.wc_font_message, iflags.wc_font_status,
+                                 iflags.wc_font_menu, iflags.wc_font_text };
+    const int sizes[] = { iflags.wc_fontsiz_message, iflags.wc_fontsiz_status,
+                          iflags.wc_fontsiz_menu, iflags.wc_fontsiz_text };
+#if QT_VERSION >= 0x060000
+    QStringList available = QFontDatabase::families();
+    QStringList korean = QFontDatabase::families(QFontDatabase::Korean);
+#else
+    QFontDatabase db;
+    QStringList available = db.families();
+    QStringList korean = db.families(QFontDatabase::Korean);
+#endif
+    if (is_korean_locale() && !korean.isEmpty()) {
+        autoFamily = korean.first();
+        for (const char *name : { "Malgun Gothic", "Apple SD Gothic Neo",
+                                  "Noto Sans CJK KR", "Noto Sans KR", "NanumGothic" }) {
+            if (korean.contains(name)) {
+                autoFamily = name;
+                break;
+            }
+        }
+        if (korean.contains("Noto Sans Mono CJK KR"))
+            autoFixed = "Noto Sans Mono CJK KR";
+    }
+
+    grid->addWidget(new QLabel(_("Font family"), this), row, 1);
+    grid->addWidget(new QLabel(_("Size (pt)"), this), row++, 2);
+    for (int i = 0; i < AreaCount; ++i) {
+        QComboBox *family = families[i] = new QComboBox(this);
+        QSpinBox *size = points[i] = new QSpinBox(this);
+        family->setObjectName(QString("font_") + areas[i]);
+        size->setObjectName(QString("font_size_") + areas[i]);
+        family->setSizeAdjustPolicy(QComboBox::AdjustToMinimumContentsLengthWithIcon);
+        family->setMinimumContentsLength(19);
+        family->addItem(_("Automatic"));
+        family->addItems(available);
+        bool specified = configured[i] && *configured[i];
+        QString name = specified ? QString::fromUtf8(configured[i])
+                                 : settings.value(family->objectName()).toString();
+        int index = available.indexOf(name);
+        if (specified && index < 0) {
+            index = family->count() - 1;
+            family->addItem(name);
+        }
+        family->setCurrentIndex(index + 1);
+        size->setRange(5, 50); // 5 is the sentinel for the shared preset
+        size->setSpecialValueText(_("Preset"));
+        size->setValue(sizes[i] > 0 ? qBound(6, sizes[i], 50)
+                                    : settings.value(size->objectName(), 5).toInt());
+        family->setEnabled(!specified);
+        size->setEnabled(sizes[i] <= 0);
+        if (specified)
+            family->setToolTip(_("Set in the NetHack configuration file"));
+        if (sizes[i] > 0)
+            size->setToolTip(_("Set in the NetHack configuration file"));
+        QLabel *label = new QLabel(labels[i], this);
+        label->setBuddy(family);
+        grid->addWidget(label, row, 0);
+        grid->addWidget(family, row, 1);
+        grid->addWidget(size, row++, 2);
+        connect(family, SIGNAL(currentIndexChanged(int)), this, SLOT(changedFont()));
+        connect(size, SIGNAL(valueChanged(int)), this, SLOT(changedFont()));
+    }
+    preview = new QLabel(this);
+    preview->setObjectName("fontPreview");
+    preview->setAlignment(Qt::AlignCenter);
+    preview->setWordWrap(true);
+    preview->setFrameStyle(QFrame::StyledPanel);
+    preview->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    grid->addWidget(preview, row++, 0, 1, 3);
+    previewFont(Message);
+    QPushButton *reset = new QPushButton(_("Reset fonts"), this);
+    reset->setObjectName("resetFonts");
+    grid->addWidget(reset, row++, 0, 1, 3);
+    connect(reset, SIGNAL(clicked()), this, SLOT(resetFonts()));
+}
+
+void
+NetHackQtSettings::previewFont(FontArea area)
+{
+    QFont f = areaFont(area, area == Text);
+    preview->setFont(f);
+    preview->setText(_("Dungeon 1   HP 16/16"));
+    preview->setToolTip(QFontInfo(f).family());
+}
+
 void
 NetHackQtSettings::changedFont()
 {
-    settings.setValue("fontsize", fontsize.currentIndex());
+    FontArea area = Message;
+    if (sender() == &fontsize)
+        settings.setValue("fontsize", fontsize.currentIndex());
+    for (int i = 0; i < AreaCount; ++i) {
+        if (sender() == families[i]) {
+            area = static_cast<FontArea>(i);
+            settings.setValue(families[i]->objectName(),
+                              families[i]->currentIndex() ? families[i]->currentText() : QString());
+        } else if (sender() == points[i]) {
+            area = static_cast<FontArea>(i);
+            settings.setValue(points[i]->objectName(), points[i]->value());
+        }
+    }
+    previewFont(area);
     emit fontChanged();
 }
+
+void
+NetHackQtSettings::resetFonts()
+{
+    settings.remove("fontsize");
+    fontsize.setCurrentIndex(initialSize);
+    for (int i = 0; i < AreaCount; ++i) {
+        families[i]->blockSignals(true);
+        points[i]->blockSignals(true);
+        if (families[i]->isEnabled())
+            families[i]->setCurrentIndex(0);
+        if (points[i]->isEnabled())
+            points[i]->setValue(points[i]->minimum());
+        settings.remove(families[i]->objectName());
+        settings.remove(points[i]->objectName());
+        families[i]->blockSignals(false);
+        points[i]->blockSignals(false);
+    }
+    previewFont(Message);
+    emit fontChanged();
+}
+
 
 void
 NetHackQtSettings::resizeTiles()
@@ -328,36 +462,24 @@ NetHackQtSettings::updateXcmd(bool by_row, int which_set)
     settings.setValue("xcmdSet", xcmd_set);
 }
 
-const QFont&
-NetHackQtSettings::normalFont()
+QFont
+NetHackQtSettings::areaFont(FontArea area, bool fixed, bool heading) const
 {
-    static int size[] = { 18, 14, 12, 10, 8 };
-    normal.setPointSize(size[fontsize.currentIndex()]);
-    return normal;
-}
-
-const QFont&
-NetHackQtSettings::normalFixedFont()
-{
-    static int size[] = { 18, 14, 13, 10, 8 };
-    normalfixed.setPointSize(size[fontsize.currentIndex()]);
-    return normalfixed;
-}
-
-const QFont&
-NetHackQtSettings::largeFont()
-{
-    static int size[] = { 24, 18, 14, 12, 10 };
-    large.setPointSize(size[fontsize.currentIndex()]);
-    return large;
-}
-
-const QFont&
-NetHackQtSettings::smallFont()
-{
-    static int size[] = { 14, 12, 10, 8, 8 };
-    small.setPointSize(size[fontsize.currentIndex()]);
-    return small;
+    static const int normal[] = { 18, 14, 12, 10, 8 };
+    static const int mono[] = { 18, 14, 13, 10, 8 };
+    static const int large[] = { 24, 18, 14, 12, 10 };
+    int preset = fontsize.currentIndex();
+    int pt = points[area]->value();
+    if (pt == points[area]->minimum())
+        pt = heading ? large[preset] : fixed ? mono[preset] : normal[preset];
+    else if (heading)
+        pt += 2;
+    QString name = families[area]->currentIndex() > 0
+                       ? families[area]->currentText() : fixed ? autoFixed : autoFamily;
+    QFont f(name.isEmpty() ? (fixed ? "Monospace" : "times") : name, pt);
+    if (fixed && name.isEmpty())
+        f.setStyleHint(QFont::TypeWriter);
+    return f;
 }
 
 bool

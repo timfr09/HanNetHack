@@ -58,9 +58,9 @@ NetHackQtMessageWindow::setMap(NetHackQtMapWindow2 *m)
 void
 NetHackQtMessageWindow::updateFont()
 {
-    list->setFont(qt_settings->normalFont());
+    list->setFont(qt_settings->areaFont(NetHackQtSettings::Message));
     if (map)
-        map->setFont(qt_settings->normalFont());
+        map->setFont(qt_settings->areaFont(NetHackQtSettings::Message));
 }
 
 void

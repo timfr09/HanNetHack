@@ -146,6 +146,7 @@ NetHackQtLabelledIcon::setFont(const QFont& f)
     QWidget::setFont(f);
     if (label)
         label->setFont(f);
+    ForceResize();
 }
 
 // used to highlight status conditions going from Off (blank) to On as "Worse"

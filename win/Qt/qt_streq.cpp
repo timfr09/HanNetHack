@@ -33,7 +33,7 @@ NetHackQtStringRequestor::NetHackQtStringRequestor(QWidget *parent,
       input(this, "input")
 {
     if (qt_settings)
-        input.setFont(qt_settings->normalFixedFont());
+        input.setFont(qt_settings->areaFont(NetHackQtSettings::Text, true));
 
     cancel = new QPushButton(cancelstr ? cancelstr : _("Cancel"), this);
     connect(cancel, SIGNAL(clicked()), this, SLOT(reject()));

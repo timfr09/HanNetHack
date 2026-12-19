@@ -163,11 +163,11 @@ create_message_window(struct xwindow *wp, /* window pointer */
     mesg_info->char_lbearing = 0;
     /* Xft seems to offer no direct way to distinguish proportional from
        monospaced fonts. Assume that "!" will be narrower than maximum. */
-    XftTextExtents8(XtDisplay(wp->w), font, (const FcChar8*) "!", 1, &extents);
+    XftTextExtentsUtf8(XtDisplay(wp->w), font, (const FcChar8*) "!", 1, &extents);
     int min_width = extents.width - extents.x;
     /* "Maximum" is likely to include things like Chinese characters that
      * display at double width. Use the width of "M". */
-    XftTextExtents8(XtDisplay(wp->w), font, (const FcChar8*) "M", 1, &extents);
+    XftTextExtentsUtf8(XtDisplay(wp->w), font, (const FcChar8*) "M", 1, &extents);
     int max_width = extents.width - extents.x;
     X11_release_font(wp->w, font);
 #else
@@ -261,19 +261,37 @@ display_message_window(struct xwindow *wp)
 void
 append_message(struct xwindow *wp, const char *str)
 {
-    char *mark, *remainder, buf[BUFSZ];
+    char *mark, *remainder, *buf;
 
     if (!str)
         return;
 
-    Strcpy(buf, str); /* we might mark it up */
+    buf = dupstr(str);
 
     remainder = buf;
     do {
         mark = remainder;
+        char *newline = strchr(mark, '\n');
+        if (newline)
+            *newline = '\0';
         remainder = split(mark, wp, wp->pixel_width);
-        add_line(wp->mesg_information, mark);
-    } while (remainder);
+        if (newline) {
+            *newline = '\n';
+            if (!remainder)
+                remainder = newline;
+        }
+        if (remainder) {
+            char saved = *remainder;
+            *remainder = '\0';
+            add_line(wp->mesg_information, mark);
+            *remainder = saved;
+            if (saved == ' ' || saved == '\n')
+                ++remainder;
+        } else {
+            add_line(wp->mesg_information, mark);
+        }
+    } while (remainder && *remainder);
+    free((genericptr_t) buf);
 }
 
 /* private functions =======================================================
@@ -388,34 +406,34 @@ split(
 #else
     XFontStruct *fs = wp->mesg_information->fs; /* Font for the window. */
 #endif
-    char save, *end, *remainder;
+    char *end = eos(s), *remainder = NULL;
 
-    save = '\0';
-    remainder = 0;
-    end = eos(s); /* point to null at end of string */
-
-    /* assume that if end == s, XXXXXX returns 0) */
-    while (TRUE) {
+    /* Prefer word boundaries. A long unspaced word may need to wrap
+       between syllables. Always consume at least one character. */
+    while (end > s) {
 #ifdef USE_XFT
         XGlyphInfo extents;
-        XftTextExtents8(XtDisplay(wp->w), font, (const FcChar8*) s, strlen(s), &extents);
-        if (extents.width - extents.x < pixel_width) {
+        XftTextExtentsUtf8(XtDisplay(wp->w), font, (const FcChar8 *) s,
+                           (int) (end - s), &extents);
+        if (extents.xOff <= pixel_width)
             break;
-        }
 #else
-        if ((Dimension) XTextWidth(fs, s, (int) strlen(s)) < pixel_width) {
+        if (XTextWidth(fs, s, (int) (end - s)) <= pixel_width)
             break;
-        }
 #endif
-        *end-- = save;
-        while (*end != ' ') {
-            if (end == s)
-                panic("split: eos!");
+        char *prev = end - 1;
+        while (prev > s && (*prev & 0xc0) == 0x80)
+            --prev;
+        if (prev == s)
+            break;
+        end = prev;
+        remainder = end;
+    }
+    if (remainder) {
+        while (end > s && *end != ' ')
             --end;
-        }
-        save = *end;
-        *end = '\0';
-        remainder = end + 1;
+        if (end > s)
+            remainder = end;
     }
 #ifdef USE_XFT
     X11_release_font(wp->w, font);
@@ -549,7 +567,7 @@ redraw_message_window(struct xwindow *wp)
             str_length = i2;
         }
 #ifdef USE_XFT
-        XftDrawString8(draw, &fgcolor, font,
+        XftDrawStringUtf8(draw, &fgcolor, font,
                     mesg_info->char_lbearing, mesg_info->char_ascent + y_base,
                     (const FcChar8 *) str, str_length);
 #else /* !USE_XFT */

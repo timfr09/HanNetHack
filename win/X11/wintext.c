@@ -509,12 +509,12 @@ rip_exposed(Widget w, XtPointer client_data UNUSED,
     for (i = 0; i <= YEAR_LINE; i++) {
         size_t len = strlen(rip_line[i]);
         XGlyphInfo extents;
-        XftTextExtents8(display, font,
+        XftTextExtentsUtf8(display, font,
                         (const FcChar8 *) rip_line[i], len,
                         &extents);
         int width = extents.width - extents.x;
 
-        XftDrawString8(draw, &foreground, font, x - width / 2, y,
+        XftDrawStringUtf8(draw, &foreground, font, x - width / 2, y,
                        (const FcChar8 *) rip_line[i], len);
         x += appResources.tombtext_dx;
         y += appResources.tombtext_dy;

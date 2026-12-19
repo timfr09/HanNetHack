@@ -167,6 +167,11 @@ static win_request_info *X11_ctrl_nhwindow(winid, int, win_request_info *);
 struct window_procs X11_procs = {
     WPID(X11),
     ( WC_COLOR | WC_INVERSE | WC_HILITE_PET | WC_ASCII_MAP | WC_TILED_MAP
+#ifdef USE_XFT
+     | WC_FONT_MESSAGE | WC_FONT_STATUS | WC_FONT_MENU | WC_FONT_TEXT | WC_FONT_MAP
+     | WC_FONTSIZ_MESSAGE | WC_FONTSIZ_STATUS | WC_FONTSIZ_MENU
+     | WC_FONTSIZ_TEXT | WC_FONTSIZ_MAP
+#endif
      | WC_PLAYER_SELECTION | WC_PERM_INVENT | WC_MOUSE_SUPPORT ),
     /* status requires VIA_WINDOWPORT(); WC2_FLUSH_STATUS ensures that */
     ( WC2_FLUSH_STATUS | WC2_SELECTSAVED
@@ -2784,6 +2789,8 @@ init_standard_windows(void)
      */
     /* XtSetMappedWhenManaged(toplevel, False); */
     XtRealizeWidget(toplevel);
+    /* Resizing may redraw the map immediately. */
+    post_process_tiles();
     wm_delete_window = XInternAtom(XtDisplay(toplevel),
                                    "WM_DELETE_WINDOW", False);
     XSetWMProtocols(XtDisplay(toplevel), XtWindow(toplevel),
@@ -2812,8 +2819,6 @@ init_standard_windows(void)
         }
 #undef TITLEBAR_SPACE
     }
-
-    post_process_tiles(); /* after toplevel is realized */
 
     /*
      * Now get the default widths of the windows.
@@ -3298,6 +3303,26 @@ X11_new_font(Widget w, unsigned attrs, int win_type)
     Display *display = XtDisplay(w);
     XftFont *font = XftFontOpenName(display, DefaultScreen(display), name);
 
+    /* Xft draws with a single face. Ask Fontconfig for Hangul coverage
+       if the configured face cannot draw Korean. Map glyphs have their
+       own encoding and cell metrics. */
+    if (win_type != NHW_MAP && is_korean_locale()
+        && (!font || !XftCharExists(display, font, 0xD55C))) {
+        XftFont *fallback;
+
+        Snprintf(name, sizeof name, "%s-%d:lang=ko%s%s",
+                 win_type == NHW_TEXT ? "Noto Sans Mono CJK KR" : "Noto Sans CJK KR",
+                 font_size, (attrs & HL_BOLD) ? ":bold" : "",
+                 (attrs & HL_ITALIC) ? ":italic" : "");
+        fallback = XftFontOpenName(display, DefaultScreen(display), name);
+        if (fallback && (!font || XftCharExists(display, fallback, 0xD55C))) {
+            if (font)
+                XftFontClose(display, font);
+            font = fallback;
+        } else if (fallback) {
+            XftFontClose(display, fallback);
+        }
+    }
     return font;
 }
 

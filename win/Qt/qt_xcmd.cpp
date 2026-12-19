@@ -149,6 +149,7 @@ NetHackQtExtCmdRequestor::NetHackQtExtCmdRequestor(QWidget *parent) :
     exactmatchindx(xcmdNoMatch)
 /* clang-format on */
 {
+    setFont(qt_settings->areaFont(NetHackQtSettings::Menu));
     if (!WizardMode && set != autocomplete_cmds)
         set = normal_cmds; // all available commands, except wizard commands
 
@@ -200,7 +201,7 @@ NetHackQtExtCmdRequestor::NetHackQtExtCmdRequestor(QWidget *parent) :
 
     // text entry takes place below the row of control buttons and above
     // the grid of command buttons; show typed text in fixed-width font
-    prompt->setFont(qt_settings->normalFixedFont());
+    prompt->setFont(qt_settings->areaFont(NetHackQtSettings::Menu, true));
 
     // grid title rather than overall popup title
     const char *ctitle =

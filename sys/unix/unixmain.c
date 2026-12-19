@@ -171,8 +171,8 @@ main(int argc, char *argv[])
 #ifdef WINCHAIN
     commit_windowchain();
 #endif
-#ifdef QT_GRAPHICS
-    /* Qt builds its translated menus during window initialization. */
+#if defined(QT_GRAPHICS) || defined(X11_GRAPHICS)
+    /* Qt menus and X11 status labels are built during window initialization. */
     dlb_init();
 #endif
     init_nhwindows(&argc, argv); /* now we can set up window system */

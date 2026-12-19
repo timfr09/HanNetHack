@@ -26,6 +26,8 @@ OPTIONS=font_text:Noto Sans Mono CJK KR,font_size_text:13
 
 TTY, Curses, Windows 콘솔은 터미널 앱의 프로필에서 한글을 지원하는 고정폭 글꼴과 크기를 선택하세요. 한글 한 글자가 영문 두 칸에 맞는지 확인하면 됩니다. 3DS는 고정 크기 비트맵 글꼴을 사용하며 실행 중 글꼴 변경을 지원하지 않습니다.
 
+Wine의 콘솔판은 기본적으로 고전 콘솔 API를 사용합니다. 화면에 제어 코드가 보이면 설정 파일에서 `windowsterminal`을 빼거나 `OPTIONS=!windowsterminal`로 끄세요. Wine 콘솔의 글꼴은 Noto Sans Mono CJK KR로 테스트했습니다.
+
 ## Windows GUI와 Wine에서 확인할 점
 
 - 한글 모드에서는 실제로 선택된 글꼴에 ‘한’이 있는지 확인합니다. 글자가 없으면 기존 설정 파일에 Arial이나 Courier New가 있어도 한글 글꼴을 다시 찾습니다. Wine에서는 Noto Sans CJK KR과 Noto Sans Mono CJK KR을 설치한 후 해당 Wine 환경을 다시 시작하세요.
@@ -39,3 +41,4 @@ TTY, Curses, Windows 콘솔은 터미널 앱의 프로필에서 한글을 지원
 2. 메시지 16pt, 상태 11pt, 메뉴 12pt를 지정하고 창 폭을 바꿔 봅니다. `#소지품`으로 목록을 열고 저장 후 같은 이름으로 다시 시작해 같은 캐릭터가 복원되는지 확인합니다.
 3. Azahar 설정에 표시된 SD 카드 경로 아래에 `3ds/nethack`을 설치합니다. 이름 질문과 튜토리얼 안내가 한글로 나오는지 확인한 다음 터치 화면의 `#`과 X 버튼으로 `소지품`을 검색합니다.
 4. 3DS에서 START로 저장하고 확인한 뒤 프로그램을 다시 엽니다. 압축 실패 메시지가 없고 같은 한글 이름으로 기존 게임이 복원돼야 합니다.
+5. Wine에서 `wineconsole NetHack.exe`를 실행하고 기본 지도에서 벽과 바닥을 확인합니다. `i`로 소지품을 열어 한글 분류와 장비명이 보이는지 확인합니다.

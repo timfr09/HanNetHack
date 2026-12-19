@@ -379,11 +379,11 @@ NetHackQtStatusWindow::NetHackQtStatusWindow() :
 void
 NetHackQtStatusWindow::doUpdate()
 {
-    const QFont& large = qt_settings->largeFont();
+    const QFont& large = qt_settings->areaFont(NetHackQtSettings::Status, false, true);
     name.setFont(large);
     dlevel.setFont(large);
 
-    const QFont& normal = qt_settings->normalFont();
+    const QFont& normal = qt_settings->areaFont(NetHackQtSettings::Status);
     str.setFont(normal);
     dex.setFont(normal);
     con.setFont(normal);

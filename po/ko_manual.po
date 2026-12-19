@@ -65341,3 +65341,144 @@ msgstr " <- 마지막 위치"
 
 msgid "START=save SEL=help hold=opts k=keyboard"
 msgstr "START 저장 SEL 도움말 길게 설정 k 자판"
+
+msgid "&Base size:"
+msgstr "기본 크기(&B)"
+
+msgid "Menus"
+msgstr "메뉴"
+
+msgid "Text windows"
+msgstr "텍스트 창"
+
+msgid "Font family"
+msgstr "글꼴"
+
+msgid "Size (pt)"
+msgstr "크기(pt)"
+
+msgid "Automatic"
+msgstr "자동"
+
+msgid "Preset"
+msgstr "기본 크기"
+
+msgid "Set in the NetHack configuration file"
+msgstr "NetHack 설정 파일에 지정된 값입니다"
+
+msgid "Dungeon 1   HP 16/16"
+msgstr "던전 1층   체력 16/16"
+
+msgid "Reset fonts"
+msgstr "글꼴 초기화"
+
+msgid "Strength"
+msgstr "힘"
+
+msgid "Dexterity"
+msgstr "민첩"
+
+msgid "Constitution"
+msgstr "건강"
+
+msgid "Intelligence"
+msgstr "지능"
+
+msgid "Wisdom"
+msgstr "지혜"
+
+msgid "Charisma"
+msgstr "매력"
+
+msgid "Max HP"
+msgstr "최대체력"
+
+msgid "Max Power"
+msgstr "최대마력"
+
+msgid "Xp Level"
+msgstr "레벨"
+
+msgid "Hit Dice"
+msgstr "생명주사위"
+
+msgid "Exp Points"
+msgstr "경험치"
+
+msgid "Trapped"
+msgstr "덫에걸림"
+
+msgid "Tethered"
+msgstr "묶임"
+
+msgid "Levitating"
+msgstr "공중부양"
+
+msgid "Flying"
+msgstr "비행"
+
+msgid "Riding"
+msgstr "승마"
+
+msgid "Grabbed!"
+msgstr "붙잡힘!"
+
+msgid "Petrifying"
+msgstr "석화중"
+
+msgid "Slimed"
+msgstr "점액화"
+
+msgid "Strangled"
+msgstr "질식"
+
+msgid "Food Pois"
+msgstr "식중독"
+
+msgid "Term Ill"
+msgstr "중병"
+
+msgid "Sinking"
+msgstr "가라앉음"
+
+msgid "Holding"
+msgstr "붙듦"
+
+msgid "Stunned"
+msgstr "기절"
+
+msgid "Confused"
+msgstr "혼란"
+
+msgid "Hallucinat"
+msgstr "환각"
+
+msgid "Weapon"
+msgstr "무기"
+
+msgid "Terrain"
+msgstr "지형"
+
+msgid "BareHands"
+msgstr "맨손"
+
+msgid "GlowHands"
+msgstr "빛나는손"
+
+msgid "Paralyzed"
+msgstr "마비"
+
+msgid "Sleeping"
+msgstr "수면"
+
+msgid "Unconsc"
+msgstr "의식불명"
+
+msgid "Slippery"
+msgstr "미끄러움"
+
+msgid "Submerged"
+msgstr "잠수"
+
+msgid "HurtLegs"
+msgstr "다리부상"

@@ -841,7 +841,7 @@ tty_render_text(Widget w, const XRectangle *clip, int x, int y,
 
     /* Get the width of the rendered string, not including goldwidth */
     XGlyphInfo extents;
-    XftTextExtents8(display, font, (const FcChar8 *) text, strlen(text), &extents);
+    XftTextExtentsUtf8(display, font, (const FcChar8 *) text, strlen(text), &extents);
     int width = extents.width - extents.x;
 
     /* Place version on the right */
@@ -859,7 +859,7 @@ tty_render_text(Widget w, const XRectangle *clip, int x, int y,
 
     /* Render the string */
     XftDrawRect(draw, &bgcolor, x + goldwidth, y, width, height);
-    XftDrawString8(draw, &fgcolor, font,
+    XftDrawStringUtf8(draw, &fgcolor, font,
                    x + goldwidth, y + font->ascent,
                      (const FcChar8 *) text, strlen(text));
     width += goldwidth;
@@ -1377,80 +1377,80 @@ static struct X_status_value shown_stats[NUM_STATS] = {
     /* 0 */
     { "",             SV_NAME,  W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
     /* 1 */
-    { "Strength",     SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Dexterity",    SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Constitution", SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Intelligence", SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Strength"),     SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Dexterity"),    SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Constitution"), SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Intelligence"), SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
     /* 5 */
-    { "Wisdom",       SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Charisma",     SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Wisdom"),       SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Charisma"),     SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
     /* F_NAME: 7 */
     { "",             SV_LABEL, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
     /* F_DLEVEL: 8 */
     { "",             SV_LABEL, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Gold",         SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Gold"),         SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
     /* F_HP: 10 */
-    { "Hit Points",   SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Max HP",       SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Power",        SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Max Power",    SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Armor Class",  SV_VALUE, W0, 256L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Hit Points"),   SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Max HP"),       SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Power"),        SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Max Power"),    SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Armor Class"),  SV_VALUE, W0, 256L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
     /* F_XP_LEVL: 15 */
-    { "Xp Level",     SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Xp Level"),     SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
     /* also 15 (overloaded field) */
-    /*{ "Hit Dice",   SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },*/
+    /*{ N_("Hit Dice"),   SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },*/
     /* F_EXP_PTS: 16 (optionally displayed) */
-    { "Exp Points",   SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Alignment",    SV_VALUE, W0,  -2L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Exp Points"),   SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Alignment"),    SV_VALUE, W0,  -2L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
     /* 18, optionally displayed */
-    { "Time",         SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Time"),         SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
     /* 19, conditionally present, optionally displayed when present */
-    { "Score",        SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Score"),        SV_VALUE, W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
     /* F_HUNGER: 20 (blank if 'normal') */
     { "",             SV_NAME,  W0,  -1L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
     /* F_ENCUMBER: 21 (blank if unencumbered) */
     { "",             SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Trapped",      SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Tethered",     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Levitating",   SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Trapped"),      SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Tethered"),     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Levitating"),   SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
     /* 25 */
-    { "Flying",       SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Riding",       SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Grabbed!",     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Flying"),       SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Riding"),       SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Grabbed!"),     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
     /* F_STONE: 28 */
-    { "Petrifying",   SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Slimed",       SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Petrifying"),   SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Slimed"),       SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
     /* 30 */
-    { "Strangled",    SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Food Pois",    SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Term Ill",     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Strangled"),    SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Food Pois"),    SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Term Ill"),     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
     /* F_IN_LAVA: 33 */
-    { "Sinking",      SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Held",         SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Sinking"),      SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Held"),         SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
     /* 35 */
-    { "Holding",      SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Blind",        SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Deaf",         SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Stunned",      SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Confused",     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Holding"),      SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Blind"),        SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Deaf"),         SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Stunned"),      SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Confused"),     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
     /* F_HALLU: 40 (full spelling truncated due to space limitations) */
-    { "Hallucinat",   SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Hallucinat"),   SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
     /* F_VERS; optionally shown, generally treated as a pseudo-condition */
     { "Version 1.2.3", SV_LABEL, W0,  0L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Weapon",       SV_NAME,  W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Armor",        SV_NAME,  W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "Terrain",      SV_NAME,  W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
-    { "BareHands",    SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "GlowHands",    SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Icy",          SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Busy",         SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Paralyzed",    SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Sleeping",     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Unconsc",      SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "ElfIron",      SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Slippery",     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "Submerged",    SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
-    { "HurtLegs",     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Weapon"),       SV_NAME,  W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Armor"),        SV_NAME,  W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("Terrain"),      SV_NAME,  W0,  -1L, 0, FALSE, FALSE, FALSE, P0, 0, 0 },
+    { N_("BareHands"),    SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("GlowHands"),    SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Icy"),          SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Busy"),         SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Paralyzed"),    SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Sleeping"),     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Unconsc"),      SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("ElfIron"),      SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Slippery"),     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("Submerged"),    SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
+    { N_("HurtLegs"),     SV_NAME,  W0,   0L, 0, FALSE, TRUE,  FALSE, P0, 0, 0 },
 };
 #undef W0
 #undef P0
@@ -1623,7 +1623,7 @@ update_val(struct X_status_value *attr_rec, long new_value, const char *new_valu
         } else if (attr_rec == &shown_stats[F_ENCUMBER]) {
             Strcpy(buf, enc_stat[new_value]);
         } else if (new_value) {
-            Strcpy(buf, attr_rec->name); /* condition name On */
+            Strcpy(buf, _(attr_rec->name)); /* condition name On */
         /* Special cases: weapon, armor and terrain */
         } else if (direct) {
             if (new_valuestr == NULL) {
@@ -1644,7 +1644,7 @@ update_val(struct X_status_value *attr_rec, long new_value, const char *new_valu
         /* special case: time can be enabled & disabled */
         if (attr_rec == &shown_stats[F_TIME]) {
             if (flags.time && !time_shown) {
-                set_name(attr_rec->w, shown_stats[F_TIME].name);
+                set_name(attr_rec->w, _(shown_stats[F_TIME].name));
                 force_update = TRUE;
                 time_shown = TRUE;
             } else if (!flags.time && time_shown) {
@@ -1660,7 +1660,7 @@ update_val(struct X_status_value *attr_rec, long new_value, const char *new_valu
             boolean showexp = flags.showexp && !Upolyd;
 
             if (showexp && !Exp_shown) {
-                set_name(attr_rec->w, shown_stats[F_EXP_PTS].name);
+                set_name(attr_rec->w, _(shown_stats[F_EXP_PTS].name));
                 force_update = TRUE;
                 Exp_shown = TRUE;
             } else if (!showexp && Exp_shown) {
@@ -1675,7 +1675,7 @@ update_val(struct X_status_value *attr_rec, long new_value, const char *new_valu
         } else if (attr_rec == &shown_stats[F_SCORE]) {
 #ifdef SCORE_ON_BOTL
             if (flags.showscore && !score_shown) {
-                set_name(attr_rec->w, shown_stats[F_SCORE].name);
+                set_name(attr_rec->w, _(shown_stats[F_SCORE].name));
                 force_update = TRUE;
                 score_shown = TRUE;
             } else
@@ -1692,11 +1692,11 @@ update_val(struct X_status_value *attr_rec, long new_value, const char *new_valu
         } else if (attr_rec == &shown_stats[F_XP_LEVL]) {
             if (Upolyd && !Xp_was_HD) {
                 force_update = TRUE;
-                set_name(attr_rec->w, "Hit Dice");
+                set_name(attr_rec->w, _("Hit Dice"));
                 Xp_was_HD = TRUE;
             } else if (!Upolyd && Xp_was_HD) {
                 force_update = TRUE;
-                set_name(attr_rec->w, shown_stats[F_XP_LEVL].name);
+                set_name(attr_rec->w, _(shown_stats[F_XP_LEVL].name));
                 Xp_was_HD = FALSE;
             }
             /* core won't call status_update() for Exp when it hasn't changed
@@ -1736,8 +1736,8 @@ update_val(struct X_status_value *attr_rec, long new_value, const char *new_valu
                 Sprintf(buf, fmt, new_value, padding); /* 3..25 */
             }
         } else if (attr_rec == &shown_stats[F_ALIGN]) {
-            Strcpy(buf, (new_value == A_CHAOTIC) ? "Chaotic"
-                        : (new_value == A_NEUTRAL) ? "Neutral" : "Lawful");
+            Strcpy(buf, (new_value == A_CHAOTIC) ? _("Chaotic")
+                        : (new_value == A_NEUTRAL) ? _("Neutral") : _("Lawful"));
         } else {
             Sprintf(buf, "%ld", new_value);
         }
@@ -2225,7 +2225,7 @@ width_string(int sv_index)
     case F_SUBMERGED:
     case F_WOUNDEDL:
     case F_ICY:
-        return shown_stats[sv_index].name;
+        return _(shown_stats[sv_index].name);
 
     case F_NAME:
     case F_DLEVEL:
@@ -2249,7 +2249,7 @@ width_string(int sv_index)
     case F_SCORE:
         return "123456789"; /* a tenth digit will still fit legibly */
     case F_ALIGN:
-        return "Neutral";
+        return _("Neutral");
     case F_WEAPON:
         return "Dual+joust";
     case F_ARMOR:
@@ -2269,7 +2269,7 @@ create_widget(Widget parent, struct X_status_value *sv, int sv_index)
 
     switch (sv->type) {
     case SV_VALUE:
-        sv->w = create_value(parent, sv->name);
+        sv->w = create_value(parent, _(sv->name));
         set_value(sv->w, width_string(sv_index));
         break;
     case SV_LABEL:

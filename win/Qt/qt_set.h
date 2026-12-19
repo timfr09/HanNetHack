@@ -34,10 +34,8 @@ public:
     void updateXcmd(bool by_row, int which_set);
 
     NetHackQtGlyphs& glyphs();
-    const QFont& normalFont();
-    const QFont& normalFixedFont();
-    const QFont& largeFont();
-    const QFont& smallFont();
+    enum FontArea { Message, Status, Menu, Text, AreaCount };
+    QFont areaFont(FontArea, bool fixed = false, bool heading = false) const;
 
     bool ynInMessages();
 
@@ -73,7 +71,13 @@ private:
 
     QComboBox fontsize;
 
-    QFont normal, normalfixed, large, small;
+    QComboBox *families[AreaCount];
+    QSpinBox *points[AreaCount];
+    QLabel *preview;
+    QString autoFamily, autoFixed;
+    int initialSize;
+    void setupFonts(QGridLayout *, int&);
+    void previewFont(FontArea);
 
     NetHackQtGlyphs *theglyphs;
 #if 0
@@ -87,6 +91,7 @@ private:
 private slots:
     void resizeTiles();
     void changedFont();
+    void resetFonts();
 };
 
 extern NetHackQtSettings *qt_settings;

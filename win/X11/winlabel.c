@@ -430,7 +430,7 @@ update_label(Widget w, WidgetData *data)
                     pos = data->columns[min(col, data->num_cols)];
                 }
 #ifdef USE_XFT
-                XftDrawString8(draw, &fgcolor, font, x + pos, y,
+                XftDrawStringUtf8(draw, &fgcolor, font, x + pos, y,
                                (const FcChar8 *) (label + i + j), line3);
 #else
                 XDrawString(display, new_pixmap, ggc,
@@ -643,7 +643,7 @@ int
 X11_column_width(Display *display, X11_Font *font, const char *text, size_t length)
 {
     XGlyphInfo extents;
-    XftTextExtents8(display, font, (const FcChar8*) text, length, &extents);
+    XftTextExtentsUtf8(display, font, (const FcChar8*) text, length, &extents);
     return extents.width - extents.x;
 }
 

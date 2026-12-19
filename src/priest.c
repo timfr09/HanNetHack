@@ -324,6 +324,7 @@ priestname(
             what = _("grand poohbah");
         else
             what = do_hallu ? _("poohbah")
+                             : !aligned_priest ? _(mon_pmname(mon))
                              : mon->female ? _("priestess") : _("priest");
     }
 

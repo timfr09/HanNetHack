@@ -8204,6 +8204,31 @@ get_menu_key_cmd(char ch)
         if (gm.mapped_menu_cmds[i].key == ch)
             return gm.mapped_menu_cmds[i].cmd;
     return MENUCMD_NONE;
+
+}
+
+/* get the index of the matching entry */
+int
+get_menu_key_cmd_idx_by_key(char ch)
+{
+    int i;
+
+    for (i = 0; i < MAX_MENU_MAPPED_CMDS; i++)
+        if (gm.mapped_menu_cmds[i].key == ch)
+            return i;
+    return MAX_MENU_MAPPED_CMDS;
+}
+
+/* get the index of the matching cmd entry */
+int
+get_menu_key_cmd_idx_by_cmd(enum menu_keyb_cmds cmd)
+{
+    int i;
+
+    for (i = 0; i < MAX_MENU_MAPPED_CMDS; i++)
+        if (gm.mapped_menu_cmds[i].cmd == cmd)
+            return i;
+    return MAX_MENU_MAPPED_CMDS;
 }
 
 /* initialize the default menu command keys */
@@ -9256,9 +9281,9 @@ show_menu_controls(winid win, boolean dolist)
             putstr(win, 0, buf);
         }
         putstr(win, 0, "");
-        Sprintf(buf, mc_fmt, "Search",
+        Sprintf(buf, mc_fmt, _("Search"),
                 visctrl(get_menu_cmd_key(MENUCMD_SEARCH)),
-                "Exter a target string and invert all matching entries");
+                _("Enter a target string and invert all matching entries"));
         putstr(win, 0, buf);
         /* separator before hardcoded */
         putstr(win, 0, "");

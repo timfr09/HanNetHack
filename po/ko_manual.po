@@ -37127,8 +37127,8 @@ msgstr "폭발했다"
 
 #: ../src/trap.c:6379
 #, c-format
-msgid "exploding %s"
-msgstr "폭발하는 %s"
+msgid "an exploding %s"
+msgstr "%s 폭발"
 
 #: ../src/detect.c:1253
 msgid "exploding crystal ball"
@@ -63944,3 +63944,15 @@ msgstr "%s\"%s\"라고 쓰여 있다."
 
 msgid "손으로 더듬어 보니 "
 msgstr "손으로 더듬어 보니 "
+
+#: ../src/nhlua.c:1840
+msgid "Note that your AC changed because your armor has been removed for the tutorial."
+msgstr "튜토리얼을 위해 방어구를 벗어서 방어도(AC)가 달라졌습니다."
+
+#: ../src/options.c:9284
+msgid "Search"
+msgstr "검색"
+
+#: ../src/options.c:9286
+msgid "Enter a target string and invert all matching entries"
+msgstr "검색어가 들어 있는 항목의 선택 상태를 반전합니다."

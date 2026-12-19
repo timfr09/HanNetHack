@@ -245,14 +245,15 @@ jobs:
       - name: Install host build tools
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends bison flex
+          apt-get install -y --no-install-recommends bison flex gettext python3
 
       - name: Generate makefiles
         run: sh sys/unix/setup.sh sys/unix/hints/linux.501
 
       - name: Compile 3DS package
         run: |
-          make CROSS_TO_3DS=1 -j"$(nproc)" all
+          # Korean locale generators share temporary files in dat/.
+          make CROSS_TO_3DS=1 all
           make CROSS_TO_3DS=1 3dspkg
 
       - name: Upload 3DS package

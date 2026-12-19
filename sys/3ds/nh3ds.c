@@ -105,9 +105,9 @@ static boolean nh3ds_lastwords_sticky;
 #define MAP_ROW0 3              /* 21 map rows: full ROWNO */
 #define MAP_ROWS 21
 #define MAP_VIEW_COLS 50        /* COLNO is 80: horizontal scroll */
-#define ST_ROW0 24              /* 2 status rows */
-#define ST_ROWS 2
-#define LEG_ROW0 26             /* 4 legend rows */
+#define ST_ROW0 24              /* 3 status rows */
+#define ST_ROWS 3
+#define LEG_ROW0 (ST_ROW0 + ST_ROWS)
 
 /* bottom-screen layout: message tail, then the touch verb grid (see
  * the touch section below) */
@@ -890,7 +890,7 @@ nh3ds_st_row(int row, const int *flds, int nflds, boolean use_cond)
 
         for (k = 0; k < (int) (sizeof nh3ds_cond / sizeof nh3ds_cond[0]);
              ++k) {
-            char seg[16];
+            char seg[BUFSZ];
 
             if ((nh3ds_st_cond & nh3ds_cond[k].mask) == 0L)
                 continue;
@@ -906,27 +906,27 @@ nh3ds_st_row(int row, const int *flds, int nflds, boolean use_cond)
 static void
 nh3ds_draw_status(void)
 {
-    /* row 1: vitals; row 2: world + attributes + conditions */
-    static const int row1flds[] = {
-        BL_TITLE, BL_HP, BL_HPMAX, BL_ENE, BL_ENEMAX, BL_XP, BL_EXP,
-        BL_AC, BL_HD, BL_GOLD, BL_ALIGN, BL_SCORE, BL_CAP,
+    /* Never let a long character name crowd HP and power off screen. */
+    static const int vitals[] = {
+        BL_HP, BL_HPMAX, BL_ENE, BL_ENEMAX, BL_AC, BL_XP, BL_HD, BL_EXP,
     };
-    static const int row2flds[] = {
-        BL_LEVELDESC, BL_STR, BL_DX, BL_CO, BL_IN, BL_WI, BL_CH,
-        BL_TIME, BL_HUNGER, BL_WEAPON, BL_ARMOR, BL_TERRAIN,
+    static const int attributes[] = {
+        BL_STR, BL_DX, BL_CO, BL_IN, BL_WI, BL_CH, BL_ALIGN, BL_CAP,
+    };
+    static const int world[] = {
+        BL_LEVELDESC, BL_HUNGER, BL_TIME, BL_GOLD, BL_TITLE, BL_SCORE,
+        BL_WEAPON, BL_ARMOR, BL_TERRAIN,
     };
 
-    nh3ds_st_row(0, row1flds, (int) (sizeof row1flds / sizeof row1flds[0]),
-                 FALSE);
-    nh3ds_st_row(1, row2flds, (int) (sizeof row2flds / sizeof row2flds[0]),
-                 TRUE);
+    nh3ds_st_row(0, vitals, SIZE(vitals), TRUE);
+    nh3ds_st_row(1, attributes, SIZE(attributes), FALSE);
+    nh3ds_st_row(2, world, SIZE(world), FALSE);
 }
 
 static const char *const nh3ds_legend[TOP_ROWS - LEG_ROW0] = {
     N_("pad=hjkl 2=diag L+pad=run R+pad=travel"),
     N_("A=rest B=inv X=grab Y=search L=shift"),
-    N_("START=save SEL=help hold=opts touch=btns"),
-    N_("k:keys = full keyboard digits ^cmds"),
+    N_("START=save SEL=help hold=opts k=keyboard"),
 };
 
 static void
@@ -946,11 +946,9 @@ static int
 nh3ds_menu_selectable(int i); /* defined with the menu code below */
 
 /* the ext-command list state (drawn from the top-screen renderer) */
-#define NH3DS_EXTMAX 128
 static struct {
-    int idx[NH3DS_EXTMAX];   /* all available commands */
-    int match[NH3DS_EXTMAX]; /* visible after the prefix filter */
-    int n, nm, mtop, cursor, flen;
+    int *match; /* borrowed from extcmds_match until the next search */
+    int nm, mtop, cursor, flen;
     char filter[64];
 } nh3ds_ext;
 
@@ -2170,19 +2168,6 @@ nh3ds_lower(char c)
     return (c >= 'A' && c <= 'Z') ? (char) (c - 'A' + 'a') : c;
 }
 
-/* does txt start with the (already lowercase) prefix pre of length
- * plen, case-insensitively? */
-static boolean
-nh3ds_prefix_ci(const char *txt, const char *pre, int plen)
-{
-    int i;
-
-    for (i = 0; i < plen; ++i)
-        if (nh3ds_lower(txt[i]) != pre[i])
-            return FALSE;
-    return TRUE;
-}
-
 static boolean nh3ds_swkbd(const char *, char *, size_t);
 
 /* the ext-command menu, tty "#cmd" style: the available commands are
@@ -2195,19 +2180,9 @@ static boolean nh3ds_swkbd(const char *, char *, size_t);
 static int
 nh3ds_ext_menu(void)
 {
-    const struct ext_func_tab *efp;
-    int n = 0, i;
+    int i;
+    boolean new_filter = TRUE;
 
-    for (efp = extcmdlist; efp->ef_txt && n < NH3DS_EXTMAX; ++efp) {
-        if ((efp->flags & (CMD_NOT_AVAILABLE | INTERNALCMD))
-            || !(efp->flags & AUTOCOMPLETE)
-            || (!wizard && (efp->flags & WIZMODECMD)))
-            continue;
-        nh3ds_ext.idx[n++] = (int) (efp - extcmdlist);
-    }
-    if (!n)
-        return -1;
-    nh3ds_ext.n = n;
     nh3ds_ext.filter[0] = '\0';
     nh3ds_ext.flen = 0;
     nh3ds_ext.mtop = 0;
@@ -2222,20 +2197,29 @@ nh3ds_ext_menu(void)
     }
 
     for (;;) {
-        boolean filter_changed = FALSE;
         u32 down;
         int tcol, trow;
 
         /* recompute the match list for the current prefix filter */
-        nh3ds_ext.nm = 0;
-        for (i = 0; i < nh3ds_ext.n; ++i)
-            if (!nh3ds_ext.flen
-                || nh3ds_prefix_ci(extcmdlist[nh3ds_ext.idx[i]].ef_txt,
-                                   nh3ds_ext.filter, nh3ds_ext.flen)
-                || nh3ds_prefix_ci(C_("extcmd", extcmdlist[nh3ds_ext.idx[i]].ef_txt),
-                                   nh3ds_ext.filter, nh3ds_ext.flen))
-                nh3ds_ext.match[nh3ds_ext.nm++] = nh3ds_ext.idx[i];
+        nh3ds_ext.nm = extcmds_match(
+            nh3ds_ext.flen ? nh3ds_ext.filter : NULL,
+            ECM_IGNOREAC | ECM_LOCALPREFIX | ECM_NO1CHARCMD, &nh3ds_ext.match);
 
+        /* "inventory" and "adjust" both start with the Korean label
+         * for inventory. Prefer the exact match without trapping the cursor. */
+        if (new_filter && nh3ds_ext.flen) {
+            for (i = 0; i < nh3ds_ext.nm; ++i) {
+                const char *cmd = extcmdlist[nh3ds_ext.match[i]].ef_txt;
+
+                if (!strcmpi(cmd, nh3ds_ext.filter)
+                    || !strcmp(C_("extcmd", cmd), nh3ds_ext.filter)) {
+                    nh3ds_ext.cursor = i;
+                    nh3ds_ext.mtop = i > 25 ? i - 25 : 0;
+                    break;
+                }
+            }
+        }
+        new_filter = FALSE;
         /* clamp the cursor into the current match list */
         if (nh3ds_ext.cursor >= nh3ds_ext.nm)
             nh3ds_ext.cursor = nh3ds_ext.nm - 1;
@@ -2274,7 +2258,7 @@ nh3ds_ext_menu(void)
                 nh3ds_ext.filter[nh3ds_ext.flen++] =
                     nh3ds_lower((char) ch);
                 nh3ds_ext.filter[nh3ds_ext.flen] = 0;
-                filter_changed = TRUE;
+                new_filter = TRUE;
             }
         } else if (down & KEY_X) {
             char query[sizeof nh3ds_ext.filter];
@@ -2284,7 +2268,7 @@ nh3ds_ext_menu(void)
                     nh3ds_ext.filter[i] = nh3ds_lower(query[i]);
                 nh3ds_ext.filter[i] = 0;
                 nh3ds_ext.flen = i;
-                filter_changed = TRUE;
+                new_filter = TRUE;
             }
         } else if (down & KEY_DUP) {
             if (nh3ds_ext.cursor > 0)
@@ -2303,7 +2287,7 @@ nh3ds_ext_menu(void)
                 } while (nh3ds_ext.flen
                          && (nh3ds_ext.filter[nh3ds_ext.flen] & 0xc0) == 0x80);
                 nh3ds_ext.filter[nh3ds_ext.flen] = 0;
-                filter_changed = TRUE;
+                new_filter = TRUE;
             } else {
                 return -1;
             }
@@ -2313,7 +2297,7 @@ nh3ds_ext_menu(void)
             if (nh3ds_ext.nm)
                 return nh3ds_ext.match[nh3ds_ext.cursor];
         }
-        if (filter_changed) { /* new filter: jump to the first match */
+        if (new_filter) { /* new filter: jump to the first match */
             nh3ds_ext.cursor = 0;
             nh3ds_ext.mtop = 0;
         }

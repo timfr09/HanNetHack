@@ -245,8 +245,8 @@ ExtCmdDlgProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     struct extcmd_data *data;
     RECT main_rt, dlg_rt;
     SIZE dlg_sz;
-    int i;
-    TCHAR wbuf[255];
+    int i, count, *matches;
+    TCHAR wbuf[BUFSZ];
 
     switch (message) {
     case WM_INITDIALOG:
@@ -267,11 +267,17 @@ ExtCmdDlgProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
                    (main_rt.top + main_rt.bottom - dlg_sz.cy) / 2, dlg_sz.cx,
                    dlg_sz.cy, TRUE);
 
-        /* fill combobox with extended commands */
-        for (i = 0; extcmdlist[i].ef_txt; i++) {
-            SendDlgItemMessage(
-                hWnd, IDC_EXTCMD_LIST, LB_ADDSTRING, (WPARAM) 0,
-                (LPARAM) NH_A2W(extcmdlist[i].ef_txt, wbuf, BUFSZ));
+        /* Filtering or sorting invalidates list index == command index. */
+        count = extcmds_match(NULL, ECM_IGNOREAC, &matches);
+        for (i = 0; i < count; ++i) {
+            const char *name = extcmdlist[matches[i]].ef_txt;
+            LRESULT row = SendDlgItemMessage(
+                hWnd, IDC_EXTCMD_LIST, LB_ADDSTRING, 0,
+                (LPARAM) NH_A2W(C_("extcmd", name), wbuf, BUFSZ));
+
+            if (row >= 0)
+                SendDlgItemMessage(hWnd, IDC_EXTCMD_LIST, LB_SETITEMDATA,
+                                   (WPARAM) row, (LPARAM) matches[i]);
         }
 
         /* set focus to the list control */
@@ -284,39 +290,23 @@ ExtCmdDlgProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
     case WM_COMMAND:
         data = (struct extcmd_data *) GetWindowLongPtr(hWnd, GWLP_USERDATA);
         switch (LOWORD(wParam)) {
-        /* OK button ws clicked */
-        case IDOK:
-            *data->selection = (int) SendDlgItemMessage(
-                hWnd, IDC_EXTCMD_LIST, LB_GETCURSEL, (WPARAM) 0, (LPARAM) 0);
-            if (*data->selection == LB_ERR)
-                *data->selection = -1;
-            FALLTHROUGH;
-            /* FALLTHRU */
-
-        /* CANCEL button ws clicked */
-        case IDCANCEL:
-            EndDialog(hWnd, wParam);
-            return TRUE;
-
-        /* list control events */
         case IDC_EXTCMD_LIST:
-            switch (HIWORD(wParam)) {
-            case LBN_DBLCLK:
-                /* double click within the list
-                       wParam
-                         The low-order word is the list box identifier.
-                         The high-order word is the notification message.
-                       lParam
-                         Handle to the list box
-                      */
-                *data->selection = (int) SendMessage(
-                    (HWND) lParam, LB_GETCURSEL, (WPARAM) 0, (LPARAM) 0);
-                if (*data->selection == LB_ERR)
-                    *data->selection = -1;
-                EndDialog(hWnd, IDOK);
+            if (HIWORD(wParam) != LBN_DBLCLK)
+                break;
+            FALLTHROUGH;
+        case IDOK:
+            i = (int) SendDlgItemMessage(hWnd, IDC_EXTCMD_LIST,
+                                         LB_GETCURSEL, 0, 0);
+            if (i == LB_ERR)
                 return TRUE;
-            }
-            break;
+            *data->selection = (int) SendDlgItemMessage(
+                hWnd, IDC_EXTCMD_LIST, LB_GETITEMDATA, (WPARAM) i, 0);
+            if (*data->selection != LB_ERR)
+                EndDialog(hWnd, IDOK);
+            return TRUE;
+        case IDCANCEL:
+            EndDialog(hWnd, IDCANCEL);
+            return TRUE;
         }
     }
     return FALSE;

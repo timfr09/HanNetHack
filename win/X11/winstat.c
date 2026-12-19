@@ -1583,8 +1583,8 @@ update_val(struct X_status_value *attr_rec, long new_value, const char *new_valu
 
         } else if (attr_rec == &shown_stats[F_DLEVEL]) {
             if (!describe_level(buf, 0)) {
-                Strcpy(buf, svd.dungeons[u.uz.dnum].dname);
-                Sprintf(eos(buf), ", level %d", depth(&u.uz));
+                Sprintf(buf, _("%s, level %d"), _(svd.dungeons[u.uz.dnum].dname),
+                        depth(&u.uz));
             }
         } else if (attr_rec == &shown_stats[F_VERS]) {
             if (flags.showvers)

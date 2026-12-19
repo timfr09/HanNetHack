@@ -1908,7 +1908,8 @@ ec_key(Widget w, XEvent *event, String *params, Cardinal *num_params)
             ec_nchars = 1;
         }
         for (i = 0; command_list[i]; ++i) {
-            if (!strncmp(ec_chars, command_list[i], ec_nchars)) {
+            if (!strncmp(ec_chars, extcmds_getentry(command_indx[i])->ef_txt,
+                         ec_nchars)) {
                 if (extended_cmd_selected != i) {
                     /* I should use set() and unset() actions, but how do
                        I send the an action to the widget? */
@@ -1924,7 +1925,8 @@ ec_key(Widget w, XEvent *event, String *params, Cardinal *num_params)
                     if (!command_list[i + 1])
                         break; /* end of list */
                     ++i;
-                } while (!strncmp(ec_chars, command_list[i], ec_nchars));
+                } while (!strncmp(ec_chars, extcmds_getentry(command_indx[i])->ef_txt,
+                         ec_nchars));
 
                 ec_scroll_to_view(i);
                 return;
@@ -1944,7 +1946,7 @@ init_extended_commands_popup(void)
     int *matches;
     int ecmflags = ECM_NO1CHARCMD;
 
-    if (ec_full_list)
+    if (ec_full_list || is_korean_locale())
         ecmflags |= ECM_IGNOREAC;
 
     num_commands = extcmds_match(NULL, ecmflags, &matches);
@@ -1957,13 +1959,13 @@ init_extended_commands_popup(void)
         struct ext_func_tab *ec = extcmds_getentry(matches[i]);
 
         command_indx[i] = matches[i];
-        command_list[i] = ec->ef_txt;
+        command_list[i] = C_("extcmd", ec->ef_txt);
     }
     command_list[i] = (char *) 0;
     command_indx[i] = -1;
 
     extended_command_popup =
-        make_menu("extended_commands", "Extended Commands",
+        make_menu("extended_commands", _("Extended Commands"),
                   extended_command_translations, "dismiss", extend_dismiss,
                   "help", extend_help, num_commands, command_list,
                   &extended_commands, extend_select, &extended_command_form);

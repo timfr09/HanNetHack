@@ -781,6 +781,34 @@ extcmd_via_menu(void)
     boolean wastoolong, one_per_line;
     int clr = NO_COLOR;
 
+    /* Byte-by-byte accelerators are unsuitable for Hangul. Use the
+       port's paginated menu with stable command identifiers instead. */
+    if (is_korean_locale()) {
+        int *indices;
+
+        win = create_nhwindow(NHW_MENU);
+        start_menu(win, MENU_BEHAVE_STANDARD);
+        n = extcmds_match(NULL, ECM_IGNOREAC, &indices);
+        for (i = 0; i < n; ++i) {
+            efp = &extcmdlist[indices[i]];
+            if (!strcmp(efp->ef_txt, "#"))
+                continue;
+            any = cg.zeroany;
+            any.a_int = indices[i] + 1;
+            Snprintf(buf, sizeof buf, "%s (#%s)", C_("extcmd", efp->ef_txt),
+                     efp->ef_txt);
+            add_menu(win, &nul_glyphinfo, &any, 0, 0, ATR_NONE, NO_COLOR,
+                     buf, MENU_ITEMFLAGS_NONE);
+        }
+        end_menu(win, _("Extended Commands List"));
+        n = select_menu(win, PICK_ONE, &pick_list);
+        ret = n == 1 ? pick_list[0].item.a_int - 1 : -1;
+        if (pick_list)
+            free((genericptr_t) pick_list);
+        destroy_nhwindow(win);
+        return ret;
+    }
+
     ret = 0;
     cbuf[0] = '\0';
     biggest = 0;
@@ -2563,15 +2591,18 @@ extcmds_match(const char *findstr, int ecmflags, int **matchlist)
         if (!findstr) {
             retmatchlist[mi++] = i;
         } else if (exactmatch) {
-            /* Only resolve localized names on submission. Completion
-               appends bytes from the canonical English command. */
+            /* Free-text completion appends canonical English bytes. Only
+               list views can safely request localized prefix matching. */
             if (!strcmpi(findstr, extcmdlist[i].ef_txt)
                 || (is_korean_locale()
                     && !strcmp(findstr, C_("extcmd", extcmdlist[i].ef_txt)))) {
                 retmatchlist[mi++] = i;
             }
         } else {
-            if (!strncmpi(findstr, extcmdlist[i].ef_txt, fslen)) {
+            if (!strncmpi(findstr, extcmdlist[i].ef_txt, fslen)
+                || ((ecmflags & ECM_LOCALPREFIX) && is_korean_locale()
+                    && !strncmp(findstr, C_("extcmd", extcmdlist[i].ef_txt),
+                                fslen))) {
                 retmatchlist[mi++] = i;
             }
         }

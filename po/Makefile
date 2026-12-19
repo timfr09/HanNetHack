@@ -26,6 +26,7 @@ LANGUAGES = ko
 # Source files to extract strings from (C files)
 # sys/unix, sys/share: portability shell/panic/suspend messages (not under src/)
 SOURCES = $(wildcard $(SRCDIR)/*.c) \
+          $(wildcard $(WINDIR)/X11/*.c) \
           $(wildcard $(WINDIR)/Qt/*.cpp) \
           $(wildcard ../sys/3ds/*.c) \
           $(wildcard ../sys/windows/*.c) \

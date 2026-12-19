@@ -251,10 +251,17 @@ jobs:
         run: sh sys/unix/setup.sh sys/unix/hints/linux.501
 
       - name: Compile 3DS package
+        shell: bash
         run: |
           # Korean locale generators share temporary files in dat/.
-          make CROSS_TO_3DS=1 all
-          make CROSS_TO_3DS=1 3dspkg
+          # Surface cross-compiler failures in the PR checks summary.
+          set -o pipefail
+          make CROSS_TO_3DS=1 all 3dspkg 2>&1 | awk '
+            { print }
+            /error:|undefined reference|not found$|No rule to make|\*\*\*/ && ++errors <= 10 {
+              gsub(/%/, "%25")
+              print "::error::" substr($0, 1, 500)
+            }'
 
       - name: Upload 3DS package
         uses: actions/upload-artifact@v7

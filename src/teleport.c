@@ -1477,6 +1477,10 @@ domagicportal(struct trap *ttmp)
         You_feel(_("dizzy for a moment, but nothing happens..."));
         return;
     }
+    if (ttmp->dst.dlevel == -1 || ttmp->dst.dnum == -1) {
+        You(_("feel nostalgic for the Great Smoky Mountains."));
+        return;
+    }
 
     target_level = ttmp->dst;
 

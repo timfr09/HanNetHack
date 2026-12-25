@@ -301,7 +301,7 @@ special_throne_effect(int effect) {
     {
         /* summon demons; a NULL argument to msummon summons demons as
            though they were summoned by the Wizard of Yendor */
-        pline_The(_("throne seeems to be calling for help!"));
+        pline_The(_("throne seems to be calling for help!"));
         msummon(NULL);
         msummon(NULL);
         msummon(NULL);
@@ -519,7 +519,7 @@ dosit(void)
             if (!rn2(10) && uarm)
                 (void) water_damage(uarm, _("armor"), TRUE);
             if (!rn2(10) && uarmf && uarmf->otyp != WATER_WALKING_BOOTS)
-                (void) water_damage(uarm, _("armor"), TRUE);
+                (void) water_damage(uarmf, _("armor"), TRUE);
         }
     } else if (IS_SINK(typ)) {
         You(_("sit on the %s."), tr_defsym_explanation(S_sink));

@@ -9041,10 +9041,10 @@ msgstr "%s{이/가} %s{을/를} 당신의 오른쪽 %s에 끼워줬다."
 msgid "%s puts on %s."
 msgstr "%s{이/가} %s{을/를} 입었다."
 
-#: ../src/muse.c:3195
+#: ../src/muse.c:3221
 #, c-format
-msgid "%s quaffs a burning %s"
-msgstr "%s{이/가} 타오르는 %s{을/를} 마신다"
+msgid "%s quaffs a burning %s."
+msgstr "%1$s{이/가} 타오르는 %2$s{을/를} 마셨다."
 
 #: ../src/steal.c:92
 #, c-format
@@ -13876,10 +13876,15 @@ msgstr "끝없는 %s의 흐름이 쏟아져 나온다!"
 msgid "An energized cloud of dust begins to coalesce."
 msgstr "에너지를 띤 먼지 구름이 합쳐지기 시작한다."
 
-#: ../src/cfgfiles.c:206
+#: ../src/cfgfiles.c:211
 #, c-format
 msgid "An error occurred, wrote only partial data (%zu/%zu)."
-msgstr "오류가 발생했다, 부분 데이터만 기록됨 (%zu/%zu)."
+msgstr "오류가 발생해 일부만 기록되었다(%zu/%zu)."
+
+#: ../src/cfgfiles.c:214
+#, c-format
+msgid "Unable to write %s: %s."
+msgstr "%1$s에 쓰지 못했다: %2$s."
 
 #: ../src/sit.c:152
 msgid "An image forms in your mind."
@@ -15686,9 +15691,9 @@ msgstr "해제했다!"
 msgid "Disarm it?"
 msgstr "해제하겠습니까?"
 
-#: ../src/trap.c:6019
+#: ../src/trap.c:6046
 msgid "Disarm this "
-msgstr "해제했다!"
+msgstr "해제하겠습니까? "
 
 #: ../src/bones.c:665
 msgid "Discarding unusable bones; no need to panic..."
@@ -28492,11 +28497,11 @@ msgstr "그리고 "
 msgid "and %1$ld piece%2$s of gold, after %3$ld move%4$s."
 msgstr "%3$ld턴%4$.0s 후 %1$ld골드%2$.0s."
 
-# insight.c:957 - "and %s " (youtoo에 추가)
-#: ../src/insight.c:1018
+# insight.c:1160 - "and %s " (youtoo에 추가). "당신은 " 뒤에 붙어 "당신은 말과 "
+#: ../src/insight.c:1160
 #, c-format
 msgid "and %s "
-msgstr "그리고 %s "
+msgstr "%s{과/와} "
 
 #: ../src/trap.c:1883
 #, c-format
@@ -35387,9 +35392,13 @@ msgstr "예언 주문"
 msgid "division by zero in rounddiv"
 msgstr "division by zero in rounddiv"
 
-#: ../src/teleport.c:1471
+#: ../src/teleport.c:1477
 msgid "dizzy for a moment, but nothing happens..."
 msgstr "잠시 어지러웠지만, 아무 일도 일어나지 않았다..."
+
+#: ../src/teleport.c:1481
+msgid "feel nostalgic for the Great Smoky Mountains."
+msgstr "그레이트 스모키 산맥이 그리워진다."
 
 #: ../src/monster_i18n.c:328 ../src/obj_descr_i18n.c:900
 msgid "djinni"
@@ -36107,10 +36116,10 @@ msgstr "지진의 북"
 msgid "dude"
 msgstr "친구"
 
-#: ../src/attrib.c:967
+#: ../src/attrib.c:968
 #, c-format
-msgid "due to goop covering your %s"
-msgstr "%s{을/를} 덮은 끈적이 때문에"
+msgid " due to goop covering your %s"
+msgstr " (%s{을/를} 덮은 끈적이의 영향)"
 
 #: ../src/obj_descr_i18n.c:1197
 msgid "dull"
@@ -37125,10 +37134,10 @@ msgstr "explode: wand has bad zap type (%d)."
 msgid "explodes"
 msgstr "폭발했다"
 
-#: ../src/trap.c:6379
+#: ../src/trap.c:6409
 #, c-format
 msgid "an exploding %s"
-msgstr "%s 폭발"
+msgstr "폭발하는 %s"
 
 #: ../src/detect.c:1253
 msgid "exploding crystal ball"
@@ -54856,8 +54865,8 @@ msgid "throne is too hard to break apart."
 msgstr "왕좌는 너무 단단해서 부술 수 없다."
 
 #: ../src/sit.c:304
-msgid "throne seeems to be calling for help!"
-msgstr "왕좌가 도움을 요청하는 듯하다!"
+msgid "throne seems to be calling for help!"
+msgstr "왕좌가 도움을 청하는 듯하다!"
 
 #: ../src/sit.c:284
 msgid "throne somehow seems to be amused."
@@ -58269,9 +58278,9 @@ msgstr "당신은 "
 msgid "you %scompensate %s for %s losses."
 msgstr "%3$s의 손실을 %1$s%2$s 보상한다."
 
-#: ../src/insight.c:1131
+#: ../src/insight.c:1281
 msgid "you and "
-msgstr ", "
+msgstr "당신과 "
 
 #: ../src/pray.c:1942
 msgid "you are thoroughly on the right path."
@@ -63892,7 +63901,7 @@ msgstr " 폭발"
 
 #, c-format
 msgid "%s resists the %s%s!"
-msgstr "%s{이/가} %s%s{을/를} 저항했다!"
+msgstr "%1$s{이/가} %2$s%3$s에 저항했다!"
 
 #, c-format
 msgid "are caught in the %s%s!"
@@ -65063,11 +65072,11 @@ msgstr "%s 접근이 거부되었습니다(%d)."
 
 #, c-format
 msgid "Couldn't open requested config file %s (%d)."
-msgstr "요청한 설정 파일 %s 열기 실패(%d)."
+msgstr "요청한 설정 파일 %1$s{을/를} 열 수 없습니다(%2$d)."
 
 #, c-format
 msgid "Couldn't open default config file %s %s(%d)."
-msgstr "기본 설정 파일 %s %s열기 실패(%d)."
+msgstr "기본 설정 파일 %1$s{을/를} 열 수 없습니다(%3$d). %2$s"
 
 #, c-format
 msgid "Syntax error in %s"
@@ -65149,11 +65158,11 @@ msgstr "%s을(를) 삭제할 수 없습니다."
 
 #, c-format
 msgid "Couldn't open requested wizkit file %s (%d)."
-msgstr "요청한 wizkit 파일 %s 열기 실패(%d)."
+msgstr "요청한 wizkit 파일 %1$s{을/를} 열 수 없습니다(%2$d)."
 
 #, c-format
 msgid "Couldn't open default gw.wizkit file %s (%d)."
-msgstr "기본 gw.wizkit 파일 %s 열기 실패(%d)."
+msgstr "기본 gw.wizkit 파일 %1$s{을/를} 열 수 없습니다(%2$d)."
 
 #, c-format
 msgid "Warning: scoreboard file '%s' is not in stream_lf format"

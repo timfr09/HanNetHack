@@ -322,6 +322,12 @@ Dion Nicolaas, Derek S. Ray, Yitzhak Sapir가 포함된다.
 유일한 유지 관리자였던 고 Ron Van Iwaarden의 기여를 기억하고 싶다.
 Ron을 그리워한다.
 
+NetHack 5.0.1은 2026년 12월 23일에 릴리스되었으며, 버그 및 보안 수정이
+200건 넘게 포함되었다. NetHack 5.0.1은 Ingo Paschke의 도움으로 구형
+m68k Mac과 Atari, 그리고 PowerPC Mac 지원을 다시 가져왔다.
+Ray Chason은 X11 글꼴 처리에 필요한 현대화를 제공하였다.
+Joris Goosen은 Nintendo 3DS 포트를 추가하였다.
+
 공식 NetHack 웹 사이트는 Ken Lorber에 의해 https://www.nethack.org/에서
 유지 관리되고 있다.
 

@@ -147,6 +147,9 @@ main(int argc, char *argv[])
 #endif
     program_state.early_options = 0;
 
+    /* nhdat must be open before sysconf/nethackrc parsing so Korean catalog
+       lookups work for startup errors.  Later dlb_init() calls are no-ops. */
+    dlb_init();
     initoptions();
 #ifdef PANICTRACE
     ARGV0 = gh.hname; /* save for possible stack trace */
@@ -370,7 +373,7 @@ process_options(int argc, char *argv[])
                 load_symset("DECGraphics", PRIMARYSET);
                 switch_symbols(TRUE);
             } else {
-                config_error_add("Unknown option: %.60s", origarg);
+                config_error_add(_("Unknown option: %.60s"), origarg);
             }
             break;
         case 'X':
@@ -408,7 +411,7 @@ process_options(int argc, char *argv[])
                 load_symset("RogueIBM", ROGUESET);
                 switch_symbols(TRUE);
             } else {
-                config_error_add("Unknown option: %.60s", origarg);
+                config_error_add(_("Unknown option: %.60s"), origarg);
             }
             break;
         case 'l':
@@ -417,7 +420,7 @@ process_options(int argc, char *argv[])
                 gl.loglua = 1;
             } else
 #endif
-                config_error_add("Unknown option: %.60s", origarg);
+                config_error_add(_("Unknown option: %.60s"), origarg);
             break;
         case 'p': /* profession (role) */
             if (arg[2]) {
@@ -448,7 +451,7 @@ process_options(int argc, char *argv[])
             /* "--" or "--x" or "--x=y"; need at least 2 chars after the
                dashes in order to accept "--x" as an alternative to "-x";
                don't just silently ignore it */
-            config_error_add("Unknown option: %.60s", origarg);
+            config_error_add(_("Unknown option: %.60s"), origarg);
             break;
         default:
             /* default for "-x" is to play as the role that starts with "x" */
@@ -456,12 +459,12 @@ process_options(int argc, char *argv[])
                 flags.initrole = i;
                 break;
             }
-            /* else config_error_add("Unknown option: %.60s", origarg); */
+            /* else config_error_add(_("Unknown option: %.60s"), origarg); */
         }
     }
 
     if (argc > 1 && origarg)
-        config_error_add("Unknown option: %.60s", origarg);
+        config_error_add(_("Unknown option: %.60s"), origarg);
 #ifdef MAX_NR_OF_PLAYERS
     /* limit to compile-time limit */
     if (!gl.locknum || gl.locknum > MAX_NR_OF_PLAYERS)
@@ -486,10 +489,11 @@ chdirx(const char *dir, boolean wr)
         && strcmp(dir, HACKDIR) /* and not the default? */
 #endif
         ) {
-#ifdef SECURE
-        (void) setgid(getgid());
-        (void) setuid(getuid()); /* Ron Wessels */
-#endif
+        /* since the player can put whatever he or she likes in that
+           directory, don't use NetHack's permissions there; this used to be
+           done only if SECURE was defined [Ron Wessels] */
+        if (!nh_surrender_privs())
+            panic("chdirx: unable to give up permissions");
     } else {
         /* non-default data files is a sign that scores may not be
          * compatible, or perhaps that a binary not fitting this
@@ -772,8 +776,13 @@ port_insert_pastebuf(char *buf)
     /* This should be replaced when there is a Cocoa port. */
     const char *errarg;
     size_t len;
-    FILE *PB = popen("/usr/bin/pbcopy", "w");
+    struct nh_privs privs;
+    FILE *PB = (FILE *) 0;
 
+    if (nh_drop_privs(&privs)) {
+        PB = popen("/usr/bin/pbcopy", "w");
+        nh_regain_privs(&privs);
+    }
     if (!PB) {
         errarg = "Unable to start pbcopy";
         goto error;

@@ -791,9 +791,10 @@ getret(void)
     xputs("\n");
     if (flags.standout)
         standoutbeg();
-    xputs("Hit ");
-    xputs(iflags.cbreak ? "space" : "return");
-    xputs(" to continue: ");
+    xputs(_("Hit "));
+    xputs(iflags.cbreak ? C_("wait_synch", "space")
+                        : C_("wait_synch", "return"));
+    xputs(_(" to continue: "));
     if (flags.standout)
         standoutend();
     xwaitforspace(" ");
@@ -1688,7 +1689,7 @@ process_menu_window(winid window, struct WinDesc *cw)
             if (menucmd != MENUCMD_NONE) {
                 int idx = get_menu_key_cmd_idx_by_cmd(menucmd);
 
-                if ((idx > 0 && idx < MAX_MENU_MAPPED_CMDS) && cw->cmd_overrides[idx])
+                if ((idx >= 0 && idx < MAX_MENU_MAPPED_CMDS) && cw->cmd_overrides[idx])
                     menucmd = MENUCMD_NONE;
             }
 
@@ -2561,7 +2562,7 @@ tty_display_file(
             return;
         }
         if (child(1)) {
-            /* Now that child() does a setuid(getuid()) and a chdir(),
+            /* Now that child() gives up permissions and does a chdir,
                we may not be able to open file fname anymore, so make
                it stdin. */
             (void) close(0);
@@ -2575,7 +2576,7 @@ tty_display_file(
             }
             if (complain)
                 sleep(10); /* want to wait_synch() but stdin is gone */
-            nh_terminate(EXIT_FAILURE);
+            _exit(EXIT_FAILURE); /* forked child */
         }
         (void) close(fd);
     }

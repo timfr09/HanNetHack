@@ -1407,8 +1407,7 @@ static const char *special_oracle[] = {
     "  (2)  P(B) != NP(B)",
     "",
     "This provides impressive evidence that the techniques that are",
-    ("currently available will not suffice for proving that P != NP or"
-    "          "),
+    "currently available will not suffice for proving that P != NP or",
     "that P == NP.\"  [Garey and Johnson, p. 185.]"
 };
 

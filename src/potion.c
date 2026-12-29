@@ -303,8 +303,15 @@ make_blinded(long xtime, boolean talk)
                 pline(_("A cloud of darkness falls upon you."));
         }
         /* Before the hero goes blind, set the ball&chain variables. */
-        if (Punished)
-            set_bc(0);
+        if (Punished) {
+            /* need to be careful here; can't assume that uchain
+             * or the ball are on the floor, because we can get
+             * here while falling down the stairs.
+             * Check that first.
+             */
+            if (uchain && uchain->where == OBJ_FLOOR)
+                set_bc(0);
+        }
     } else if (!old && xtime) {
         /* setting temporary blindness without toggling blindness */
         if (talk) {
@@ -458,8 +465,8 @@ make_deaf(long xtime, boolean talk)
 void
 make_glib(int xtime)
 {
-    disp.botl |= (!Glib ^ !!xtime);
     set_itimeout(&Glib, xtime);
+    disp.botl |= (!Glib ^ !xtime);
     /* may change "(being worn)" to "(being worn; slippery)" or vice versa */
     if (uarmg)
         update_inventory();
@@ -1325,8 +1332,11 @@ peffect_polymorph(struct obj *otmp)
             polyself(POLY_NOFLAGS);
         else {
             polyself(POLY_CONTROLLED|POLY_LOW_CTRL);
-            if (u.mtimedone && u.umonnum != u.umonster)
-                u.mtimedone = min(u.mtimedone, rn2(15) + 10);
+            if (u.mtimedone && u.umonnum != u.umonster) {
+                int tmp = rn2(15) + 10;
+
+                u.mtimedone = min(u.mtimedone, tmp);
+            }
         }
     }
 }

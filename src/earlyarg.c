@@ -86,7 +86,7 @@ lopt(char *arg,  /* command line token; beginning matches 'optname' */
     if (arg[1] != optname[1]) {
     loptbail:
         if (complain)
-            config_error_add("Unknown option: %.60s", origarg);
+            config_error_add(_("Unknown option: %.60s"), origarg);
         return (char *) 0;
     loptnotallowed:
         if (complain)

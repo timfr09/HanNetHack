@@ -4821,7 +4821,7 @@ msgstr "%1$s{이/가} 당신을%3$s %2$s%4$s"
 #, c-format
 msgctxt "config_error"
 msgid "%s %s%s%s"
-msgstr "%s%s%s%s"
+msgstr "%s %s%s%s"
 
 #: ../src/sounds.c:1524
 #, c-format

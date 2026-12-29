@@ -791,9 +791,10 @@ getret(void)
     xputs("\n");
     if (flags.standout)
         standoutbeg();
-    xputs("Hit ");
-    xputs(iflags.cbreak ? "space" : "return");
-    xputs(" to continue: ");
+    xputs(_("Hit "));
+    xputs(iflags.cbreak ? C_("wait_synch", "space")
+                        : C_("wait_synch", "return"));
+    xputs(_(" to continue: "));
     if (flags.standout)
         standoutend();
     xwaitforspace(" ");

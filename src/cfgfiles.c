@@ -1437,7 +1437,7 @@ parse_config_line(char *origbuf)
     bufp = find_optparam(buf);
     if (!bufp) {
         if (!ignore_statement_errors)
-            config_error_add("Not a config statement, missing '='");
+            config_error_add(_("Not a config statement, missing '='"));
         return FALSE;
     }
     /* skip past '=', then space between it and value, if any */
@@ -1460,7 +1460,7 @@ parse_config_line(char *origbuf)
     }
 
     if (!ignore_errors_on_unmatched)
-        config_error_add("Unknown config statement");
+        config_error_add(_("Unknown config statement"));
     return FALSE;
 }
 
@@ -1745,7 +1745,7 @@ parse_conf_buf(struct _cnf_parser_state *p, boolean (*proc)(char *arg))
                    missing a newline; process it anyway  */
                 p->ep = eos(p->inbuf);
             } else {
-                config_error_add("Line too long, skipping");
+                config_error_add(_("Line too long, skipping"));
                 p->skip = TRUE; /* discard next fgets */
             }
         } else {
@@ -1933,7 +1933,9 @@ vconfig_error_add(const char *str, va_list the_args)
     int vlen = 0;
     char buf[BIGBUFSZ]; /* will be chopped down to BUFSZ-1 if longer */
 
-    vlen = nh_vsnprintf(buf, sizeof buf, str, the_args);
+    /* Translate the format before substitution so startup config errors
+       can appear in Korean once the catalog is loaded. */
+    vlen = nh_vsnprintf(buf, sizeof buf, _(str), the_args);
 #if (NH_DEVEL_STATUS != NH_STATUS_RELEASED) && defined(DEBUG)
     if (vlen >= (int) sizeof buf)
         panic(_("%s: truncation of buffer at %zu of %d bytes"),               "config_error_add", sizeof buf, vlen);

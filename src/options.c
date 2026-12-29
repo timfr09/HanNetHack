@@ -694,7 +694,7 @@ parseoptions(
         return retval;
 
     /* out of valid options */
-    config_error_add("Unknown option '%s'", opts);
+    config_error_add(_("Unknown option '%s'"), opts);
     return FALSE;
 }
 

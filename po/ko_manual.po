@@ -574,6 +574,16 @@ msgctxt "price"
 msgid "%ld %s"
 msgstr "%ld%s"
 
+#: ../win/tty/wintty.c:795
+msgctxt "wait_synch"
+msgid "space"
+msgstr "스페이스"
+
+#: ../win/tty/wintty.c:796
+msgctxt "wait_synch"
+msgid "return"
+msgstr "Enter"
+
 #: ../src/objnam.c:1816
 #, c-format
 msgid " (unpaid, %s)"
@@ -2590,6 +2600,10 @@ msgstr " 및 "
 #, c-format
 msgid " to %s"
 msgstr " (%s의)"
+
+#: ../win/tty/wintty.c:797
+msgid " to continue: "
+msgstr " 키를 누르세요: "
 
 #: ../src/iactions.c:106
 msgid " to activate its magic"
@@ -17184,6 +17198,10 @@ msgstr "그의"
 msgid "Hit yourself with this cream pie"
 msgstr "이 크림 파이로 자신을 때리기"
 
+#: ../win/tty/wintty.c:794
+msgid "Hit "
+msgstr "계속하려면 "
+
 # pickup.c:2103 - 잠긴 것으로 밝혀짐
 #: ../src/pickup.c:2109
 #, c-format
@@ -18627,6 +18645,10 @@ msgstr "사방에 불빛이 나타났다!"
 msgid "Line %d: "
 msgstr "%d번째 줄: "
 
+#: ../src/cfgfiles.c:1748
+msgid "Line too long, skipping"
+msgstr "줄이 너무 길어 건너뛴다"
+
 #: ../src/pager.c:2844
 msgid "List menu control keys."
 msgstr "메뉴 조작 키 목록."
@@ -19518,6 +19540,10 @@ msgstr "없음."
 #: ../src/monster_i18n.c:368 ../src/obj_descr_i18n.c:829
 msgid "Norn"
 msgstr "노른"
+
+#: ../src/cfgfiles.c:1440
+msgid "Not a config statement, missing '='"
+msgstr "설정 구문이 아니다. '='가 없다"
 
 #: ../src/do.c:57
 msgid "Not a boulder?"
@@ -24186,6 +24212,10 @@ msgstr "고유 물건"
 msgid "Unknown"
 msgstr "미지"
 
+#: ../src/cfgfiles.c:1463
+msgid "Unknown config statement"
+msgstr "알 수 없는 설정 구문"
+
 #: ../src/cmd.c:3834
 #, c-format
 msgid "Unknown command '%s'."
@@ -24195,6 +24225,18 @@ msgstr "알 수 없는 명령 '%s'."
 #, c-format
 msgid "Unknown direction: '%s' (%s)."
 msgstr "알 수 없는 방향: '%s' (%s)."
+
+#: ../src/options.c:697
+#, c-format
+msgid "Unknown option '%s'"
+msgstr "알 수 없는 옵션 '%s'"
+
+#: ../src/earlyarg.c:89 ../sys/unix/unixmain.c:376 ../sys/unix/unixmain.c:414
+#: ../sys/unix/unixmain.c:423 ../sys/unix/unixmain.c:454
+#: ../sys/unix/unixmain.c:467
+#, c-format
+msgid "Unknown option: %.60s"
+msgstr "알 수 없는 옵션: %.60s"
 
 #: ../src/artifact.c:2176
 #, c-format

@@ -1635,6 +1635,7 @@ config_error_done(void)
     if (n) {
         boolean cmdline = !strcmp(config_error_data->source, "command line");
         char sysconf_name_always[BUFSZ];
+        const char *errsrc;
 
         sysconf_name_always[0] = '\0';
         if (*config_error_data->source
@@ -1642,9 +1643,14 @@ config_error_done(void)
             Snprintf(sysconf_name_always, sizeof sysconf_name_always,
                      " (\"%s\")", configfile);
         }
+        errsrc = *config_error_data->source ? config_error_data->source
+                                            : configfile;
+        if (!strcmp(errsrc, "command line"))
+            errsrc = _("command line");
+        else if (!strcmp(errsrc, "sysconf"))
+            errsrc = _("sysconf");
         pline(_("\n%d error%s %s %s%s.\n"), n, plur(n), cmdline ? "on" : "in",
-              *config_error_data->source ? config_error_data->source
-                                         : configfile,
+              errsrc,
               sysconf_name_always[0] ? sysconf_name_always : "");
         wait_synch();
     }

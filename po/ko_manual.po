@@ -68,7 +68,16 @@ msgid ""
 "%d error%s %s %s.\n"
 msgstr ""
 "\n"
-"%d 오류%s %s %s.\n"
+"%4$s에서 오류가 %1$d개 발견되었다%2$.0s%3$.0s.\n"
+
+#: ../src/cfgfiles.c:1645
+#, c-format
+msgid ""
+"\n"
+"%d error%s %s %s%s.\n"
+msgstr ""
+"\n"
+"%4$s%5$s에서 오류가 %1$d개 발견되었다%2$.0s%3$.0s.\n"
 
 #: ../src/cfgfiles.c:1579
 #, c-format
@@ -13884,7 +13893,7 @@ msgstr "오류가 발생해 일부만 기록되었다(%zu/%zu)."
 #: ../src/cfgfiles.c:214
 #, c-format
 msgid "Unable to write %s: %s."
-msgstr "%1$s에 쓰지 못했다: %2$s."
+msgstr "%1$s에 기록하지 못했다: %2$s."
 
 #: ../src/sit.c:152
 msgid "An image forms in your mind."
@@ -15692,8 +15701,10 @@ msgid "Disarm it?"
 msgstr "해제하겠습니까?"
 
 #: ../src/trap.c:6046
+# [조합] trap.c safe_qbuf: "Disarm this " + 상자 이름 + "?"
+# 한국어 결과 예: "해제: 상자?"
 msgid "Disarm this "
-msgstr "해제하겠습니까? "
+msgstr "해제: "
 
 #: ../src/bones.c:665
 msgid "Discarding unusable bones; no need to panic..."
@@ -28497,11 +28508,12 @@ msgstr "그리고 "
 msgid "and %1$ld piece%2$s of gold, after %3$ld move%4$s."
 msgstr "%3$ld턴%4$.0s 후 %1$ld골드%2$.0s."
 
-# insight.c:1160 - "and %s " (youtoo에 추가). "당신은 " 뒤에 붙어 "당신은 말과 "
+# insight.c:1160 - "and %s " (youtoo에 추가). "당신은 " 뒤에 붙어
+# "당신은 말과 함께 부유 중이다."
 #: ../src/insight.c:1160
 #, c-format
 msgid "and %s "
-msgstr "%s{과/와} "
+msgstr "%s{과/와} 함께 "
 
 #: ../src/trap.c:1883
 #, c-format
@@ -33493,6 +33505,10 @@ msgstr "살아난다"
 msgid "coming"
 msgstr "다가오는"
 
+#: ../src/cfgfiles.c:1649
+msgid "command line"
+msgstr "명령줄"
+
 #: ../src/teleport.c:1268
 msgid "committed suicide"
 msgstr "자살했다"
@@ -35398,7 +35414,7 @@ msgstr "잠시 어지러웠지만, 아무 일도 일어나지 않았다..."
 
 #: ../src/teleport.c:1481
 msgid "feel nostalgic for the Great Smoky Mountains."
-msgstr "그레이트 스모키 산맥이 그리워진다."
+msgstr "그레이트스모키 산맥이 그리워진다."
 
 #: ../src/monster_i18n.c:328 ../src/obj_descr_i18n.c:900
 msgid "djinni"
@@ -53699,6 +53715,10 @@ msgstr "기호"
 msgid "synonym for 'i'"
 msgstr "'i'와 동의어"
 
+#: ../src/cfgfiles.c:1651
+msgid "sysconf"
+msgstr "sysconf"
+
 #: ../src/polyself.c:493
 msgid "system shock"
 msgstr "시스템 쇼크"
@@ -59043,7 +59063,7 @@ msgid "Put \""
 msgstr "\""
 
 msgid "Really quit?"
-msgstr "정말 종료하겠습니까?"
+msgstr "정말 종료하시겠습니까?"
 
 msgid "Recover? [yn] "
 msgstr "복구할까요? [yn] "

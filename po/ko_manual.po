@@ -20676,7 +20676,8 @@ msgstr "정말 전체를 자동 선택하시겠습니까?"
 # ============================================================
 # 게임 UI 메시지 (Game UI Messages)
 # ============================================================
-#: ../src/end.c:100
+# 일반 플레이는 [yn], 위저드 모드는 [ynq]. ESC는 일반 플레이에서 종료를 취소한다.
+#: ../src/end.c:93
 msgid "Really quit without saving?"
 msgstr "저장하지 않고 정말 종료하시겠습니까?"
 
@@ -24965,10 +24966,11 @@ msgstr "무엇에 이름을 붙이거나 메모해두겠습니까?"
 msgid "What do you want to take off?"
 msgstr "무엇을 벗겠습니까?"
 
+# getobj 동사는 "버릴/먹을"처럼 관형형. "버릴하시겠습니까"가 되지 않게 한다.
 #: ../src/invent.c:2274 ../src/pickup.c:202
 #, c-format
 msgid "What kinds of thing do you want to %s? [%s]"
-msgstr "어떤 종류의 물건을 %s하시겠습니까? [%s]"
+msgstr "%s 물건의 종류를 고르시겠습니까? [%s]"
 
 #: ../src/sounds.c:1181
 msgid "What lousy pay we're getting here!"
@@ -25746,15 +25748,17 @@ msgstr "짐이 너무 많아 %s{을/를} 기울일 수 없다."
 msgid "You can't write such a weird scroll!"
 msgstr "그런 기묘한 스크롤에는 쓸 수 없다!"
 
+# do.c canletgo: %1$s=동사(버릴/던질), %2$s=물건, %3$s=손
 #: ../src/do.c:682
 #, c-format
 msgid "You cannot %s %s welded to your %s."
-msgstr "%s에 달라붙은 %s{을/를} %s할 수 없다."
+msgstr "%3$s에 달라붙은 %2$s{을/를} %1$s 수 없다."
 
+# do.c/pickup.c: %1$s=동사(버릴/던질/보관할/냉장할), %2$s=물건
 #: ../src/do.c:671 ../src/pickup.c:2574
 #, c-format
 msgid "You cannot %s %s you are wearing."
-msgstr "착용 중인 %s{을/를} %s할 수 없다."
+msgstr "착용 중인 %2$s{을/를} %1$s 수 없다."
 
 #: ../src/uhitm.c:529
 msgid "You cannot fight while so heavily loaded."
@@ -32419,10 +32423,11 @@ msgstr "식인종! 후회하게 될 거다!"
 msgid "cannot"
 msgstr "할 수 없다"
 
+# do.c canletgo: %1$s=동사, %2$s=안장 등
 #: ../src/do.c:709
 #, c-format
 msgid "cannot %s %s you are sitting on."
-msgstr "앉아있는 %s{을/를} %s할 수 없다."
+msgstr "타고 있는 %2$s{을/를} %1$s 수 없다."
 
 #: ../src/getpos.c:680
 #, c-format
@@ -32965,7 +32970,7 @@ msgstr "캐릭터"
 
 #: ../src/obj_descr_i18n.c:417 ../src/read.c:1827
 msgid "charge"
-msgstr "충전"
+msgstr "충전할"
 
 #: ../src/read.c:1807
 msgid "charged up!"
@@ -35685,10 +35690,11 @@ msgstr "%c를 가지고 있지 않다."
 msgid "don't have anything %sto %s."
 msgstr "%1$s%2$s 것이 없다."
 
+# pickup.c: %1$s=" else"→"다른 " 또는 "", %2$s="stash"/"put in"
 #: ../src/pickup.c:3158
 #, c-format
 msgid "don't have anything%s to %s."
-msgstr "%s할 것이 %s 없다."
+msgstr "%1$s%2$s 것이 없다."
 
 #: ../src/invent.c:1368
 msgid "don't have candelabrum?"
@@ -48519,7 +48525,7 @@ msgstr "%s{을/를} %s 안에 넣었다."
 
 #: ../src/pickup.c:3159
 msgid "put in"
-msgstr "착용할"
+msgstr "넣을"
 
 #: ../src/obj_descr_i18n.c:411
 msgid "put on"
@@ -49121,7 +49127,7 @@ msgstr "선명하다"
 # pickup.c:2569 - 아이스박스에 보관. "재생의 반지"(regeneration)와 혼동됨
 #: ../src/pickup.c:2575
 msgid "refrigerate"
-msgstr "냉장하다"
+msgstr "냉장할"
 
 #: ../src/minion.c:377
 msgid "refuse."
@@ -62890,6 +62896,95 @@ msgctxt "getobj"
 msgid "name"
 msgstr "이름 붙일"
 
+# getobj 동사: "무엇 것이 무엇입니까?" / 종류 선택 문장에 들어간다
+msgctxt "getobj"
+msgid "identify"
+msgstr "감정할"
+
+msgctxt "getobj"
+msgid "adjust"
+msgstr "조정할"
+
+msgctxt "getobj"
+msgid "split"
+msgstr "나눌"
+
+msgctxt "getobj"
+msgid "untrap with"
+msgstr "함정을 해제할"
+
+msgctxt "getobj"
+msgid "stash"
+msgstr "보관할"
+
+msgctxt "getobj"
+msgid "drink"
+msgstr "마실"
+
+msgctxt "getobj"
+msgid "dip"
+msgstr "담글"
+
+msgctxt "getobj"
+msgid "throw"
+msgstr "던질"
+
+msgctxt "getobj"
+msgid "open"
+msgstr "열"
+
+msgctxt "getobj"
+msgid "eat"
+msgstr "먹을"
+
+msgctxt "getobj"
+msgid "sacrifice"
+msgstr "바칠"
+
+msgctxt "getobj"
+msgid "take off"
+msgstr "벗을"
+
+msgctxt "getobj"
+msgid "wear"
+msgstr "입을"
+
+msgctxt "getobj"
+msgid "rub"
+msgstr "문지를"
+
+msgctxt "getobj"
+msgid "grease"
+msgstr "기름칠할"
+
+msgctxt "getobj"
+msgid "rub the royal jelly on"
+msgstr "로열젤리를 바를"
+
+msgctxt "getobj"
+msgid "use or apply"
+msgstr "사용할"
+
+msgctxt "getobj"
+msgid "invoke"
+msgstr "발동할"
+
+msgctxt "getobj"
+msgid "charge"
+msgstr "충전할"
+
+msgctxt "canletgo"
+msgid "drop"
+msgstr "버릴"
+
+msgctxt "canletgo"
+msgid "throw"
+msgstr "던질"
+
+msgctxt "query_classes"
+msgid "pick up"
+msgstr "줍기"
+
 # one full name per known object type (objnam.c ko_objname); each decides on 의 by ear
 msgctxt "objname"
 msgid "potion of gain ability"
@@ -63973,8 +64068,11 @@ msgstr "%s%s에 휩쓸렸다!"
 msgid "explosion of %s morphed into %s"
 msgstr "%s 폭발이 %s{으/로} 변함"
 
+# [조합] invent.c stash: 접두 + 용기 이름 + 접미
+# 메뉴: "넣을 것: 가죽 자루? "
+# 전통: "넣을 것: 가죽 자루? [a 또는 ?*]"
 msgid "What do you want to stash in "
-msgstr "넣기: "
+msgstr "넣을 것: "
 
 msgid "Unlock it with "
 msgstr "열기: "
@@ -63989,11 +64087,12 @@ msgstr "넣을 종류: "
 msgid "Take what type of objects out of "
 msgstr "꺼낼 종류: "
 
+# [조합] pickup.c menu_loot: 접두 + 용기 이름 + "?"
 msgid "Put what into "
-msgstr "넣기: "
+msgstr "넣을 것: "
 
 msgid "Take what out of "
-msgstr "꺼내기: "
+msgstr "꺼낼 것: "
 
 msgid "makes no sound."
 msgstr "아무 소리도 내지 않는다."
@@ -65559,3 +65658,22 @@ msgstr "전체 선택"
 
 msgid "Deselect all"
 msgstr "선택 해제"
+
+# invent.c getobj 전통 메뉴: 선택 글자 목록
+#, c-format
+msgid " [%s or ?*]"
+msgstr " [%s 또는 ?*]"
+
+# invent.c stash 전통 메뉴: 용기 이름 뒤 접미
+#, c-format
+msgid "? [%s or ?*]"
+msgstr "? [%s 또는 ?*]"
+
+# pickup.c query_classes - 한국어 종류 선택
+#, c-format
+msgid "Pick which kinds of objects? (%s) [%s]"
+msgstr "어떤 종류의 물건을 고르시겠습니까? (%s) [%s]"
+
+# pickup.c 전통 용기 메뉴 도움말 선택
+msgid " or ?"
+msgstr " 또는 ?"

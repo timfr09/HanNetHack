@@ -90,14 +90,28 @@ done1(int sig_unused UNUSED)
 int
 done2(void)
 {
+    static const char really_quit[] = N_("Really quit without saving?");
     int c = 'n';
     boolean abandon_tutorial = FALSE;
 
     if (In_tutorial(&u.uz)
         && y_n(_("Switch from the tutorial back to regular play?")) == 'y') {
         abandon_tutorial = TRUE;
+    } else if (!wizard) {
+        /* "Really quit?" in normal play: by excluding 'q' from the expected
+           choices, ESC will be treated as 'n' rather than 'q'; #quit q
+           will stay waiting for 'y' or 'n'; #quit ESC will resume play */
+        if (paranoid_query(ParanoidQuit, _(really_quit)))
+            c = 'y';
+        else
+            pline1(Never_mind);
     } else {
-        c = paranoid_ynq(ParanoidQuit, _("Really quit without saving?"), TRUE);
+        /* "Really quit?" in wizard mode: #quit q or #quit ESC (and #quit 'y',
+           of course) will exit without saving; #quit n will resume play;
+           'n' will be shown as the default response and apply if <space> or
+           <return> gets typed but won't apply as player might expect for
+           ESC */
+        c = paranoid_ynq(ParanoidQuit, _(really_quit), TRUE);
         if (c == 'q')
             done_stopprint++;
     }
@@ -106,7 +120,8 @@ done2(void)
 #ifndef NO_SIGNAL
         (void) signal(SIGINT, (SIG_RET_TYPE) done1);
 #endif
-        clear_nhwindow(WIN_MESSAGE);
+        if (abandon_tutorial)
+            clear_nhwindow(WIN_MESSAGE);
         curs_on_u();
         wait_synch();
         if (gm.multi > 0)

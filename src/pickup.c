@@ -209,8 +209,12 @@ query_classes(
         oclasses[oclassct = 0] = '\0';
         *one_at_a_time = *everything = FALSE;
         not_everything = filtered = FALSE;
-        Sprintf(qbuf, _("What kinds of thing do you want to %s? [%s]"), action,
-                ilets);
+        if (is_korean_locale())
+            Sprintf(qbuf, _("Pick which kinds of objects? (%s) [%s]"), action,
+                    ilets);
+        else
+            Sprintf(qbuf, _("What kinds of thing do you want to %s? [%s]"),
+                    action, ilets);
         getlin(qbuf, inbuf);
         if (*inbuf == '\033')
             return FALSE;
@@ -842,7 +846,7 @@ pickup(int what) /* should be a long */
 
             There(_("are %s objects here."), (ct <= 10) ? _("several") : _("many"));
             if (!query_classes(oclasses, &selective, &all_of_a_type,
-                               "pick up", *objchain_p,
+                               C_("query_classes", "pick up"), *objchain_p,
                                (traverse_how & BY_NEXTHERE) ? TRUE : FALSE,
                                &via_menu)) {
                 if (!via_menu)
@@ -3171,7 +3175,7 @@ use_container(
             if (iflags.cmdassist)
                 /* this unintentionally allows user to answer with 'o' or
                    'r'; fortunately, those are already valid choices here */
-                Strcat(pbuf, " or ?"); /* help */
+                Strcat(pbuf, _(" or ?")); /* help */
             else
                 Strcat(xbuf, "?");
             if (*xbuf)
@@ -3316,8 +3320,14 @@ traditional_loot(boolean put_in)
     }
 
     /* prompt names the container; per-item prompts keep the short verb */
-    (void) safe_qbuf(actbuf, put_in ? "put into " : "take out of ", "",
-                     gc.current_container, doname, ansimpleoname, "it");
+    if (is_korean_locale())
+        (void) safe_qbuf(actbuf, "",
+                         put_in ? "에 넣기" : "에서 꺼내기",
+                         gc.current_container, doname, ansimpleoname,
+                         "그것");
+    else
+        (void) safe_qbuf(actbuf, put_in ? "put into " : "take out of ", "",
+                         gc.current_container, doname, ansimpleoname, "it");
     if (query_classes(selection, &one_by_one, &allflag, actbuf, *objlist,
                       FALSE, &menu_on_request)) {
         if (askchain(objlist, (one_by_one ? (char *) 0 : selection), allflag,

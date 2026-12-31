@@ -22,6 +22,7 @@ staticfn void familiar_level_msg(void);
 staticfn void final_level(void);
 staticfn void temperature_change_msg(schar);
 staticfn boolean better_not_try_to_drop_that(struct obj *);
+staticfn const char *letgo_verb(const char *);
 
     /* static boolean badspot(coordxy,coordxy); */
 
@@ -663,13 +664,26 @@ dosinkring(struct obj *obj)
         useup(obj);
 }
 
+/* Translate canletgo() verbs without colliding with other "drop"/"throw" senses. */
+staticfn const char *
+letgo_verb(const char *word)
+{
+    /* NC_() keeps these context strings visible to xgettext. */
+    (void) NC_("canletgo", "drop");
+    (void) NC_("canletgo", "throw");
+    if (!word || !*word)
+        return word;
+    return C_("canletgo", word);
+}
+
 /* some common tests when trying to drop or throw items */
 boolean
 canletgo(struct obj *obj, const char *word)
 {
     if (obj->owornmask & (W_ARMOR | W_ACCESSORY)) {
         if (*word)
-            Norep(_("You cannot %s %s you are wearing."), word, something);
+            Norep(_("You cannot %s %s you are wearing."), letgo_verb(word),
+                  something);
         return FALSE;
     }
     if (obj == uwep && welded(uwep)) {
@@ -680,8 +694,8 @@ canletgo(struct obj *obj, const char *word)
 
             if (bimanual(uwep))
                 hand = makeplural(hand);
-            Norep(_("You cannot %s %s welded to your %s."), word, something,
-                  hand);
+            Norep(_("You cannot %s %s welded to your %s."), letgo_verb(word),
+                  something, hand);
         }
         return FALSE;
     }
@@ -693,8 +707,9 @@ canletgo(struct obj *obj, const char *word)
                implicitly forced to be 1; replicate its kludge... */
             if (!strcmp(word, "throw") && obj->quan > 1L)
                 obj->corpsenm = 1;
-            pline(_("For some reason, you cannot %s%s the stone%s!"), word,
-                  obj->corpsenm ? " any of" : "", plur(obj->quan));
+            pline(_("For some reason, you cannot %s%s the stone%s!"),
+                  letgo_verb(word),
+                  obj->corpsenm ? _(" any of") : "", plur(obj->quan));
         }
         obj->corpsenm = 0; /* reset */
         set_bknown(obj, 1);
@@ -707,7 +722,8 @@ canletgo(struct obj *obj, const char *word)
     }
     if (obj->owornmask & W_SADDLE) {
         if (*word)
-            You(_("cannot %s %s you are sitting on."), word, something);
+            You(_("cannot %s %s you are sitting on."), letgo_verb(word),
+                something);
         return FALSE;
     }
     return TRUE;

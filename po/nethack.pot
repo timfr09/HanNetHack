@@ -18,7 +18,7 @@ msgstr ""
 "#-#-#-#-#  nethack.pot.c (HanNetHack 5.0)  #-#-#-#-#\n"
 "Project-Id-Version: HanNetHack 5.0\n"
 "Report-Msgid-Bugs-To: hannethack@example.com\n"
-"POT-Creation-Date: 2026-12-29 00:12+0000\n"
+"POT-Creation-Date: 2026-12-31 11:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -29,7 +29,7 @@ msgstr ""
 "#-#-#-#-#  lua_strings.pot (HanNetHack 5.0)  #-#-#-#-#\n"
 "Project-Id-Version: HanNetHack 5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 00:12+0000\n"
+"POT-Creation-Date: 2026-12-31 11:34+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: HanNetHack Project\n"
 "Language-Team: Korean\n"
@@ -199,11 +199,11 @@ msgstr ""
 msgid "wipe off your %s."
 msgstr ""
 
-#: ../src/apply.c:178 ../src/do.c:2401
+#: ../src/apply.c:178 ../src/do.c:2417
 msgid "You've got the glop off."
 msgstr ""
 
-#: ../src/apply.c:184 ../src/do.c:2409
+#: ../src/apply.c:184 ../src/do.c:2425
 #, c-format
 msgid "%s feels clean now."
 msgstr ""
@@ -244,8 +244,8 @@ msgid "this"
 msgstr ""
 
 #: ../src/apply.c:278 ../src/cmd.c:1341 ../src/cmd.c:1346 ../src/do_name.c:758
-#: ../src/do_wear.c:16 ../src/eat.c:3131 ../src/invent.c:2164
-#: ../src/invent.c:5611 ../src/lock.c:512 ../src/lock.c:658 ../src/pager.c:1710
+#: ../src/do_wear.c:16 ../src/eat.c:3131 ../src/invent.c:2175
+#: ../src/invent.c:5624 ../src/lock.c:512 ../src/lock.c:658 ../src/pager.c:1710
 #: ../src/shk.c:2309 ../src/shk.c:4102 ../src/shk.c:4198 ../src/trap.c:6028
 #: ../src/wield.c:707
 msgid "that"
@@ -256,16 +256,16 @@ msgstr ""
 msgid "these"
 msgstr ""
 
-#: ../src/apply.c:278 ../src/do_name.c:758 ../src/invent.c:2164
+#: ../src/apply.c:278 ../src/do_name.c:758 ../src/invent.c:2175
 #: ../src/shk.c:2309 ../src/shk.c:4102 ../src/shk.c:4198 ../src/wield.c:707
 msgid "those"
 msgstr ""
 
-#: ../src/apply.c:279 ../src/apply.c:441 ../src/do.c:2044 ../src/do.c:2448
+#: ../src/apply.c:279 ../src/apply.c:441 ../src/do.c:2060 ../src/do.c:2464
 #: ../src/eat.c:2024 ../src/insight.c:709 ../src/insight.c:966
 #: ../src/insight.c:1456 ../src/insight.c:1607 ../src/insight.c:1618
-#: ../src/insight.c:1772 ../src/insight.c:2178 ../src/invent.c:3854
-#: ../src/invent.c:5663 ../src/shk.c:756 ../src/steed.c:639
+#: ../src/insight.c:1772 ../src/insight.c:2178 ../src/invent.c:3867
+#: ../src/invent.c:5676 ../src/shk.c:756 ../src/steed.c:639
 #: ../src/timeout.c:1613 ../src/topten.c:1016 ../src/trap.c:5958
 #: ../src/uhitm.c:6254 ../src/wield.c:950 ../src/wield.c:971
 msgid "is"
@@ -275,11 +275,11 @@ msgstr ""
 #: ../src/apply.c:1357 ../src/apply.c:1367 ../src/apply.c:2671
 #: ../src/apply.c:2796 ../src/artifact.c:969 ../src/artifact.c:1429
 #: ../src/artifact.c:2114 ../src/artifact.c:2187 ../src/detect.c:1224
-#: ../src/do.c:873 ../src/do.c:2448 ../src/eat.c:3715 ../src/engrave.c:840
-#: ../src/insight.c:1649 ../src/insight.c:1714 ../src/invent.c:3854
-#: ../src/invent.c:4339 ../src/invent.c:5663 ../src/mon.c:5819
-#: ../src/pickup.c:1750 ../src/pickup.c:2648 ../src/pickup.c:3058
-#: ../src/pickup.c:3768 ../src/potion.c:2692 ../src/potion.c:2726
+#: ../src/do.c:889 ../src/do.c:2464 ../src/eat.c:3715 ../src/engrave.c:840
+#: ../src/insight.c:1649 ../src/insight.c:1714 ../src/invent.c:3867
+#: ../src/invent.c:4352 ../src/invent.c:5676 ../src/mon.c:5819
+#: ../src/pickup.c:1754 ../src/pickup.c:2652 ../src/pickup.c:3062
+#: ../src/pickup.c:3778 ../src/potion.c:2692 ../src/potion.c:2726
 #: ../src/pray.c:1187 ../src/read.c:1161 ../src/read.c:1679 ../src/steal.c:796
 #: ../src/timeout.c:341 ../src/timeout.c:1613 ../src/trap.c:269
 #: ../src/trap.c:278 ../src/trap.c:5958 ../src/uhitm.c:1934 ../src/uhitm.c:6254
@@ -329,7 +329,7 @@ msgstr ""
 msgid "a hollow sound.  This must be a secret %s!"
 msgstr ""
 
-#: ../src/apply.c:329 ../src/pickup.c:2252 ../src/pickup.c:3007
+#: ../src/apply.c:329 ../src/pickup.c:2256 ../src/pickup.c:3011
 msgid "have no hands!"
 msgstr ""
 
@@ -337,7 +337,7 @@ msgstr ""
 msgid "hear anything!"
 msgstr ""
 
-#: ../src/apply.c:335 ../src/pickup.c:3010
+#: ../src/apply.c:335 ../src/pickup.c:3014
 #, c-format
 msgid "have no free %s."
 msgstr ""
@@ -496,7 +496,7 @@ msgstr ""
 msgid "sqrt(-1)"
 msgstr ""
 
-#: ../src/apply.c:642 ../src/invent.c:4371 ../src/zap.c:6257
+#: ../src/apply.c:642 ../src/invent.c:4384 ../src/zap.c:6257
 msgid "two"
 msgstr ""
 
@@ -508,12 +508,12 @@ msgstr ""
 msgid "four"
 msgstr ""
 
-#: ../src/apply.c:645 ../src/invent.c:4373 ../src/mon.c:1638
-#: ../src/pickup.c:843
+#: ../src/apply.c:645 ../src/invent.c:4386 ../src/mon.c:1638
+#: ../src/pickup.c:847
 msgid "several"
 msgstr ""
 
-#: ../src/apply.c:646 ../src/invent.c:4374 ../src/pickup.c:843
+#: ../src/apply.c:646 ../src/invent.c:4387 ../src/pickup.c:847
 msgid "many"
 msgstr ""
 
@@ -552,14 +552,14 @@ msgid "%s %s disappear"
 msgstr ""
 
 #: ../src/apply.c:689 ../src/apply.c:1089 ../src/apply.c:1658
-#: ../src/apply.c:2155 ../src/detect.c:999 ../src/do.c:1820 ../src/dog.c:1222
+#: ../src/apply.c:2155 ../src/detect.c:999 ../src/do.c:1836 ../src/dog.c:1222
 #: ../src/dokick.c:63 ../src/do_wear.c:503 ../src/do_wear.c:1173
 #: ../src/eat.c:1089 ../src/eat.c:1096 ../src/eat.c:1263 ../src/eat.c:3492
-#: ../src/explode.c:821 ../src/getpos.c:986 ../src/invent.c:2089
-#: ../src/invent.c:3226 ../src/invent.c:4663 ../src/mail.c:375
+#: ../src/explode.c:821 ../src/getpos.c:986 ../src/invent.c:2100
+#: ../src/invent.c:3239 ../src/invent.c:4676 ../src/mail.c:375
 #: ../src/mhitu.c:1655 ../src/muse.c:3171 ../src/music.c:616
 #: ../src/objnam.c:3955 ../src/objnam.c:4004 ../src/objnam.c:4135
-#: ../src/pickup.c:419 ../src/potion.c:1695 ../src/pray.c:578
+#: ../src/pickup.c:423 ../src/potion.c:1695 ../src/pray.c:578
 #: ../src/pray.c:1506 ../src/pray.c:1777 ../src/read.c:1385 ../src/read.c:2695
 #: ../src/read.c:2900 ../src/sit.c:500 ../src/teleport.c:1084
 #: ../src/teleport.c:1386 ../src/trap.c:4677 ../src/uhitm.c:3012
@@ -1036,7 +1036,7 @@ msgid "%s lit.  %s dimly."
 msgstr ""
 
 #: ../src/apply.c:1360 ../src/apply.c:3194 ../src/do_wear.c:1917
-#: ../src/muse.c:2608 ../src/pickup.c:2155
+#: ../src/muse.c:2608 ../src/pickup.c:2159
 msgid "It is"
 msgstr ""
 
@@ -1104,7 +1104,7 @@ msgstr ""
 msgid "attach %ld%s %s to %s."
 msgstr ""
 
-#: ../src/apply.c:1441 ../src/invent.c:4375 ../src/shk.c:3159 ../src/zap.c:6275
+#: ../src/apply.c:1441 ../src/invent.c:4388 ../src/shk.c:3159 ../src/zap.c:6275
 msgid " more"
 msgstr ""
 
@@ -1146,7 +1146,7 @@ msgid "use"
 msgstr ""
 
 #: ../src/apply.c:1458 ../src/apply.c:1459 ../src/apply.c:1702
-#: ../src/do_name.c:758 ../src/iactions.c:378 ../src/pickup.c:1910
+#: ../src/do_name.c:758 ../src/iactions.c:378 ../src/pickup.c:1914
 #: ../src/role.c:694 ../src/shk.c:3482 ../src/shk.c:3896 ../src/shk.c:4195
 #: ../src/steal.c:789 ../src/timeout.c:1241 ../src/trap.c:5959
 #: ../src/wield.c:694
@@ -1156,13 +1156,13 @@ msgstr ""
 #: ../src/apply.c:1458 ../src/apply.c:1459 ../src/apply.c:1702
 #: ../src/ball.c:978 ../src/do_name.c:758 ../src/do_name.c:892
 #: ../src/eat.c:2659 ../src/eat.c:2745 ../src/eat.c:3716 ../src/iactions.c:378
-#: ../src/invent.c:3328 ../src/lock.c:518 ../src/mhitm.c:876 ../src/mon.c:3504
-#: ../src/pickup.c:1910 ../src/pickup.c:3147 ../src/pickup.c:3356
-#: ../src/pickup.c:3439 ../src/pickup.c:3677 ../src/role.c:692
-#: ../src/shk.c:3482 ../src/shk.c:3896 ../src/shk.c:4195 ../src/steal.c:789
-#: ../src/timeout.c:1240 ../src/trap.c:2589 ../src/trap.c:2654
-#: ../src/trap.c:5959 ../src/wield.c:694 ../src/wield.c:1036 ../src/zap.c:3617
-#: ../src/zap.c:3625 ../src/zap.c:5029
+#: ../src/invent.c:1958 ../src/invent.c:3341 ../src/lock.c:518
+#: ../src/mhitm.c:876 ../src/mon.c:3504 ../src/pickup.c:1914
+#: ../src/pickup.c:3151 ../src/pickup.c:3366 ../src/pickup.c:3449
+#: ../src/pickup.c:3687 ../src/role.c:692 ../src/shk.c:3482 ../src/shk.c:3896
+#: ../src/shk.c:4195 ../src/steal.c:789 ../src/timeout.c:1240
+#: ../src/trap.c:2589 ../src/trap.c:2654 ../src/trap.c:5959 ../src/wield.c:694
+#: ../src/wield.c:1036 ../src/zap.c:3617 ../src/zap.c:3625 ../src/zap.c:5029
 msgid "it"
 msgstr ""
 
@@ -1233,8 +1233,8 @@ msgctxt "subj_is_pred"
 msgid "%s %s %s"
 msgstr ""
 
-#: ../src/apply.c:1610 ../src/do.c:2495 ../src/eat.c:3512 ../src/hack.c:3853
-#: ../src/insight.c:1152 ../src/invent.c:4200 ../src/lock.c:621
+#: ../src/apply.c:1610 ../src/do.c:2511 ../src/eat.c:3512 ../src/hack.c:3853
+#: ../src/insight.c:1152 ../src/invent.c:4213 ../src/lock.c:621
 #: ../src/lock.c:623 ../src/lock.c:904 ../src/lock.c:1066 ../src/potion.c:2689
 #: ../src/potion.c:2692 ../src/pray.c:567 ../src/pray.c:1223 ../src/read.c:1158
 #: ../src/read.c:1170 ../src/read.c:1687 ../src/trap.c:360 ../src/trap.c:6094
@@ -1301,10 +1301,10 @@ msgstr ""
 
 #: ../src/apply.c:1670 ../src/apply.c:1685 ../src/apply.c:2323
 #: ../src/apply.c:2411 ../src/apply.c:3685 ../src/apply.c:3704
-#: ../src/artifact.c:2064 ../src/cmd.c:4284 ../src/do.c:2057 ../src/eat.c:2168
+#: ../src/artifact.c:2064 ../src/cmd.c:4284 ../src/do.c:2073 ../src/eat.c:2168
 #: ../src/engrave.c:1274 ../src/hack.c:122 ../src/hack.c:3438
 #: ../src/hack.c:4238 ../src/nhlua.c:619 ../src/nhlua.c:633 ../src/nhlua.c:649
-#: ../src/pager.c:2747 ../src/pickup.c:422 ../src/pickup.c:424
+#: ../src/pager.c:2747 ../src/pickup.c:426 ../src/pickup.c:428
 #: ../src/pline.c:652 ../src/pline.c:655 ../src/pline.c:667 ../src/potion.c:208
 #: ../src/potion.c:235 ../src/questpgr.c:443 ../src/rumors.c:545
 #: ../src/rumors.c:567 ../src/spell.c:2068 ../src/teleport.c:821
@@ -1343,7 +1343,7 @@ msgid "%s flame%s %s."
 msgstr ""
 
 #: ../src/apply.c:1695 ../src/apply.c:1699 ../src/mkobj.c:753
-#: ../src/pickup.c:3756 ../src/trap.c:4637
+#: ../src/pickup.c:3766 ../src/trap.c:4637
 msgid "burn"
 msgstr ""
 
@@ -1384,7 +1384,7 @@ msgstr ""
 msgid "That's in addition to the cost of the potion, of course."
 msgstr ""
 
-#: ../src/apply.c:1783 ../src/apply.c:3255 ../src/pickup.c:2520
+#: ../src/apply.c:1783 ../src/apply.c:3255 ../src/pickup.c:2524
 #: ../src/potion.c:2612
 #, c-format
 msgid "You drop %s!"
@@ -1673,9 +1673,9 @@ msgstr ""
 msgid "%s %s from your pack!"
 msgstr ""
 
-#: ../src/apply.c:2476 ../src/apply.c:2479 ../src/apply.c:2508 ../src/do.c:830
+#: ../src/apply.c:2476 ../src/apply.c:2479 ../src/apply.c:2508 ../src/do.c:846
 #: ../src/mkobj.c:2957 ../src/mthrowu.c:825 ../src/mthrowu.c:963
-#: ../src/obj_descr_i18n.c:425 ../src/pickup.c:3917 ../src/polyself.c:1400
+#: ../src/obj_descr_i18n.c:425 ../src/pickup.c:3927 ../src/polyself.c:1400
 #: ../src/pray.c:800 ../src/timeout.c:1113 ../src/timeout.c:1116
 #: ../src/timeout.c:1152 ../src/weapon.c:782 ../src/wield.c:819
 msgid "drop"
@@ -1928,9 +1928,9 @@ msgstr ""
 msgid "on the stairs"
 msgstr ""
 
-#: ../src/apply.c:2873 ../src/getpos.c:563 ../src/invent.c:5647
-#: ../src/lock.c:462 ../src/pickup.c:250 ../src/pickup.c:1740
-#: ../src/pickup.c:2399 ../src/teleport.c:1319 ../src/teleport.c:1428
+#: ../src/apply.c:2873 ../src/getpos.c:563 ../src/invent.c:5660
+#: ../src/lock.c:462 ../src/pickup.c:254 ../src/pickup.c:1744
+#: ../src/pickup.c:2403 ../src/teleport.c:1319 ../src/teleport.c:1428
 #: ../src/trap.c:5958
 msgid "here"
 msgstr ""
@@ -2237,7 +2237,7 @@ msgstr ""
 msgid "a monster"
 msgstr ""
 
-#: ../src/apply.c:3824 ../src/end.c:254
+#: ../src/apply.c:3824 ../src/end.c:269
 #, c-format
 msgid "the %s"
 msgstr ""
@@ -2639,7 +2639,7 @@ msgstr ""
 #: ../src/artifact.c:1426 ../src/detect.c:1840 ../src/detect.c:1851
 #: ../src/detect.c:1866 ../src/do_wear.c:1794 ../src/do_wear.c:3382
 #: ../src/insight.c:740 ../src/insight.c:1962 ../src/insight.c:2006
-#: ../src/invent.c:2086 ../src/invent.c:4275 ../src/role.c:1627
+#: ../src/invent.c:2097 ../src/invent.c:4288 ../src/role.c:1627
 #: ../src/role.c:1632 ../src/role.c:1637 ../src/sounds.c:1535
 #: ../src/trap.c:5951
 msgid " and "
@@ -2783,7 +2783,7 @@ msgstr ""
 msgid "%s slices through your %s."
 msgstr ""
 
-#: ../src/artifact.c:1639 ../src/dbridge.c:354 ../src/do.c:101
+#: ../src/artifact.c:1639 ../src/dbridge.c:354 ../src/do.c:102
 #: ../src/pager.c:1380 ../src/pager.c:2080 ../src/sit.c:582
 #: ../src/teleport.c:881 ../src/topten.c:1343 ../src/uhitm.c:2049
 #: ../src/uhitm.c:5378
@@ -3027,7 +3027,7 @@ msgstr ""
 msgid "very warm"
 msgstr ""
 
-#: ../src/artifact.c:2758 ../src/do.c:2028 ../src/fountain.c:709
+#: ../src/artifact.c:2758 ../src/do.c:2044 ../src/fountain.c:709
 msgid "hot"
 msgstr ""
 
@@ -3044,7 +3044,7 @@ msgstr ""
 msgid "Key feels %s%c"
 msgstr ""
 
-#: ../src/attrib.c:11 ../src/do.c:543
+#: ../src/attrib.c:11 ../src/do.c:544
 msgid "strong"
 msgstr ""
 
@@ -3068,7 +3068,7 @@ msgstr ""
 msgid "charismatic"
 msgstr ""
 
-#: ../src/attrib.c:13 ../src/do.c:543
+#: ../src/attrib.c:13 ../src/do.c:544
 msgid "weak"
 msgstr ""
 
@@ -3266,7 +3266,7 @@ msgstr ""
 msgid "%s%s %s poisoned!"
 msgstr ""
 
-#: ../src/attrib.c:336 ../src/eat.c:2022 ../src/end.c:939
+#: ../src/attrib.c:336 ../src/eat.c:2022 ../src/end.c:954
 msgid "The "
 msgstr ""
 
@@ -3646,7 +3646,7 @@ msgstr ""
 msgid " the "
 msgstr ""
 
-#: ../src/botl.c:98 ../src/invent.c:2635
+#: ../src/botl.c:98 ../src/invent.c:2646
 #, c-format
 msgid "St:%s Dx:%d Co:%d In:%d Wi:%d Ch:%d"
 msgstr ""
@@ -3949,7 +3949,7 @@ msgstr ""
 msgid "better (lower)"
 msgstr ""
 
-#: ../src/botl.c:3898 ../src/do.c:548
+#: ../src/botl.c:3898 ../src/do.c:549
 msgid "less"
 msgstr ""
 
@@ -3966,8 +3966,8 @@ msgstr ""
 msgid "worse (higher)"
 msgstr ""
 
-#: ../src/botl.c:3918 ../src/insight.c:980 ../src/invent.c:4661
-#: ../src/pickup.c:1786 ../src/weapon.c:1217
+#: ../src/botl.c:3918 ../src/insight.c:980 ../src/invent.c:4674
+#: ../src/pickup.c:1790 ../src/weapon.c:1217
 msgid "more"
 msgstr ""
 
@@ -4349,7 +4349,7 @@ msgstr ""
 msgid "Extended command list search phrase"
 msgstr ""
 
-#: ../src/cmd.c:882 ../src/cmd.c:885 ../src/end.c:1875
+#: ../src/cmd.c:882 ../src/cmd.c:885 ../src/end.c:1890
 msgid "or "
 msgstr ""
 
@@ -4791,14 +4791,14 @@ msgstr ""
 msgid "Go up the %s"
 msgstr ""
 
-#: ../src/cmd.c:4529 ../src/cmd.c:4534 ../src/dig.c:1591 ../src/do.c:1203
-#: ../src/do.c:1331 ../src/do.c:1785 ../src/do.c:1803 ../src/polyself.c:1687
+#: ../src/cmd.c:4529 ../src/cmd.c:4534 ../src/dig.c:1591 ../src/do.c:1219
+#: ../src/do.c:1347 ../src/do.c:1801 ../src/do.c:1819 ../src/polyself.c:1687
 #: ../src/sit.c:536 ../src/stairs.c:198
 msgid "ladder"
 msgstr ""
 
 #: ../src/cmd.c:4529 ../src/cmd.c:4534 ../src/dig.c:1591 ../src/dig.c:1826
-#: ../src/do.c:1202 ../src/do.c:1331 ../src/do.c:1785 ../src/do.c:1803
+#: ../src/do.c:1218 ../src/do.c:1347 ../src/do.c:1801 ../src/do.c:1819
 #: ../src/polyself.c:1687 ../src/sit.c:534 ../src/stairs.c:198
 msgid "stairs"
 msgstr ""
@@ -5157,8 +5157,8 @@ msgstr ""
 
 #: ../src/dbridge.c:763 ../src/dig.c:866 ../src/dig.c:925 ../src/dokick.c:1456
 #: ../src/dothrow.c:1101 ../src/hack.c:2510 ../src/insight.c:347
-#: ../src/insight.c:1179 ../src/invent.c:5657 ../src/obj_descr_i18n.c:1178
-#: ../src/pager.c:1219 ../src/pickup.c:2110 ../src/trap.c:4083
+#: ../src/insight.c:1179 ../src/invent.c:5670 ../src/obj_descr_i18n.c:1178
+#: ../src/pager.c:1219 ../src/pickup.c:2114 ../src/trap.c:4083
 #: ../src/zap.c:5309
 msgid "lava"
 msgstr ""
@@ -5674,8 +5674,8 @@ msgstr ""
 
 #: ../src/detect.c:1765 ../src/dogmove.c:1535 ../src/getpos.c:681
 #: ../src/hack.c:1725 ../src/hack.c:3853 ../src/insight.c:1823
-#: ../src/insight.c:1829 ../src/invent.c:4200 ../src/lock.c:621
-#: ../src/lock.c:623 ../src/lock.c:904 ../src/lock.c:1066 ../src/pickup.c:2873
+#: ../src/insight.c:1829 ../src/invent.c:4213 ../src/lock.c:621
+#: ../src/lock.c:623 ../src/lock.c:904 ../src/lock.c:1066 ../src/pickup.c:2877
 #: ../src/questpgr.c:317 ../src/shk.c:1866 ../src/trap.c:6094
 msgid "see"
 msgstr ""
@@ -5747,12 +5747,12 @@ msgstr ""
 msgid "%s unseen monster"
 msgstr ""
 
-#: ../src/detect.c:1882 ../src/dokick.c:1947 ../src/invent.c:4368
-#: ../src/pickup.c:1786 ../src/worn.c:948
+#: ../src/detect.c:1882 ../src/dokick.c:1947 ../src/invent.c:4381
+#: ../src/pickup.c:1790 ../src/worn.c:948
 msgid "another"
 msgstr ""
 
-#: ../src/detect.c:1882 ../src/invent.c:4368 ../src/trap.c:3063
+#: ../src/detect.c:1882 ../src/invent.c:4381 ../src/trap.c:3063
 #: ../src/uhitm.c:1228
 msgid "an"
 msgstr ""
@@ -5969,7 +5969,7 @@ msgstr ""
 msgid "bounce"
 msgstr ""
 
-#: ../src/dig.c:346 ../src/dig.c:349 ../src/do.c:385 ../src/dokick.c:310
+#: ../src/dig.c:346 ../src/dig.c:349 ../src/do.c:386 ../src/dokick.c:310
 #: ../src/dokick.c:1946 ../src/dothrow.c:618 ../src/uhitm.c:1663
 #: ../src/zap.c:3616
 msgid "hit"
@@ -6075,7 +6075,7 @@ msgstr ""
 msgid "ground"
 msgstr ""
 
-#: ../src/dig.c:703 ../src/do.c:1261 ../src/monmove.c:1642
+#: ../src/dig.c:703 ../src/do.c:1277 ../src/monmove.c:1642
 msgid "through"
 msgstr ""
 
@@ -6123,7 +6123,7 @@ msgstr ""
 msgid "%s %s over the pit."
 msgstr ""
 
-#: ../src/dig.c:750 ../src/do.c:528
+#: ../src/dig.c:750 ../src/do.c:529
 msgid "flies"
 msgstr ""
 
@@ -6150,8 +6150,8 @@ msgid "Insane liquid_flow(%d,%d,%s,%s)."
 msgstr ""
 
 #: ../src/dig.c:866 ../src/dig.c:925 ../src/dig.c:1322 ../src/dokick.c:1456
-#: ../src/hack.c:2510 ../src/insight.c:1178 ../src/invent.c:5657
-#: ../src/mthrowu.c:63 ../src/pager.c:623 ../src/pickup.c:2110
+#: ../src/hack.c:2510 ../src/insight.c:1178 ../src/invent.c:5670
+#: ../src/mthrowu.c:63 ../src/pager.c:623 ../src/pickup.c:2114
 #: ../src/spell.c:1173 ../src/trap.c:5060 ../src/trap.c:5072 ../src/zap.c:5309
 msgid "water"
 msgstr ""
@@ -6161,7 +6161,7 @@ msgstr ""
 msgid "%s %shere is too hard to dig in."
 msgstr ""
 
-#: ../src/dig.c:918 ../src/pickup.c:2393
+#: ../src/dig.c:918 ../src/pickup.c:2397
 msgid "t"
 msgstr ""
 
@@ -6310,7 +6310,7 @@ msgstr ""
 msgid "Clang!"
 msgstr ""
 
-#: ../src/dig.c:1226 ../src/dig.c:1228 ../src/do.c:281 ../src/dothrow.c:1898
+#: ../src/dig.c:1226 ../src/dig.c:1228 ../src/do.c:282 ../src/dothrow.c:1898
 #: ../src/dothrow.c:2750 ../src/mthrowu.c:975 ../src/uhitm.c:1276
 #: ../src/uhitm.c:1302
 msgid "Splash!"
@@ -6712,931 +6712,945 @@ msgstr ""
 msgid "wall_angle: unexpected wall type %d"
 msgstr ""
 
-#: ../src/do.c:57
+#: ../src/do.c:58
 msgid "Not a boulder?"
 msgstr ""
 
-#: ../src/do.c:104
+#: ../src/do.c:105
 #, c-format
 msgid "%s %s %s into the %s."
 msgstr ""
 
-#: ../src/do.c:105
+#: ../src/do.c:106
 msgid "push"
 msgstr ""
 
-#: ../src/do.c:107
+#: ../src/do.c:108
 msgid "Now you can cross it!"
 msgstr ""
 
-#: ../src/do.c:114
+#: ../src/do.c:115
 #, c-format
 msgid "is a large splash as %s %s the %s."
 msgstr ""
 
-#: ../src/do.c:115
+#: ../src/do.c:116
 msgid "fills"
 msgstr ""
 
-#: ../src/do.c:115
+#: ../src/do.c:116
 msgid "falls into"
 msgstr ""
 
-#: ../src/do.c:123
+#: ../src/do.c:124
 #, c-format
 msgid "a%s splash."
 msgstr ""
 
-#: ../src/do.c:123
+#: ../src/do.c:124
 msgid " sizzling"
 msgstr ""
 
-#: ../src/do.c:132
+#: ../src/do.c:133
 msgid "find yourself on dry land again!"
 msgstr ""
 
-#: ../src/do.c:136
+#: ../src/do.c:137
 #, c-format
 msgid "are hit by molten %s%c"
 msgstr ""
 
-#: ../src/do.c:142 ../src/trap.c:5075 ../src/trap.c:7069
+#: ../src/do.c:143 ../src/trap.c:5075 ../src/trap.c:7069
 msgid "molten lava"
 msgstr ""
 
-#: ../src/do.c:145
+#: ../src/do.c:146
 msgid "It sinks without a trace!"
 msgstr ""
 
-#: ../src/do.c:177
+#: ../src/do.c:178
 msgid "flooreffects: obj not free"
 msgstr ""
 
-#: ../src/do.c:196
+#: ../src/do.c:197
 #, c-format
 msgid "%s boulder %s into the pit%s."
 msgstr ""
 
-#: ../src/do.c:197 ../src/trap.c:79
+#: ../src/do.c:198 ../src/trap.c:79
 msgid "A"
 msgstr ""
 
-#: ../src/do.c:197 ../src/do_wear.c:2618 ../src/do_wear.c:2739
+#: ../src/do.c:198 ../src/do_wear.c:2618 ../src/do_wear.c:2739
 #: ../src/potion.c:2531 ../src/trap.c:299 ../src/trap.c:326 ../src/trap.c:363
 #: ../src/zap.c:5466
 msgid "The"
 msgstr ""
 
-#: ../src/do.c:199
+#: ../src/do.c:200
 msgid " with you"
 msgstr ""
 
-#: ../src/do.c:218 ../src/explode.c:593 ../src/mhitm.c:950 ../src/mthrowu.c:475
+#: ../src/do.c:219 ../src/explode.c:593 ../src/mhitm.c:950 ../src/mthrowu.c:475
 #: ../src/uhitm.c:2547 ../src/uhitm.c:2606 ../src/uhitm.c:5129
 #, c-format
 msgid "%s is %s!"
 msgstr ""
 
-#: ../src/do.c:221 ../src/explode.c:595 ../src/mon.c:3050 ../src/mon.c:3382
+#: ../src/do.c:222 ../src/explode.c:595 ../src/mon.c:3050 ../src/mon.c:3382
 #: ../src/mthrowu.c:477 ../src/muse.c:3249 ../src/wizcmds.c:396
 msgid "destroyed"
 msgstr ""
 
-#: ../src/do.c:221 ../src/explode.c:596 ../src/mon.c:3050 ../src/mon.c:3382
+#: ../src/do.c:222 ../src/explode.c:596 ../src/mon.c:3050 ../src/mon.c:3382
 #: ../src/mthrowu.c:477 ../src/muse.c:3249 ../src/wizcmds.c:396
 msgid "killed"
 msgstr ""
 
-#: ../src/do.c:235
+#: ../src/do.c:236
 msgid "squished under a boulder"
 msgstr ""
 
-#: ../src/do.c:244
+#: ../src/do.c:245
 msgid "a CRASH! beneath you."
 msgstr ""
 
-#: ../src/do.c:246
+#: ../src/do.c:247
 #, c-format
 msgid "boulder %s%s."
 msgstr ""
 
-#: ../src/do.c:247
+#: ../src/do.c:248
 msgid "triggers and "
 msgstr ""
 
-#: ../src/do.c:248
+#: ../src/do.c:249
 msgid "plugs a trap door"
 msgstr ""
 
-#: ../src/do.c:249
+#: ../src/do.c:250
 msgid "plugs a hole"
 msgstr ""
 
-#: ../src/do.c:250
+#: ../src/do.c:251
 msgid "fills a pit"
 msgstr ""
 
-#: ../src/do.c:253
+#: ../src/do.c:254
 #, c-format
 msgid "a boulder %s."
 msgstr ""
 
-#: ../src/do.c:283 ../src/dothrow.c:1898 ../src/mthrowu.c:975
+#: ../src/do.c:284 ../src/dothrow.c:1898 ../src/mthrowu.c:975
 msgid "Plop!"
 msgstr ""
 
-#: ../src/do.c:295
+#: ../src/do.c:296
 #, c-format
 msgid "%s tumble downwards."
 msgstr ""
 
-#: ../src/do.c:297
+#: ../src/do.c:298
 #, c-format
 msgid "%s into %s pit."
 msgstr ""
 
-#: ../src/do.c:298
+#: ../src/do.c:299
 msgctxt "Tobjnam"
 msgid "tumble"
 msgstr ""
 
-#: ../src/do.c:338
+#: ../src/do.c:339
 #, c-format
 msgid "%s up as %s the hot ground."
 msgstr ""
 
-#: ../src/do.c:338
+#: ../src/do.c:339
 msgid "heat"
 msgstr ""
 
-#: ../src/do.c:339
+#: ../src/do.c:340
 msgid "they hit"
 msgstr ""
 
-#: ../src/do.c:339
+#: ../src/do.c:340
 msgid "it hits"
 msgstr ""
 
-#: ../src/do.c:350
+#: ../src/do.c:351
 #, c-format
 msgid "%s from the heat!"
 msgstr ""
 
-#: ../src/do.c:351
+#: ../src/do.c:352
 msgid "They shatter"
 msgstr ""
 
-#: ../src/do.c:351
+#: ../src/do.c:352
 msgid "It shatters"
 msgstr ""
 
-#: ../src/do.c:353
+#: ../src/do.c:354
 msgid "a shattering noise."
 msgstr ""
 
-#: ../src/do.c:383
+#: ../src/do.c:384
 #, c-format
 msgid "is %s flash as %s %s the altar."
 msgstr ""
 
-#: ../src/do.c:389
+#: ../src/do.c:390
 #, c-format
 msgid "%s %s on the altar."
 msgstr ""
 
-#: ../src/do.c:389 ../src/do_wear.c:1176 ../src/explode.c:937
+#: ../src/do.c:390 ../src/do_wear.c:1176 ../src/explode.c:937
 #: ../src/obj_descr_i18n.c:1163 ../src/pray.c:804 ../src/trap.c:1930
 msgid "land"
 msgstr ""
 
-#: ../src/do.c:454
+#: ../src/do.c:455
 #, c-format
 msgid "sink transforms into %s!"
 msgstr ""
 
-#: ../src/do.c:456
+#: ../src/do.c:457
 msgid "sink vanishes."
 msgstr ""
 
-#: ../src/do.c:507
+#: ../src/do.c:508
 #, c-format
 msgid "drop %s down the drain."
 msgstr ""
 
-#: ../src/do.c:511
+#: ../src/do.c:512
 #, c-format
 msgid "thought %s got lost in the sink, but there it is!"
 msgstr ""
 
-#: ../src/do.c:514
+#: ../src/do.c:515
 msgid "ring is regurgitated!"
 msgstr ""
 
-#: ../src/do.c:521
+#: ../src/do.c:522
 msgid "sink quivers upward for a moment."
 msgstr ""
 
-#: ../src/do.c:524
+#: ../src/do.c:525
 #, c-format
 msgid "smell rotten %s."
 msgstr ""
 
-#: ../src/do.c:527
+#: ../src/do.c:528
 #, c-format
 msgid "Several %s buzz angrily around the sink."
 msgstr ""
 
-#: ../src/do.c:531
+#: ../src/do.c:532
 msgid "Static electricity surrounds the sink."
 msgstr ""
 
-#: ../src/do.c:535
+#: ../src/do.c:536
 msgid "loud noises coming from the drain."
 msgstr ""
 
-#: ../src/do.c:538
+#: ../src/do.c:539
 #, c-format
 msgid "%s flow seems fixed."
 msgstr ""
 
-#: ../src/do.c:541 ../src/do.c:546
+#: ../src/do.c:542 ../src/do.c:547
 #, c-format
 msgid "%s flow seems %ser now."
 msgstr ""
 
-#: ../src/do.c:548 ../src/do.c:557 ../src/hack.c:196 ../src/potion.c:666
+#: ../src/do.c:549 ../src/do.c:558 ../src/hack.c:196 ../src/potion.c:666
 msgid "great"
 msgstr ""
 
-#: ../src/do.c:551
+#: ../src/do.c:552
 #, c-format
 msgid "%s flow %s the drain."
 msgstr ""
 
-#: ../src/do.c:553
+#: ../src/do.c:554
 msgid "misses"
 msgstr ""
 
-#: ../src/do.c:553 ../src/dothrow.c:1284 ../src/mhitu.c:71
+#: ../src/do.c:554 ../src/dothrow.c:1284 ../src/mhitu.c:71
 msgid "hits"
 msgstr ""
 
-#: ../src/do.c:556
+#: ../src/do.c:557
 #, c-format
 msgid "water's force seems %ser now."
 msgstr ""
 
-#: ../src/do.c:557 ../src/insight.c:3495 ../src/obj_descr_i18n.c:1153
+#: ../src/do.c:558 ../src/insight.c:3495 ../src/obj_descr_i18n.c:1153
 #: ../src/objnam.c:832
 msgid "small"
 msgstr ""
 
-#: ../src/do.c:566
+#: ../src/do.c:567
 #, c-format
 msgid "Suddenly, %s %s from the sink!"
 msgstr ""
 
-#: ../src/do.c:567
+#: ../src/do.c:568
 msgid "vanish"
 msgstr ""
 
-#: ../src/do.c:576
+#: ../src/do.c:577
 msgid "Several flies buzz around the sink."
 msgstr ""
 
-#: ../src/do.c:582
+#: ../src/do.c:583
 #, c-format
 msgid "sink %svanishes."
 msgstr ""
 
-#: ../src/do.c:582
+#: ../src/do.c:583
 msgid "momentarily "
 msgstr ""
 
-#: ../src/do.c:599
+#: ../src/do.c:600
 msgid "faucets flash brightly for a moment."
 msgstr ""
 
-#: ../src/do.c:602
+#: ../src/do.c:603
 msgid "sink looks as good as new."
 msgstr ""
 
-#: ../src/do.c:605
+#: ../src/do.c:606
 msgid "don't see anything happen to the sink."
 msgstr ""
 
-#: ../src/do.c:608
+#: ../src/do.c:609
 msgid "the ring slide right down the drain!"
 msgstr ""
 
-#: ../src/do.c:611
+#: ../src/do.c:612
 #, c-format
 msgid "some %s in the sink."
 msgstr ""
 
-#: ../src/do.c:612
+#: ../src/do.c:613
 msgid "oxygen molecules"
 msgstr ""
 
-#: ../src/do.c:612 ../src/spell.c:1177 ../src/timeout.c:374
+#: ../src/do.c:613 ../src/spell.c:1177 ../src/timeout.c:374
 msgid "air"
 msgstr ""
 
-#: ../src/do.c:615
+#: ../src/do.c:616
 msgid "sink seems to blend into the floor for a moment."
 msgstr ""
 
-#: ../src/do.c:618
+#: ../src/do.c:619
 #, c-format
 msgid "hot %s faucet flashes brightly for a moment."
 msgstr ""
 
-#: ../src/do.c:622
+#: ../src/do.c:623
 #, c-format
 msgid "cold %s faucet flashes brightly for a moment."
 msgstr ""
 
-#: ../src/do.c:626
+#: ../src/do.c:627
 msgid "sink looks nothing like a fountain."
 msgstr ""
 
-#: ../src/do.c:629 ../src/do.c:633
+#: ../src/do.c:630 ../src/do.c:634
 #, c-format
 msgid "sink glows %s for a moment."
 msgstr ""
 
-#: ../src/do.c:636
+#: ../src/do.c:637
 msgid "sink looks like it is being beamed aboard somewhere."
 msgstr ""
 
-#: ../src/do.c:640
+#: ../src/do.c:641
 msgid "sink momentarily looks like a regularly erupting geyser."
 msgstr ""
 
-#: ../src/do.c:650
+#: ../src/do.c:651
 msgid "the ring bouncing down the drainpipe."
 msgstr ""
 
-#: ../src/do.c:653
+#: ../src/do.c:654
 #, c-format
 msgid "sink backs up, leaving %s."
 msgstr ""
 
-#: ../src/do.c:672 ../src/pickup.c:2630
+#: ../src/do.c:672
+msgctxt "canletgo"
+msgid "drop"
+msgstr ""
+
+#: ../src/do.c:673
+msgctxt "canletgo"
+msgid "throw"
+msgstr ""
+
+#: ../src/do.c:685 ../src/pickup.c:2634
 #, c-format
 msgid "You cannot %s %s you are wearing."
 msgstr ""
 
-#: ../src/do.c:683
+#: ../src/do.c:697
 #, c-format
 msgid "You cannot %s %s welded to your %s."
 msgstr ""
 
-#: ../src/do.c:696
+#: ../src/do.c:710
 #, c-format
 msgid "For some reason, you cannot %s%s the stone%s!"
 msgstr ""
 
-#: ../src/do.c:705
+#: ../src/do.c:712 ../src/shk.c:2114
+msgid " any of"
+msgstr ""
+
+#: ../src/do.c:720
 #, c-format
 msgid "leash is tied around your %s."
 msgstr ""
 
-#: ../src/do.c:710
+#: ../src/do.c:725
 #, c-format
 msgid "cannot %s %s you are sitting on."
 msgstr ""
 
-#: ../src/do.c:753
+#: ../src/do.c:769
 #, c-format
 msgid "drop %s into %s."
 msgstr ""
 
-#: ../src/do.c:770 ../src/do.c:778 ../src/pickup.c:2477
+#: ../src/do.c:786 ../src/do.c:794 ../src/pickup.c:2481
 #, c-format
 msgid "drop %s."
 msgstr ""
 
-#: ../src/do.c:873
+#: ../src/do.c:889
 #, c-format
 msgid "%s instantly digested!"
 msgstr ""
 
-#: ../src/do.c:932
+#: ../src/do.c:948
 msgid "have nothing to drop."
 msgstr ""
 
-#: ../src/do.c:960
+#: ../src/do.c:976
 #, c-format
 msgid "Drop the %s corpse without %s protection on?"
 msgstr ""
 
-#: ../src/do.c:998
+#: ../src/do.c:1014
 msgid "Drop what type of items?"
 msgstr ""
 
-#: ../src/do.c:1076
+#: ../src/do.c:1092
 msgid "What would you like to drop?"
 msgstr ""
 
-#: ../src/do.c:1119
+#: ../src/do.c:1135
 #, c-format
 msgid "are %s, and cannot go %s."
 msgstr ""
 
-#: ../src/do.c:1119 ../src/polyself.c:1866
+#: ../src/do.c:1135 ../src/polyself.c:1866
 msgctxt "state"
 msgid "being held"
 msgstr ""
 
-#: ../src/do.c:1120 ../src/polyself.c:1864
+#: ../src/do.c:1136 ../src/polyself.c:1864
 msgctxt "state"
 msgid "swallowed"
 msgstr ""
 
-#: ../src/do.c:1121 ../src/polyself.c:1865
+#: ../src/do.c:1137 ../src/polyself.c:1865
 msgctxt "state"
 msgid "engulfed"
 msgstr ""
 
-#: ../src/do.c:1127 ../src/end.c:760 ../src/hack.c:2678 ../src/zap.c:607
+#: ../src/do.c:1143 ../src/end.c:775 ../src/hack.c:2678 ../src/zap.c:607
 #, c-format
 msgid "release %s."
 msgstr ""
 
-#: ../src/do.c:1176
+#: ../src/do.c:1192
 msgid "latent levitation ceases."
-msgstr ""
-
-#: ../src/do.c:1197
-#, c-format
-msgid "are floating in the %s."
-msgstr ""
-
-#: ../src/do.c:1199
-#, c-format
-msgid "are floating in %s."
-msgstr ""
-
-#: ../src/do.c:1200 ../src/mhitu.c:1173
-msgid "the water"
-msgstr ""
-
-#: ../src/do.c:1200
-msgid "a bubble of air"
-msgstr ""
-
-#: ../src/do.c:1211
-msgid "fly out of hiding."
 msgstr ""
 
 #: ../src/do.c:1213
 #, c-format
+msgid "are floating in the %s."
+msgstr ""
+
+#: ../src/do.c:1215
+#, c-format
+msgid "are floating in %s."
+msgstr ""
+
+#: ../src/do.c:1216 ../src/mhitu.c:1173
+msgid "the water"
+msgstr ""
+
+#: ../src/do.c:1216
+msgid "a bubble of air"
+msgstr ""
+
+#: ../src/do.c:1227
+msgid "fly out of hiding."
+msgstr ""
+
+#: ../src/do.c:1229
+#, c-format
 msgid "drop to the %s."
 msgstr ""
 
-#: ../src/do.c:1239
+#: ../src/do.c:1255
 #, c-format
 msgid "go down here%s."
 msgstr ""
 
-#: ../src/do.c:1240 ../src/insight.c:3404 ../src/spell.c:1331
+#: ../src/do.c:1256 ../src/insight.c:3404 ../src/spell.c:1331
 msgid " yet"
 msgstr ""
 
-#: ../src/do.c:1247
+#: ../src/do.c:1263
 msgid "are standing at the gate to Gehennom."
 msgstr ""
 
-#: ../src/do.c:1248
+#: ../src/do.c:1264
 msgid "Unspeakable cruelty and harm lurk down there."
 msgstr ""
 
-#: ../src/do.c:1249
+#: ../src/do.c:1265
 msgid "Are you sure you want to enter?"
 msgstr ""
 
-#: ../src/do.c:1251
+#: ../src/do.c:1267
 msgid "So be it."
 msgstr ""
 
-#: ../src/do.c:1256 ../src/do.c:1341
+#: ../src/do.c:1272 ../src/do.c:1357
 msgid "are held back by your pet!"
 msgstr ""
 
-#: ../src/do.c:1261 ../src/muse.c:1158 ../src/sounds.c:1330
+#: ../src/do.c:1277 ../src/muse.c:1158 ../src/sounds.c:1330
 #: ../src/sounds.c:1468 ../src/stairs.c:199
 msgid "down"
 msgstr ""
 
-#: ../src/do.c:1262 ../src/insight.c:1943 ../src/mon.c:3365 ../src/muse.c:1074
+#: ../src/do.c:1278 ../src/insight.c:1943 ../src/mon.c:3365 ../src/muse.c:1074
 #: ../src/muse.c:1171 ../src/muse.c:2552 ../src/teleport.c:1068
 msgid "jump"
 msgstr ""
 
-#: ../src/do.c:1267
+#: ../src/do.c:1283
 #, c-format
 msgid "don't fit %s easily."
 msgstr ""
 
-#: ../src/do.c:1268
+#: ../src/do.c:1284
 #, c-format
 msgid "Try to squeeze %s?"
 msgstr ""
 
-#: ../src/do.c:1271
+#: ../src/do.c:1287
 msgid "manage to squeeze"
 msgstr ""
 
-#: ../src/do.c:1273
+#: ../src/do.c:1289
 msgid "contusion from a small passage"
 msgstr ""
 
-#: ../src/do.c:1275
+#: ../src/do.c:1291
 #, c-format
 msgid "were unable to fit %s."
 msgstr ""
 
-#: ../src/do.c:1282
+#: ../src/do.c:1298
 #, c-format
 msgctxt "dodown"
 msgid "%s %s the %s."
 msgstr ""
 
-#: ../src/do.c:1283 ../src/hack.c:562 ../src/polyself.c:1657
+#: ../src/do.c:1299 ../src/hack.c:562 ../src/polyself.c:1657
 #: ../src/teleport.c:2038
 msgid "hole"
 msgstr ""
 
-#: ../src/do.c:1283 ../src/dothrow.c:627 ../src/hack.c:562
+#: ../src/do.c:1299 ../src/dothrow.c:627 ../src/hack.c:562
 #: ../src/polyself.c:1657
 msgid "trap door"
 msgstr ""
 
-#: ../src/do.c:1318
+#: ../src/do.c:1334
 msgid "go up here."
 msgstr ""
 
-#: ../src/do.c:1330
+#: ../src/do.c:1346
 #, c-format
 msgid "load is too heavy to climb the %s."
 msgstr ""
 
-#: ../src/do.c:1337
+#: ../src/do.c:1353
 msgid "Beware, there will be no return!  Still climb?"
 msgstr ""
 
-#: ../src/do.c:1439
+#: ../src/do.c:1455
 #, c-format
 msgid "level arrival collision: %s?"
 msgstr ""
 
-#: ../src/do.c:1461
+#: ../src/do.c:1477
 msgid "(monster in hero's way)"
 msgstr ""
 
-#: ../src/do.c:1472
+#: ../src/do.c:1488
 msgid "You have a sense of deja vu."
 msgstr ""
 
-#: ../src/do.c:1473
+#: ../src/do.c:1489
 msgid "You feel like you've been here before."
 msgstr ""
 
-#: ../src/do.c:1474
+#: ../src/do.c:1490
 #, c-format
 msgid "This place %s familiar..."
 msgstr ""
 
-#: ../src/do.c:1477
+#: ../src/do.c:1493
 #, c-format
 msgid "Whoa!  Everything %s different."
 msgstr ""
 
-#: ../src/do.c:1478
+#: ../src/do.c:1494
 msgid "You are surrounded by twisty little passages, all alike."
 msgstr ""
 
-#: ../src/do.c:1479
+#: ../src/do.c:1495
 #, c-format
 msgid "Gee, this %s like uncle Conan's place..."
 msgstr ""
 
-#: ../src/do.c:1491 ../src/hack.c:3725 ../src/potion.c:388
+#: ../src/do.c:1507 ../src/hack.c:3725 ../src/potion.c:388
 msgid "looks"
 msgstr ""
 
-#: ../src/do.c:1491 ../src/mkobj.c:1659 ../src/timeout.c:1121
+#: ../src/do.c:1507 ../src/mkobj.c:1659 ../src/timeout.c:1121
 msgid "seems"
 msgstr ""
 
-#: ../src/do.c:1579
+#: ../src/do.c:1595
 msgid "A mysterious force momentarily surrounds you..."
 msgstr ""
 
-#: ../src/do.c:1600
+#: ../src/do.c:1616
 msgid "A mysterious force prevents you from descending."
 msgstr ""
 
-#: ../src/do.c:1717
+#: ../src/do.c:1733
 msgid "goto_level: returning to discarded level?"
 msgstr ""
 
-#: ../src/do.c:1760
+#: ../src/do.c:1776
 msgid "goto_level: no corresponding portal!"
 msgstr ""
 
-#: ../src/do.c:1781
+#: ../src/do.c:1797
 #, c-format
 msgid "%s %s up%s the %s."
 msgstr ""
 
-#: ../src/do.c:1782
+#: ../src/do.c:1798
 msgid "With great effort, you"
 msgstr ""
 
-#: ../src/do.c:1782 ../src/do_wear.c:3253 ../src/end.c:1462
+#: ../src/do.c:1798 ../src/do_wear.c:3253 ../src/end.c:1477
 #: ../src/engrave.c:225 ../src/pray.c:575 ../src/timeout.c:1268
 msgid "You"
 msgstr ""
 
-#: ../src/do.c:1783 ../src/trap.c:4238
+#: ../src/do.c:1799 ../src/trap.c:4238
 msgid "climb"
 msgstr ""
 
-#: ../src/do.c:1784
+#: ../src/do.c:1800
 msgid " along"
 msgstr ""
 
-#: ../src/do.c:1799
+#: ../src/do.c:1815
 #, c-format
 msgid "fly down %s."
 msgstr ""
 
-#: ../src/do.c:1800
+#: ../src/do.c:1816
 msgid "along the ladder"
 msgstr ""
 
-#: ../src/do.c:1800
+#: ../src/do.c:1816
 msgid "the stairs"
 msgstr ""
 
-#: ../src/do.c:1803
+#: ../src/do.c:1819
 #, c-format
 msgid "fall down the %s."
 msgstr ""
 
-#: ../src/do.c:1814
+#: ../src/do.c:1830
 msgid "falling off a ladder"
 msgstr ""
 
-#: ../src/do.c:1815
+#: ../src/do.c:1831
 msgid "tumbling down a flight of stairs"
 msgstr ""
 
-#: ../src/do.c:1817 ../src/do.c:1829 ../src/eat.c:3449 ../src/hack.c:872
+#: ../src/do.c:1833 ../src/do.c:1845 ../src/eat.c:3449 ../src/hack.c:872
 #: ../src/music.c:315 ../src/trap.c:1980
 msgid "Falling, you"
 msgstr ""
 
-#: ../src/do.c:1820
+#: ../src/do.c:1836
 msgid "climb down the ladder"
 msgstr ""
 
-#: ../src/do.c:1821
+#: ../src/do.c:1837
 msgid "descend the stairs"
 msgstr ""
 
-#: ../src/do.c:1884
+#: ../src/do.c:1900
 msgid "arrive at the Valley of the Dead..."
 msgstr ""
 
-#: ../src/do.c:1885
+#: ../src/do.c:1901
 msgid "odor of burnt flesh and decay pervades the air."
 msgstr ""
 
-#: ../src/do.c:1890
+#: ../src/do.c:1906
 msgid "groans and moans everywhere."
 msgstr ""
 
-#: ../src/do.c:1917
+#: ../src/do.c:1933
 msgid "have penetrated a high security area!"
 msgstr ""
 
-#: ../src/do.c:1919 ../src/shk.c:531
+#: ../src/do.c:1935 ../src/shk.c:531
 msgid "An alarm sounds!"
 msgstr ""
 
-#: ../src/do.c:1934
+#: ../src/do.c:1950
 msgid "enter what seems to be an older, more primitive world."
 msgstr ""
 
-#: ../src/do.c:2014
+#: ../src/do.c:2030
 msgid "falling down a mine shaft"
 msgstr ""
 
-#: ../src/do.c:2027
+#: ../src/do.c:2043
 #, c-format
 msgid "It is %s here."
 msgstr ""
 
-#: ../src/do.c:2028 ../src/fountain.c:709
+#: ../src/do.c:2044 ../src/fountain.c:709
 msgid "cold"
 msgstr ""
 
-#: ../src/do.c:2031
+#: ../src/do.c:2047
 #, c-format
 msgid "%s smoke..."
 msgstr ""
 
-#: ../src/do.c:2042
+#: ../src/do.c:2058
 #, c-format
 msgid "heat %s gone."
 msgstr ""
 
-#: ../src/do.c:2044
+#: ../src/do.c:2060
 msgid "and smoke are"
 msgstr ""
 
-#: ../src/do.c:2046
+#: ../src/do.c:2062
 msgid "are out of the cold."
 msgstr ""
 
-#: ../src/do.c:2158 ../src/do.c:2200 ../src/do.c:2218
+#: ../src/do.c:2174 ../src/do.c:2216 ../src/do.c:2234
 msgid "bite-covered"
 msgstr ""
 
-#: ../src/do.c:2182
+#: ../src/do.c:2198
 #, c-format
 msgid "%s writhes out of your grasp!"
 msgstr ""
 
-#: ../src/do.c:2184
+#: ../src/do.c:2200
 msgid "squirming in your backpack!"
 msgstr ""
 
-#: ../src/do.c:2192
+#: ../src/do.c:2208
 msgid " in a whirl of spectral skulls"
 msgstr ""
 
-#: ../src/do.c:2194
+#: ../src/do.c:2210
 msgid " in a churning pillar of flies"
 msgstr ""
 
-#: ../src/do.c:2196
+#: ../src/do.c:2212
 msgid " in a ring of withered crops"
 msgstr ""
 
-#: ../src/do.c:2199
+#: ../src/do.c:2215
 #, c-format
 msgid "%s rises from the dead%s!"
 msgstr ""
 
-#: ../src/do.c:2204
+#: ../src/do.c:2220
 #, c-format
 msgid "%s disappears%s!"
 msgstr ""
 
-#: ../src/do.c:2213
+#: ../src/do.c:2229
 #, c-format
 msgid "Startled, %s drops %s as it %s!"
 msgstr ""
 
-#: ../src/do.c:2215
+#: ../src/do.c:2231
 msgid "revives"
 msgstr ""
 
-#: ../src/do.c:2215 ../src/mcastu.c:504 ../src/shk.c:2640 ../src/shk.c:5372
+#: ../src/do.c:2231 ../src/mcastu.c:504 ../src/shk.c:2640 ../src/shk.c:5372
 #: ../src/timeout.c:659 ../src/trap.c:831
 msgid "disappears"
 msgstr ""
 
-#: ../src/do.c:2217 ../src/muse.c:2500 ../src/zap.c:1244
+#: ../src/do.c:2233 ../src/muse.c:2500 ../src/zap.c:1244
 #, c-format
 msgid "%s suddenly appears!"
 msgstr ""
 
-#: ../src/do.c:2230
+#: ../src/do.c:2246
 msgid "reviving corpse from non-existent container"
 msgstr ""
 
-#: ../src/do.c:2232
+#: ../src/do.c:2248
 #, c-format
 msgid "%s writhes out of %s!"
 msgstr ""
 
-#: ../src/do.c:2235
+#: ../src/do.c:2251
 #, c-format
 msgid "%s %s out of %s in your pack!"
 msgstr ""
 
-#: ../src/do.c:2236 ../src/potion.c:1851 ../src/potion.c:1888
+#: ../src/do.c:2252 ../src/potion.c:1851 ../src/potion.c:1888
 msgid "writhes"
 msgstr ""
 
-#: ../src/do.c:2240
+#: ../src/do.c:2256
 #, c-format
 msgid "%s escapes from %s!"
 msgstr ""
 
-#: ../src/do.c:2253
+#: ../src/do.c:2269
 #, c-format
 msgid "%s claws itself out of the ground!"
 msgstr ""
 
-#: ../src/do.c:2258
+#: ../src/do.c:2274
 msgid "scratching noises."
 msgstr ""
 
-#: ../src/do.c:2267
+#: ../src/do.c:2283
 #, c-format
 msgid "revive_corpse: lost corpse @ %d"
 msgstr ""
 
-#: ../src/do.c:2295 ../src/muse.c:126 ../src/potion.c:2880
+#: ../src/do.c:2311 ../src/muse.c:126 ../src/potion.c:2880
 #, c-format
 msgid "%s vanishes."
 msgstr ""
 
-#: ../src/do.c:2297 ../src/trap.c:3870 ../src/zap.c:2418
+#: ../src/do.c:2313 ../src/trap.c:3870 ../src/zap.c:2418
 #, c-format
 msgid "%s appears."
 msgstr ""
 
-#: ../src/do.c:2299
+#: ../src/do.c:2315
 #, c-format
 msgid "%s teleports."
 msgstr ""
 
-#: ../src/do.c:2313
+#: ../src/do.c:2329
 #, c-format
 msgid "%sless hassled."
 msgstr ""
 
-#: ../src/do.c:2313 ../src/mkobj.c:1758 ../src/potion.c:2943 ../src/pray.c:446
+#: ../src/do.c:2329 ../src/mkobj.c:1758 ../src/potion.c:2943 ../src/pray.c:446
 #: ../src/zap.c:2953
 msgid "much "
 msgstr ""
 
-#: ../src/do.c:2360
+#: ../src/do.c:2376
 #, c-format
 msgid "  Use '%s' prefix to force %s."
 msgstr ""
 
-#: ../src/do.c:2364 ../src/dokick.c:1956 ../src/mon.c:4207 ../src/mon.c:4225
+#: ../src/do.c:2380 ../src/dokick.c:1956 ../src/mon.c:4207 ../src/mon.c:4225
 #: ../src/potion.c:990 ../src/uhitm.c:1005
 #, c-format
 msgid "%s%s"
 msgstr ""
 
-#: ../src/do.c:2367
+#: ../src/do.c:2383
 #, c-format
 msgid "%s doesn't feel like a good idea right now."
 msgstr ""
 
-#: ../src/do.c:2380
+#: ../src/do.c:2396
 msgid "Waiting"
 msgstr ""
 
-#: ../src/do.c:2380
+#: ../src/do.c:2396
 msgid "a no-op (to rest)"
 msgstr ""
 
-#: ../src/do.c:2381
+#: ../src/do.c:2397
 msgid "Are you waiting to get hit?"
 msgstr ""
 
-#: ../src/do.c:2422
+#: ../src/do.c:2438
 #, c-format
 msgid "wiping off your %s"
 msgstr ""
 
-#: ../src/do.c:2429
+#: ../src/do.c:2445
 #, c-format
 msgid "%s is already clean."
 msgstr ""
 
-#: ../src/do.c:2439
+#: ../src/do.c:2455
 #, c-format
 msgid "%s is in no shape for %s."
 msgstr ""
 
-#: ../src/do.c:2446
+#: ../src/do.c:2462
 #, c-format
 msgid "%s%s %s in no shape for %s."
 msgstr ""
 
-#: ../src/do.c:2447 ../src/do_wear.c:2580 ../src/do_wear.c:2615
+#: ../src/do.c:2463 ../src/do_wear.c:2580 ../src/do_wear.c:2615
 #: ../src/insight.c:1343 ../src/weapon.c:473 ../src/wield.c:772
 msgid "left "
 msgstr ""
 
-#: ../src/do.c:2447 ../src/do_wear.c:2580 ../src/do_wear.c:2615
+#: ../src/do.c:2463 ../src/do_wear.c:2580 ../src/do_wear.c:2615
 #: ../src/insight.c:1343 ../src/weapon.c:474 ../src/wield.c:772
 msgid "right "
 msgstr ""
 
-#: ../src/do.c:2495
+#: ../src/do.c:2511
 #, c-format
 msgid "%s %s better."
 msgstr ""
@@ -8698,7 +8712,7 @@ msgstr ""
 msgid "under you"
 msgstr ""
 
-#: ../src/do_name.c:716 ../src/lock.c:462 ../src/pickup.c:2399
+#: ../src/do_name.c:716 ../src/lock.c:462 ../src/pickup.c:2403
 #: ../src/trap.c:5958
 msgid "there"
 msgstr ""
@@ -8864,13 +8878,13 @@ msgid "something"
 msgstr ""
 
 #: ../src/do_name.c:935 ../src/do_name.c:1040 ../src/do_name.c:1228
-#: ../src/end.c:212 ../src/end.c:222 ../src/insight.c:3164 ../src/objnam.c:1383
+#: ../src/end.c:227 ../src/end.c:237 ../src/insight.c:3164 ../src/objnam.c:1383
 #: ../src/objnam.c:2057 ../src/objnam.c:2424 ../src/priest.c:336
 #: ../src/read.c:2986
 msgid "the "
 msgstr ""
 
-#: ../src/do_name.c:943 ../src/do_name.c:954 ../src/end.c:227
+#: ../src/do_name.c:943 ../src/do_name.c:954 ../src/end.c:242
 #: ../src/mhitu.c:242 ../src/mhitu.c:248 ../src/obj_descr_i18n.c:805
 #: ../src/pager.c:118 ../src/pager.c:126 ../src/pager.c:131 ../src/priest.c:350
 msgid "invisible "
@@ -10394,7 +10408,7 @@ msgstr ""
 msgid "are wielding"
 msgstr ""
 
-#: ../src/do_wear.c:637 ../src/pickup.c:1827
+#: ../src/do_wear.c:637 ../src/pickup.c:1831
 msgid "removing"
 msgstr ""
 
@@ -10912,7 +10926,7 @@ msgstr ""
 msgid "are no longer wielding either weapon."
 msgstr ""
 
-#: ../src/do_wear.c:2838 ../src/hack.c:4245 ../src/invent.c:4688
+#: ../src/do_wear.c:2838 ../src/hack.c:4245 ../src/invent.c:4701
 #: ../src/wield.c:178
 #, c-format
 msgid "are %s."
@@ -10990,7 +11004,7 @@ msgstr ""
 msgid "Your %s %s to dust and %s to the %s!"
 msgstr ""
 
-#: ../src/do_wear.c:3229 ../src/pickup.c:1909 ../src/potion.c:2619
+#: ../src/do_wear.c:3229 ../src/pickup.c:1913 ../src/potion.c:2619
 #: ../src/zap.c:2716
 msgid "turn"
 msgstr ""
@@ -11227,7 +11241,7 @@ msgstr ""
 msgid "quick snack"
 msgstr ""
 
-#: ../src/eat.c:286 ../src/end.c:203
+#: ../src/eat.c:286 ../src/end.c:218
 msgid "die..."
 msgstr ""
 
@@ -12172,8 +12186,8 @@ msgstr ""
 msgid "  Eat %s anyway?"
 msgstr ""
 
-#: ../src/eat.c:2745 ../src/eat.c:3716 ../src/pickup.c:1734
-#: ../src/pickup.c:3677 ../src/zap.c:6257
+#: ../src/eat.c:2745 ../src/eat.c:3716 ../src/pickup.c:1738
+#: ../src/pickup.c:3687 ../src/zap.c:6257
 msgid "one"
 msgstr ""
 
@@ -12549,396 +12563,396 @@ msgstr ""
 msgid "were tricked"
 msgstr ""
 
-#: ../src/end.c:97
-msgid "Switch from the tutorial back to regular play?"
-msgstr ""
-
-#: ../src/end.c:100
+#: ../src/end.c:93
 msgid "Really quit without saving?"
 msgstr ""
 
-#: ../src/end.c:123 ../src/teleport.c:1491
+#: ../src/end.c:98
+msgid "Switch from the tutorial back to regular play?"
+msgstr ""
+
+#: ../src/end.c:138 ../src/teleport.c:1491
 msgid "Resuming regular play."
 msgstr ""
 
-#: ../src/end.c:133
+#: ../src/end.c:148
 msgid "Enter debugger?"
 msgstr ""
 
-#: ../src/end.c:136
+#: ../src/end.c:151
 msgid "Create SnapShot?"
 msgstr ""
 
-#: ../src/end.c:138 ../win/Qt/qt_yndlg.cpp:230
+#: ../src/end.c:153 ../win/Qt/qt_yndlg.cpp:230
 msgid "Dump core?"
 msgstr ""
 
-#: ../src/end.c:203
+#: ../src/end.c:218
 msgid "turn to stone..."
 msgstr ""
 
-#: ../src/end.c:229
+#: ../src/end.c:244
 msgid "hallucinogen-distorted "
 msgstr ""
 
-#: ../src/end.c:246 ../src/monster_i18n.c:144 ../src/obj_descr_i18n.c:801
+#: ../src/end.c:261 ../src/monster_i18n.c:144 ../src/obj_descr_i18n.c:801
 msgid "bat"
 msgstr ""
 
-#: ../src/end.c:259
+#: ../src/end.c:274
 #, c-format
 msgid "%s in %s form"
 msgstr ""
 
-#: ../src/end.c:260
+#: ../src/end.c:275
 #, c-format
 msgid "%s disguised as %s"
 msgstr ""
 
-#: ../src/end.c:261
+#: ../src/end.c:276
 #, c-format
 msgid "%s imitating %s"
 msgstr ""
 
-#: ../src/end.c:270
+#: ../src/end.c:285
 #, c-format
 msgctxt "ghost_of"
 msgid "%s of %s"
 msgstr ""
 
-#: ../src/end.c:270 ../src/end.c:273 ../src/monster_i18n.c:301 ../src/muse.c:91
+#: ../src/end.c:285 ../src/end.c:288 ../src/monster_i18n.c:301 ../src/muse.c:91
 #: ../src/obj_descr_i18n.c:950 ../src/potion.c:499
 msgid "ghost"
 msgstr ""
 
-#: ../src/end.c:278
+#: ../src/end.c:293
 msgid "Ms. "
 msgstr ""
 
-#: ../src/end.c:278
+#: ../src/end.c:293
 msgid "Mr. "
 msgstr ""
 
-#: ../src/end.c:280
+#: ../src/end.c:295
 #, c-format
 msgid "%s%s, the shopkeeper"
 msgstr ""
 
-#: ../src/end.c:289
+#: ../src/end.c:304
 #, c-format
 msgid " %s %s"
 msgstr ""
 
-#: ../src/end.c:290
+#: ../src/end.c:305
 msgid "of"
 msgstr ""
 
-#: ../src/end.c:290
+#: ../src/end.c:305
 msgid "called"
 msgstr ""
 
-#: ../src/end.c:416 ../src/rumors.c:164 ../src/teleport.c:1219
+#: ../src/end.c:431 ../src/rumors.c:164 ../src/teleport.c:1219
 msgid "Oops..."
 msgstr ""
 
-#: ../src/end.c:425
+#: ../src/end.c:440
 msgid "Postgame wrapup disrupted."
 msgstr ""
 
-#: ../src/end.c:427
+#: ../src/end.c:442
 msgid "Program initialization has failed."
 msgstr ""
 
-#: ../src/end.c:428
+#: ../src/end.c:443
 msgid "Suddenly, the dungeon collapses."
 msgstr ""
 
-#: ../src/end.c:432
+#: ../src/end.c:447
 #, c-format
 msgid "Report the following error to \"%s\" or at \"%s\"."
 msgstr ""
 
-#: ../src/end.c:435
+#: ../src/end.c:450
 msgid ""
 "\n"
 "Error save file being written.\n"
 msgstr ""
 
-#: ../src/end.c:440
+#: ../src/end.c:455
 msgid ""
 "\n"
 "and it may be possible to rebuild."
 msgstr ""
 
-#: ../src/end.c:444
+#: ../src/end.c:459
 #, c-format
 msgid "To report this error, %s%s"
 msgstr ""
 
-#: ../src/end.c:447
+#: ../src/end.c:462
 #, c-format
 msgid "To report this error, contact %s%s"
 msgstr ""
 
-#: ../src/end.c:450
+#: ../src/end.c:465
 #, c-format
 msgid "Report error to \"%s\"%s"
 msgstr ""
 
-#: ../src/end.c:524
+#: ../src/end.c:539
 #, c-format
 msgid "should_query_disclose_option: bad category %c"
 msgstr ""
 
-#: ../src/end.c:536
+#: ../src/end.c:551
 msgid "Latest messages:"
 msgstr ""
 
-#: ../src/end.c:575
+#: ../src/end.c:590
 #, c-format
 msgid "Game began %4.4s-%2.2s-%2.2s %2.2s:%2.2s:%2.2s"
 msgstr ""
 
-#: ../src/end.c:579
+#: ../src/end.c:594
 #, c-format
 msgid ", ended %4.4s-%2.2s-%2.2s %2.2s:%2.2s:%2.2s."
 msgstr ""
 
-#: ../src/end.c:602
+#: ../src/end.c:617
 msgid "Inventory:"
 msgstr ""
 
-#: ../src/end.c:639
+#: ../src/end.c:654
 msgid "Do you want to see what you had when you quit?"
 msgstr ""
 
-#: ../src/end.c:641
+#: ../src/end.c:656
 msgid "Do you want to see what you had when you died?"
 msgstr ""
 
-#: ../src/end.c:643
+#: ../src/end.c:658
 msgid "Do you want your possessions identified?"
 msgstr ""
 
-#: ../src/end.c:660
+#: ../src/end.c:675
 msgid "Do you want to see your attributes?"
 msgstr ""
 
-#: ../src/end.c:686
+#: ../src/end.c:701
 msgid "Do you want to see your conduct and achievements?"
 msgstr ""
 
-#: ../src/end.c:688
+#: ../src/end.c:703
 msgid "Do you want to see your conduct?"
 msgstr ""
 
-#: ../src/end.c:701
+#: ../src/end.c:716
 msgid "Do you want to see the dungeon overview?"
 msgstr ""
 
-#: ../src/end.c:736
+#: ../src/end.c:751
 msgid "You survived that attempt on your life."
 msgstr ""
 
-#: ../src/end.c:744
+#: ../src/end.c:759
 msgid "being toyed with by Fate"
 msgstr ""
 
-#: ../src/end.c:745
+#: ../src/end.c:760
 msgid "attempting to cheat Death"
 msgstr ""
 
-#: ../src/end.c:762
+#: ../src/end.c:777
 #, c-format
 msgid "%s releases you."
 msgstr ""
 
-#: ../src/end.c:1039
+#: ../src/end.c:1054
 msgid "are a very tricky wizard, it seems."
 msgstr ""
 
-#: ../src/end.c:1091 ../src/mon.c:2840
+#: ../src/end.c:1106 ../src/mon.c:2840
 msgid "But wait..."
 msgstr ""
 
-#: ../src/end.c:1094
+#: ../src/end.c:1109
 #, c-format
 msgid "medallion %s!"
 msgstr ""
 
-#: ../src/end.c:1094
+#: ../src/end.c:1109
 msgid "begins to glow"
 msgstr ""
 
-#: ../src/end.c:1094
+#: ../src/end.c:1109
 msgid "feels warm"
 msgstr ""
 
-#: ../src/end.c:1096
+#: ../src/end.c:1111
 msgid "vomit ..."
 msgstr ""
 
-#: ../src/end.c:1097
+#: ../src/end.c:1112
 msgid "much better!"
 msgstr ""
 
-#: ../src/end.c:1098 ../src/mon.c:2851
+#: ../src/end.c:1113 ../src/mon.c:2851
 msgid "medallion crumbles to dust!"
 msgstr ""
 
-#: ../src/end.c:1105
+#: ../src/end.c:1120
 msgid "Unfortunately you are still genocided..."
 msgstr ""
 
-#: ../src/end.c:1121
+#: ../src/end.c:1136
 msgid "Die?"
 msgstr ""
 
-#: ../src/end.c:1122
+#: ../src/end.c:1137
 #, c-format
 msgid "OK, so you don't %s."
 msgstr ""
 
-#: ../src/end.c:1122
+#: ../src/end.c:1137
 msgid "choke"
 msgstr ""
 
-#: ../src/end.c:1122
+#: ../src/end.c:1137
 msgid "die"
 msgstr ""
 
-#: ../src/end.c:1196
+#: ../src/end.c:1211
 #, c-format
 msgid "Do not pass Go.  Do not collect 200 %s."
 msgstr ""
 
-#: ../src/end.c:1235
+#: ../src/end.c:1250
 msgid "quit while already on Charon's boat"
 msgstr ""
 
-#: ../src/end.c:1364
+#: ../src/end.c:1379
 #, c-format
 msgid "%s as %s..."
 msgstr ""
 
-#: ../src/end.c:1366
+#: ../src/end.c:1381
 msgid "body rises from the dead"
 msgstr ""
 
-#: ../src/end.c:1367
+#: ../src/end.c:1382
 msgid "revenant persists"
 msgstr ""
 
-#: ../src/end.c:1418
+#: ../src/end.c:1433
 msgid " (with the Amulet)"
 msgstr ""
 
-#: ../src/end.c:1421
+#: ../src/end.c:1436
 msgid " (in celestial disgrace)"
 msgstr ""
 
-#: ../src/end.c:1423
+#: ../src/end.c:1438
 msgid " (with a fake Amulet)"
 msgstr ""
 
-#: ../src/end.c:1427
+#: ../src/end.c:1442
 #, c-format
 msgid "%s %s the %s..."
 msgstr ""
 
-#: ../src/end.c:1432
+#: ../src/end.c:1447
 msgid "Demigoddess"
 msgstr ""
 
-#: ../src/end.c:1432
+#: ../src/end.c:1447
 msgid "Demigod"
 msgstr ""
 
-#: ../src/end.c:1465 ../src/teleport.c:883 ../src/uhitm.c:5381
+#: ../src/end.c:1480 ../src/teleport.c:883 ../src/uhitm.c:5381
 #, c-format
 msgid " and %s"
 msgstr ""
 
-#: ../src/end.c:1477
+#: ../src/end.c:1492
 msgid " and Schroedinger's cat"
 msgstr ""
 
-#: ../src/end.c:1484
+#: ../src/end.c:1499
 #, c-format
 msgid "%s with %ld point%s,"
 msgstr ""
 
-#: ../src/end.c:1485
+#: ../src/end.c:1500
 msgid "went to your reward"
 msgstr ""
 
-#: ../src/end.c:1486
+#: ../src/end.c:1501
 msgid "escaped from the dungeon"
 msgstr ""
 
-#: ../src/end.c:1518
+#: ../src/end.c:1533
 #, c-format
 msgid "%8ld %s (worth %ld %s),"
 msgstr ""
 
-#: ../src/end.c:1523
+#: ../src/end.c:1538
 #, c-format
 msgid "%8ld worthless piece%s of colored glass,"
 msgstr ""
 
-#: ../src/end.c:1536
+#: ../src/end.c:1551
 msgid "passed away"
 msgstr ""
 
-#: ../src/end.c:1538
+#: ../src/end.c:1553
 #, c-format
 msgid "You %1$s beyond the confines of the dungeon with %2$ld point%3$s,"
 msgstr ""
 
-#: ../src/end.c:1547
+#: ../src/end.c:1562
 msgid "The Astral Plane"
-msgstr ""
-
-#: ../src/end.c:1551
-#, c-format
-msgid "You %1$s in %2$s on dungeon level %3$d with %4$ld point%5$s,"
-msgstr ""
-
-#: ../src/end.c:1555
-#, c-format
-msgid "You %1$s in %2$s with %3$ld point%4$s,"
 msgstr ""
 
 #: ../src/end.c:1566
 #, c-format
+msgid "You %1$s in %2$s on dungeon level %3$d with %4$ld point%5$s,"
+msgstr ""
+
+#: ../src/end.c:1570
+#, c-format
+msgid "You %1$s in %2$s with %3$ld point%4$s,"
+msgstr ""
+
+#: ../src/end.c:1581
+#, c-format
 msgid "and %1$ld piece%2$s of gold, after %3$ld move%4$s."
 msgstr ""
 
-#: ../src/end.c:1571
+#: ../src/end.c:1586
 #, c-format
 msgid "You were level %1$d with a maximum of %2$d hit point%3$s when you %4$s."
 msgstr ""
 
-#: ../src/end.c:1651
+#: ../src/end.c:1666
 #, c-format
 msgid "Contents of %s:"
 msgstr ""
 
-#: ../src/end.c:1676
+#: ../src/end.c:1691
 msgid "Schroedinger's cat!"
 msgstr ""
 
-#: ../src/end.c:1687 ../src/pickup.c:4184
+#: ../src/end.c:1702 ../src/pickup.c:4194
 #, c-format
 msgid "%s is empty."
 msgstr ""
 
-#: ../src/end.c:1772
+#: ../src/end.c:1787
 #, c-format
 msgid "dealloc_killer (#%d) not on list"
 msgstr ""
 
-#: ../src/end.c:1857
+#: ../src/end.c:1872
 msgid "no words in list"
 msgstr ""
 
@@ -15235,7 +15249,7 @@ msgstr ""
 msgid "to the ground"
 msgstr ""
 
-#: ../src/hack.c:1725 ../src/pickup.c:2873
+#: ../src/hack.c:1725 ../src/pickup.c:2877
 msgid "notice"
 msgstr ""
 
@@ -15435,12 +15449,12 @@ msgstr ""
 msgid "%s into that %s cloud?"
 msgstr ""
 
-#: ../src/hack.c:2569 ../src/insight.c:3766 ../src/invent.c:4268
+#: ../src/hack.c:2569 ../src/insight.c:3766 ../src/invent.c:4281
 #: ../src/mthrowu.c:27 ../src/pager.c:290
 msgid "poison gas"
 msgstr ""
 
-#: ../src/hack.c:2569 ../src/insight.c:3766 ../src/invent.c:4268
+#: ../src/hack.c:2569 ../src/insight.c:3766 ../src/invent.c:4281
 #: ../src/mondata.c:1462 ../src/pager.c:290 ../src/region.c:703
 msgid "vapor"
 msgstr ""
@@ -16746,7 +16760,7 @@ msgstr ""
 msgid "temporarily "
 msgstr ""
 
-#: ../src/insight.c:698 ../src/pickup.c:3106
+#: ../src/insight.c:698 ../src/pickup.c:3110
 msgid "now "
 msgstr ""
 
@@ -17535,7 +17549,7 @@ msgid "You also "
 msgstr ""
 
 #: ../src/insight.c:1649 ../src/insight.c:2611 ../src/insight.c:2620
-#: ../src/insight.c:2626 ../src/insight.c:2637 ../src/pickup.c:2871
+#: ../src/insight.c:2626 ../src/insight.c:2637 ../src/pickup.c:2875
 #: ../src/trap.c:6977
 msgid "have"
 msgstr ""
@@ -18972,7 +18986,7 @@ msgstr ""
 msgid "Status of %s (%s):  Level %d  HP %d(%d)  AC %d%s."
 msgstr ""
 
-#: ../src/invent.c:68 ../src/invent.c:3344
+#: ../src/invent.c:68 ../src/invent.c:3357
 msgid "Miscellaneous"
 msgstr ""
 
@@ -19155,11 +19169,11 @@ msgstr ""
 msgid "your %s %s%s"
 msgstr ""
 
-#: ../src/invent.c:1744 ../src/invent.c:3403 ../src/uhitm.c:544
+#: ../src/invent.c:1744 ../src/invent.c:3416 ../src/uhitm.c:544
 msgid "gloved"
 msgstr ""
 
-#: ../src/invent.c:1744 ../src/invent.c:3403 ../src/uhitm.c:544
+#: ../src/invent.c:1744 ../src/invent.c:3416 ../src/uhitm.c:544
 msgid "bare"
 msgstr ""
 
@@ -19176,727 +19190,737 @@ msgstr ""
 msgid " (nothing readied)"
 msgstr ""
 
-#: ../src/invent.c:1897
+#: ../src/invent.c:1898
 msgid "getobj: inventory overflow"
 msgstr ""
 
-#: ../src/invent.c:1926
+#: ../src/invent.c:1927
 msgid "bad return from getobj callback"
 msgstr ""
 
-#: ../src/invent.c:1942
+#: ../src/invent.c:1943
 #, c-format
 msgid "don't have anything %sto %s."
 msgstr ""
 
-#: ../src/invent.c:1942 ../src/pickup.c:2385 ../src/pickup.c:2392
+#: ../src/invent.c:1943 ../src/pickup.c:2389 ../src/pickup.c:2396
 msgid "else "
 msgstr ""
 
-#: ../src/invent.c:1948
+#: ../src/invent.c:1954
+#, c-format
+msgid "? [%s or ?*]"
+msgstr ""
+
+#: ../src/invent.c:1956
 msgid "What do you want to stash in "
 msgstr ""
 
-#: ../src/invent.c:1957
+#: ../src/invent.c:1966
 msgid "What do you want to tip?"
 msgstr ""
 
-#: ../src/invent.c:1959 ../src/invent.c:2018
+#: ../src/invent.c:1968 ../src/invent.c:2029
 #, c-format
 msgid "What do you want to %s?"
 msgstr ""
 
-#: ../src/invent.c:1981
+#: ../src/invent.c:1985
+#, c-format
+msgid " [%s or ?*]"
+msgstr ""
+
+#: ../src/invent.c:1992
 msgid "No count allowed with this command."
 msgstr ""
 
-#: ../src/invent.c:2056
+#: ../src/invent.c:2067
 #, c-format
 msgid "cannot %s gold."
 msgstr ""
 
-#: ../src/invent.c:2067
+#: ../src/invent.c:2078
 msgid "LRS would be very interested to know you have that much."
 msgstr ""
 
-#: ../src/invent.c:2073
+#: ../src/invent.c:2084
 msgid "can only throw one at a time"
 msgstr ""
 
-#: ../src/invent.c:2085
+#: ../src/invent.c:2096
 #, c-format
 msgid "only have %ld%s%s."
 msgstr ""
 
-#: ../src/invent.c:2103
+#: ../src/invent.c:2114
 msgid "don't have that object."
 msgstr ""
 
-#: ../src/invent.c:2108
+#: ../src/invent.c:2119
 #, c-format
 msgid "don't have that many!  You have only %ld."
 msgstr ""
 
-#: ../src/invent.c:2163
+#: ../src/invent.c:2174
 #, c-format
 msgid "Use the '%s' command to %s %s%s."
 msgstr ""
 
-#: ../src/invent.c:2172
+#: ../src/invent.c:2183
 msgid "Amulet doesn't like being called names."
 msgstr ""
 
-#: ../src/invent.c:2260
+#: ../src/invent.c:2271
 #, c-format
 msgid "have nothing to %s."
 msgstr ""
 
-#: ../src/invent.c:2305 ../src/pickup.c:212
+#: ../src/invent.c:2316 ../src/pickup.c:216
 #, c-format
 msgid "What kinds of thing do you want to %s? [%s]"
 msgstr ""
 
-#: ../src/invent.c:2351
+#: ../src/invent.c:2362
 msgid "Not applicable."
 msgstr ""
 
-#: ../src/invent.c:2358
+#: ../src/invent.c:2369
 msgid "are not wielding anything."
 msgstr ""
 
-#: ../src/invent.c:2361
+#: ../src/invent.c:2372
 msgid "are not wearing rings."
 msgstr ""
 
-#: ../src/invent.c:2364 ../src/invent.c:4817
+#: ../src/invent.c:2375 ../src/invent.c:4830
 msgid "are not wearing an amulet."
 msgstr ""
 
-#: ../src/invent.c:2367
+#: ../src/invent.c:2378
 msgid "are not wearing a blindfold."
 msgstr ""
 
-#: ../src/invent.c:2385
+#: ../src/invent.c:2396
 #, c-format
 msgid "don't have any %c's."
 msgstr ""
 
-#: ../src/invent.c:2575 ../src/invent.c:2725
+#: ../src/invent.c:2586 ../src/invent.c:2736
 msgid "That was all."
 msgstr ""
 
-#: ../src/invent.c:2577
+#: ../src/invent.c:2588
 msgid "No applicable objects."
 msgstr ""
 
-#: ../src/invent.c:2612
+#: ../src/invent.c:2623
 msgid "start the game with this character"
 msgstr ""
 
-#: ../src/invent.c:2615
+#: ../src/invent.c:2626
 msgid "reroll another character"
 msgstr ""
 
-#: ../src/invent.c:2642 ../src/invent.c:2650
+#: ../src/invent.c:2653 ../src/invent.c:2661
 msgid "Reroll this character?"
 msgstr ""
 
-#: ../src/invent.c:2707
+#: ../src/invent.c:2718
 #, c-format
 msgid "What would you like to identify %s?"
 msgstr ""
 
-#: ../src/invent.c:2708 ../src/spell.c:206
+#: ../src/invent.c:2719 ../src/spell.c:206
 msgid "first"
 msgstr ""
 
-#: ../src/invent.c:2708 ../src/spell.c:206
+#: ../src/invent.c:2719 ../src/spell.c:206
 msgid "next"
 msgstr ""
 
-#: ../src/invent.c:2731
+#: ../src/invent.c:2742
 msgid "Choose an item; use ESC to decline."
 msgstr ""
 
-#: ../src/invent.c:2804
+#: ../src/invent.c:2817
 #, c-format
 msgid "have already identified %s of your possessions."
 msgstr ""
 
-#: ../src/invent.c:2805 ../src/options.c:3392 ../src/options.c:9369
+#: ../src/invent.c:2818 ../src/options.c:3392 ../src/options.c:9369
 msgid "all"
 msgstr ""
 
-#: ../src/invent.c:2805
+#: ../src/invent.c:2818
 msgid "the rest"
 msgstr ""
 
-#: ../src/invent.c:2921
+#: ../src/invent.c:2934
 #, c-format
 msgid "Persistent inventory display is not supported by '%s'."
 msgstr ""
 
-#: ../src/invent.c:2926
+#: ../src/invent.c:2939
 msgid "Persistent inventory ('perm_invent' option) is not presently enabled."
 msgstr ""
 
-#: ../src/invent.c:2930
+#: ../src/invent.c:2943
 msgid "Persistent inventory display is empty."
 msgstr ""
 
-#: ../src/invent.c:2972
+#: ../src/invent.c:2985
 #, c-format
 msgid "%s%s%s%s"
 msgstr ""
 
-#: ../src/invent.c:3151
+#: ../src/invent.c:3164
 msgid "Not carrying anything"
 msgstr ""
 
-#: ../src/invent.c:3152
+#: ../src/invent.c:3165
 msgid "Not using any items"
 msgstr ""
 
-#: ../src/invent.c:3153
+#: ../src/invent.c:3166
 msgid "Only carrying gold"
 msgstr ""
 
-#: ../src/invent.c:3315
+#: ../src/invent.c:3328
 msgid "Debug Identify"
 msgstr ""
 
-#: ../src/invent.c:3318
+#: ../src/invent.c:3331
 #, c-format
 msgid " -- unidentified or partially identified item%s"
 msgstr ""
 
-#: ../src/invent.c:3323
+#: ../src/invent.c:3336
 msgid "(all items are permanently identified already)"
 msgstr ""
 
-#: ../src/invent.c:3327
+#: ../src/invent.c:3340
 #, c-format
 msgid "select %s to permanently identify"
 msgstr ""
 
-#: ../src/invent.c:3328
+#: ../src/invent.c:3341
 msgid "any or all of them"
 msgstr ""
 
-#: ../src/invent.c:3335
+#: ../src/invent.c:3348
 #, c-format
 msgid " (%s for all)"
 msgstr ""
 
-#: ../src/invent.c:3367
+#: ../src/invent.c:3380
 msgid "In use"
 msgstr ""
 
-#: ../src/invent.c:3368
+#: ../src/invent.c:3381
 msgid "Inventory in use"
 msgstr ""
 
-#: ../src/invent.c:3402
+#: ../src/invent.c:3415
 #, c-format
 msgid "%s %s (no weapon)"
 msgstr ""
 
-#: ../src/invent.c:3452
+#: ../src/invent.c:3465
 msgid "Special"
 msgstr ""
 
-#: ../src/invent.c:3598
+#: ../src/invent.c:3611
 msgid "Inventory letters used:"
 msgstr ""
 
-#: ../src/invent.c:3831
+#: ../src/invent.c:3844
 #, c-format
 msgid "%s contents"
 msgstr ""
 
-#: ../src/invent.c:3860
+#: ../src/invent.c:3873
 msgid "on the floor"
 msgstr ""
 
-#: ../src/invent.c:3861
+#: ../src/invent.c:3874
 msgid "under the floor"
 msgstr ""
 
-#: ../src/invent.c:3862
+#: ../src/invent.c:3875
 msgid "on or under the floor"
 msgstr ""
 
-#: ../src/invent.c:3865
+#: ../src/invent.c:3878
 #, c-format
 msgid "aren't carrying any unpaid items but there %s %d %s."
 msgstr ""
 
-#: ../src/invent.c:3869
+#: ../src/invent.c:3882
 #, c-format
 msgid "(There %s %d more unpaid object%s %s.)"
 msgstr ""
 
-#: ../src/invent.c:3920
+#: ../src/invent.c:3933
 msgid "What type of object do you want an inventory of?"
 msgstr ""
 
-#: ../src/invent.c:3935
+#: ../src/invent.c:3948
 msgid "aren't carrying anything."
 msgstr ""
 
-#: ../src/invent.c:4037
+#: ../src/invent.c:4050
 #, c-format
 msgid "No used-up objects%s."
 msgstr ""
 
-#: ../src/invent.c:4038
+#: ../src/invent.c:4051
 msgid " on your shopping bill"
 msgstr ""
 
-#: ../src/invent.c:4045
+#: ../src/invent.c:4058
 msgid "are not carrying any unpaid objects."
 msgstr ""
 
-#: ../src/invent.c:4092
+#: ../src/invent.c:4105
 #, c-format
 msgid "have no %sobjects%s."
 msgstr ""
 
-#: ../src/invent.c:4100
+#: ../src/invent.c:4113
 #, c-format
 msgid "Items %s"
 msgstr ""
 
-#: ../src/invent.c:4166
+#: ../src/invent.c:4179
 #, c-format
 msgid "%saltar to %s (%s)"
 msgstr ""
 
-#: ../src/invent.c:4167 ../src/pager.c:767
+#: ../src/invent.c:4180 ../src/pager.c:767
 msgid "high "
 msgstr ""
 
-#: ../src/invent.c:4237
+#: ../src/invent.c:4250
 #, c-format
 msgid "Contents of %s"
 msgstr ""
 
-#: ../src/invent.c:4240
+#: ../src/invent.c:4253
 #, c-format
 msgid "%s to %s what is lying in %s."
 msgstr ""
 
-#: ../src/invent.c:4241 ../src/write.c:222
+#: ../src/invent.c:4254 ../src/write.c:222
 msgid "try"
 msgstr ""
 
-#: ../src/invent.c:4241
+#: ../src/invent.c:4254
 msgid "look around"
 msgstr ""
 
-#: ../src/invent.c:4253
+#: ../src/invent.c:4266
 msgid "You feel"
 msgstr ""
 
-#: ../src/invent.c:4257 ../src/invent.c:4358
+#: ../src/invent.c:4270 ../src/invent.c:4371
 #, c-format
 msgid "%s no objects here."
 msgstr ""
 
-#: ../src/invent.c:4267
+#: ../src/invent.c:4280
 #, c-format
 msgid "a %s cloud"
 msgstr ""
 
-#: ../src/invent.c:4273
+#: ../src/invent.c:4286
 #, c-format
 msgid "is %s%s%s here."
 msgstr ""
 
-#: ../src/invent.c:4290
+#: ../src/invent.c:4303
 msgid "try to feel what is here."
 msgstr ""
 
-#: ../src/invent.c:4298
+#: ../src/invent.c:4311
 msgid "try to feel what is on it."
 msgstr ""
 
-#: ../src/invent.c:4303
+#: ../src/invent.c:4316
 msgid "lying beneath you"
 msgstr ""
 
-#: ../src/invent.c:4304
+#: ../src/invent.c:4317
 msgid "lying here on the "
 msgstr ""
 
-#: ../src/invent.c:4307
+#: ../src/invent.c:4320
 #, c-format
 msgid "try to feel what is %s%s."
 msgstr ""
 
-#: ../src/invent.c:4307
+#: ../src/invent.c:4320
 msgid "floating here"
 msgstr ""
 
-#: ../src/invent.c:4315
+#: ../src/invent.c:4328
 msgid "But you can't reach it!"
 msgstr ""
 
-#: ../src/invent.c:4339 ../src/obj_descr_i18n.c:489
+#: ../src/invent.c:4352 ../src/obj_descr_i18n.c:489
 #, c-format
 msgid "There %s %s here."
 msgstr ""
 
-#: ../src/invent.c:4368
+#: ../src/invent.c:4381
 #, c-format
 msgid "is %s object here."
 msgstr ""
 
-#: ../src/invent.c:4370
+#: ../src/invent.c:4383
 #, c-format
 msgid "are %s%s objects here."
 msgstr ""
 
-#: ../src/invent.c:4372
+#: ../src/invent.c:4385
 msgid "a few"
 msgstr ""
 
-#: ../src/invent.c:4378
+#: ../src/invent.c:4391
 #, c-format
 msgctxt "cockatrice"
 msgid "%s %s%s."
 msgstr ""
 
-#: ../src/invent.c:4379
+#: ../src/invent.c:4392
 msgid "Including"
 msgstr ""
 
-#: ../src/invent.c:4380
+#: ../src/invent.c:4393
 msgid "They're"
 msgstr ""
 
-#: ../src/invent.c:4381
+#: ../src/invent.c:4394
 msgid "It's"
 msgstr ""
 
-#: ../src/invent.c:4384
+#: ../src/invent.c:4397
 msgid ", unfortunately"
 msgstr ""
 
-#: ../src/invent.c:4393
+#: ../src/invent.c:4406
 #, c-format
 msgid "%s here %s."
 msgstr ""
 
-#: ../src/invent.c:4407 ../src/obj_descr_i18n.c:493
+#: ../src/invent.c:4420 ../src/obj_descr_i18n.c:493
 msgid "Other things that you feel here:"
 msgstr ""
 
-#: ../src/invent.c:4408 ../src/obj_descr_i18n.c:491
+#: ../src/invent.c:4421 ../src/obj_descr_i18n.c:491
 msgid "Other things that are here:"
 msgstr ""
 
-#: ../src/invent.c:4409 ../src/obj_descr_i18n.c:492
+#: ../src/invent.c:4422 ../src/obj_descr_i18n.c:492
 msgid "Things that you feel here:"
 msgstr ""
 
-#: ../src/invent.c:4410 ../src/obj_descr_i18n.c:490
+#: ../src/invent.c:4423 ../src/obj_descr_i18n.c:490
 msgid "Things that are here:"
 msgstr ""
 
-#: ../src/invent.c:4469
+#: ../src/invent.c:4482
 #, c-format
 msgid "touched %s with your bare %s."
 msgstr ""
 
-#: ../src/invent.c:4472
+#: ../src/invent.c:4485
 #, c-format
 msgid "Touching %s is a fatal mistake..."
 msgstr ""
 
-#: ../src/invent.c:4474
+#: ../src/invent.c:4487
 #, c-format
 msgid "touching %s bare-handed"
 msgstr ""
 
-#: ../src/invent.c:4652
+#: ../src/invent.c:4665
 msgid "Your wallet is empty"
-msgstr ""
-
-#: ../src/invent.c:4654
-#, c-format
-msgid "Your wallet contains %ld %s"
-msgstr ""
-
-#: ../src/invent.c:4659
-#, c-format
-msgid ", %s you have %ld %s stashed away in your pack"
-msgstr ""
-
-#: ../src/invent.c:4660
-msgid "and"
-msgstr ""
-
-#: ../src/invent.c:4660
-msgid "but"
 msgstr ""
 
 #: ../src/invent.c:4667
 #, c-format
+msgid "Your wallet contains %ld %s"
+msgstr ""
+
+#: ../src/invent.c:4672
+#, c-format
+msgid ", %s you have %ld %s stashed away in your pack"
+msgstr ""
+
+#: ../src/invent.c:4673
+msgid "and"
+msgstr ""
+
+#: ../src/invent.c:4673
+msgid "but"
+msgstr ""
+
+#: ../src/invent.c:4680
+#, c-format
 msgid "are carrying a total of %ld %s."
 msgstr ""
 
-#: ../src/invent.c:4669
+#: ../src/invent.c:4682
 msgid "have no money."
 msgstr ""
 
-#: ../src/invent.c:4716
+#: ../src/invent.c:4729
 msgid "are not wearing any armor."
 msgstr ""
 
-#: ../src/invent.c:4729
+#: ../src/invent.c:4742
 #, c-format
 msgid "are not wearing armor but have %s embedded in your skin."
 msgstr ""
 
-#: ../src/invent.c:4780
+#: ../src/invent.c:4793
 msgid "are not wearing any rings."
 msgstr ""
 
-#: ../src/invent.c:4807
+#: ../src/invent.c:4820
 msgid "Ring"
 msgstr ""
 
-#: ../src/invent.c:4807 ../src/invent.c:4925 ../src/obj_descr_i18n.c:1317
+#: ../src/invent.c:4820 ../src/invent.c:4938 ../src/obj_descr_i18n.c:1317
 msgid "Rings"
 msgstr ""
 
-#: ../src/invent.c:4866
+#: ../src/invent.c:4879
 msgid "are not using any tools."
 msgstr ""
 
-#: ../src/invent.c:4888
+#: ../src/invent.c:4901
 msgid "are not wearing or wielding anything."
 msgstr ""
 
-#: ../src/invent.c:4925
+#: ../src/invent.c:4938
 msgid "Illegal objects"
 msgstr ""
 
-#: ../src/invent.c:4925 ../src/obj_descr_i18n.c:1313
+#: ../src/invent.c:4938 ../src/obj_descr_i18n.c:1313
 msgid "Weapons"
 msgstr ""
 
-#: ../src/invent.c:4925 ../src/obj_descr_i18n.c:1314 ../win/X11/winstat.c:1441
+#: ../src/invent.c:4938 ../src/obj_descr_i18n.c:1314 ../win/X11/winstat.c:1441
 msgid "Armor"
 msgstr ""
 
-#: ../src/invent.c:4926 ../src/obj_descr_i18n.c:1318
+#: ../src/invent.c:4939 ../src/obj_descr_i18n.c:1318
 msgid "Amulets"
 msgstr ""
 
-#: ../src/invent.c:4926 ../src/obj_descr_i18n.c:1316
+#: ../src/invent.c:4939 ../src/obj_descr_i18n.c:1316
 msgid "Tools"
 msgstr ""
 
-#: ../src/invent.c:4927 ../src/obj_descr_i18n.c:1315
+#: ../src/invent.c:4940 ../src/obj_descr_i18n.c:1315
 msgid "Comestibles"
 msgstr ""
 
-#: ../src/invent.c:4927 ../src/obj_descr_i18n.c:1322
+#: ../src/invent.c:4940 ../src/obj_descr_i18n.c:1322
 msgid "Potions"
 msgstr ""
 
-#: ../src/invent.c:4927 ../src/obj_descr_i18n.c:1320
+#: ../src/invent.c:4940 ../src/obj_descr_i18n.c:1320
 msgid "Scrolls"
 msgstr ""
 
-#: ../src/invent.c:4927 ../src/obj_descr_i18n.c:1321
+#: ../src/invent.c:4940 ../src/obj_descr_i18n.c:1321
 msgid "Spellbooks"
 msgstr ""
 
-#: ../src/invent.c:4928 ../src/obj_descr_i18n.c:1319
+#: ../src/invent.c:4941 ../src/obj_descr_i18n.c:1319
 msgid "Wands"
 msgstr ""
 
-#: ../src/invent.c:4928 ../src/obj_descr_i18n.c:1324
+#: ../src/invent.c:4941 ../src/obj_descr_i18n.c:1324
 msgid "Coins"
 msgstr ""
 
-#: ../src/invent.c:4929
+#: ../src/invent.c:4942
 msgid "Gems/Stones"
 msgstr ""
 
-#: ../src/invent.c:4929
+#: ../src/invent.c:4942
 msgid "Boulders/Statues"
 msgstr ""
 
-#: ../src/invent.c:4929
+#: ../src/invent.c:4942
 msgid "Iron balls"
 msgstr ""
 
-#: ../src/invent.c:4930
+#: ../src/invent.c:4943
 msgid "Chains"
 msgstr ""
 
-#: ../src/invent.c:4930
+#: ../src/invent.c:4943
 msgid "Venoms"
 msgstr ""
 
-#: ../src/invent.c:4933
+#: ../src/invent.c:4946
 msgid "Bagged/Boxed items"
 msgstr ""
 
-#: ../src/invent.c:4963
+#: ../src/invent.c:4976
 msgid "Unpaid "
 msgstr ""
 
-#: ../src/invent.c:5041
+#: ../src/invent.c:5054
 #, c-format
 msgid "%s: %s%s%s"
 msgstr ""
 
-#: ../src/invent.c:5127
+#: ../src/invent.c:5140
 #, c-format
 msgid "aren't carrying anything %s."
 msgstr ""
 
-#: ../src/invent.c:5128
+#: ../src/invent.c:5141
 msgid "to adjust"
 msgstr ""
 
-#: ../src/invent.c:5128
+#: ../src/invent.c:5141
 msgid "adjustable"
 msgstr ""
 
-#: ../src/invent.c:5161
+#: ../src/invent.c:5174
 msgid "Split off how many?"
 msgstr ""
 
-#: ../src/invent.c:5188
+#: ../src/invent.c:5201
 msgid "Amount to split from current stack must be"
 msgstr ""
 
-#: ../src/invent.c:5191
+#: ../src/invent.c:5204
 #, c-format
 msgid "%s at least 1."
 msgstr ""
 
-#: ../src/invent.c:5193
+#: ../src/invent.c:5206
 #, c-format
 msgid "%s less than %ld."
 msgstr ""
 
-#: ../src/invent.c:5276
+#: ../src/invent.c:5289
 msgid "Adjust letter"
 msgstr ""
 
-#: ../src/invent.c:5278
+#: ../src/invent.c:5291
 #, c-format
 msgid "Split %ld"
 msgstr ""
 
-#: ../src/invent.c:5279
+#: ../src/invent.c:5292
 #, c-format
 msgid " to what [%s]%s?"
 msgstr ""
 
-#: ../src/invent.c:5280
+#: ../src/invent.c:5293
 msgid " (? see used letters)"
 msgstr ""
 
-#: ../src/invent.c:5302
+#: ../src/invent.c:5315
 #, c-format
 msgid "Only gold coins may be moved into the '%c' slot."
 msgstr ""
 
-#: ../src/invent.c:5314
+#: ../src/invent.c:5327
 msgid "Select an inventory slot letter."
 msgstr ""
 
-#: ../src/invent.c:5319
+#: ../src/invent.c:5332
 msgid "Collecting:"
 msgstr ""
 
-#: ../src/invent.c:5320
+#: ../src/invent.c:5333
 msgid "Moving:"
 msgstr ""
 
-#: ../src/invent.c:5321
+#: ../src/invent.c:5334
 msgid "Splitting:"
 msgstr ""
 
-#: ../src/invent.c:5354
+#: ../src/invent.c:5367
 msgid "Merging:"
 msgstr ""
 
-#: ../src/invent.c:5364
+#: ../src/invent.c:5377
 msgid "Swapping:"
 msgstr ""
 
-#: ../src/invent.c:5381
+#: ../src/invent.c:5394
 msgid "Splitting and merging:"
 msgstr ""
 
-#: ../src/invent.c:5387
+#: ../src/invent.c:5400
 msgid "pack is too full."
 msgstr ""
 
-#: ../src/invent.c:5494
+#: ../src/invent.c:5507
 #, c-format
 msgid "%s %s:"
 msgstr ""
 
-#: ../src/invent.c:5495
+#: ../src/invent.c:5508
 msgid "possessions"
 msgstr ""
 
-#: ../src/invent.c:5495
+#: ../src/invent.c:5508
 msgid "armament"
 msgstr ""
 
-#: ../src/invent.c:5545 ../src/invent.c:5581 ../src/obj_descr_i18n.c:522
+#: ../src/invent.c:5558 ../src/invent.c:5594 ../src/obj_descr_i18n.c:522
 #: ../src/objnam.c:1488 ../src/objnam.c:4116
 msgid "trapped "
 msgstr ""
 
-#: ../src/invent.c:5607
+#: ../src/invent.c:5620
 msgid "Contents of "
 msgstr ""
 
-#: ../src/invent.c:5663
+#: ../src/invent.c:5676
 #, c-format
 msgid "%s %s under the %s here."
 msgstr ""
 
-#: ../src/invent.c:5669
+#: ../src/invent.c:5682
 msgid "under them"
 msgstr ""
 
-#: ../src/invent.c:5669
+#: ../src/invent.c:5682
 msgid "beneath it"
 msgstr ""
 
-#: ../src/invent.c:5671 ../src/obj_descr_i18n.c:494
+#: ../src/invent.c:5684 ../src/obj_descr_i18n.c:494
 #, c-format
 msgid "Things that are under the %s here:"
 msgstr ""
 
-#: ../src/invent.c:5677
+#: ../src/invent.c:5690
 msgid "beneath them"
 msgstr ""
 
-#: ../src/invent.c:5693 ../src/obj_descr_i18n.c:495
+#: ../src/invent.c:5706 ../src/obj_descr_i18n.c:495
 #, c-format
 msgid "Things that are buried %s:"
 msgstr ""
 
-#: ../src/invent.c:5785
+#: ../src/invent.c:5798
 #, c-format
 msgid "%s could not be enabled."
 msgstr ""
 
-#: ../src/invent.c:5786
+#: ../src/invent.c:5799
 #, c-format
 msgid "%s needs a terminal that is at least %dx%d, yours is %dx%d."
 msgstr ""
@@ -20031,7 +20055,7 @@ msgstr ""
 msgid "<none>"
 msgstr ""
 
-#: ../src/lock.c:10 ../src/lock.c:12 ../src/pickup.c:3706 ../src/trap.c:6049
+#: ../src/lock.c:10 ../src/lock.c:12 ../src/pickup.c:3716 ../src/trap.c:6049
 msgid "There is "
 msgstr ""
 
@@ -23121,7 +23145,7 @@ msgstr ""
 msgid "%s %s out."
 msgstr ""
 
-#: ../src/mkobj.c:2915 ../src/pickup.c:3758
+#: ../src/mkobj.c:2915 ../src/pickup.c:3768
 msgid "spill"
 msgstr ""
 
@@ -23140,7 +23164,7 @@ msgstr ""
 msgid "Oops!  %s to the floor!"
 msgstr ""
 
-#: ../src/mkobj.c:2956 ../src/pickup.c:3916
+#: ../src/mkobj.c:2956 ../src/pickup.c:3926
 #, c-format
 msgid "%s %s to the %s."
 msgstr ""
@@ -24587,7 +24611,7 @@ msgstr ""
 msgid "kitten"
 msgstr ""
 
-#: ../src/monster_i18n.c:54 ../src/obj_descr_i18n.c:986 ../src/pickup.c:2939
+#: ../src/monster_i18n.c:54 ../src/obj_descr_i18n.c:986 ../src/pickup.c:2943
 msgid "housecat"
 msgstr ""
 
@@ -29331,11 +29355,11 @@ msgstr ""
 msgid "split"
 msgstr ""
 
-#: ../src/obj_descr_i18n.c:440 ../src/pickup.c:2631 ../src/pickup.c:3224
+#: ../src/obj_descr_i18n.c:440 ../src/pickup.c:2635 ../src/pickup.c:3228
 msgid "stash"
 msgstr ""
 
-#: ../src/obj_descr_i18n.c:441 ../src/pickup.c:2097
+#: ../src/obj_descr_i18n.c:441 ../src/pickup.c:2101
 msgid "tip"
 msgstr ""
 
@@ -31345,7 +31369,7 @@ msgstr ""
 msgid "none"
 msgstr ""
 
-#: ../src/options.c:221 ../src/pickup.c:2097
+#: ../src/options.c:221 ../src/pickup.c:2101
 msgid "loot"
 msgstr ""
 
@@ -32773,780 +32797,794 @@ msgstr ""
 msgid "simple_look(null)"
 msgstr ""
 
-#: ../src/pickup.c:251
+#: ../src/pickup.c:213
+#, c-format
+msgid "Pick which kinds of objects? (%s) [%s]"
+msgstr ""
+
+#: ../src/pickup.c:255
 msgid "inside"
 msgstr ""
 
-#: ../src/pickup.c:253
+#: ../src/pickup.c:257
 #, c-format
 msgid "are no %c's %s."
 msgstr ""
 
-#: ../src/pickup.c:255
+#: ../src/pickup.c:259
 #, c-format
 msgid "have no %c's."
 msgstr ""
 
-#: ../src/pickup.c:307
+#: ../src/pickup.c:311
 #, c-format
 msgid "Touching %s is a fatal mistake."
 msgstr ""
 
-#: ../src/pickup.c:320
+#: ../src/pickup.c:324
 #, c-format
 msgid "At your %s, the corpse suddenly moves..."
 msgstr ""
 
-#: ../src/pickup.c:321
+#: ../src/pickup.c:325
 msgid "attempted acquisition"
 msgstr ""
 
-#: ../src/pickup.c:321 ../src/uhitm.c:5612
+#: ../src/pickup.c:325 ../src/uhitm.c:5612
 msgid "touch"
 msgstr ""
 
-#: ../src/pickup.c:415
+#: ../src/pickup.c:419
 #, c-format
 msgid "There is %s here."
 msgstr ""
 
-#: ../src/pickup.c:747
+#: ../src/pickup.c:751
 msgid "are physically incapable of picking anything up."
 msgstr ""
 
-#: ../src/pickup.c:783
+#: ../src/pickup.c:787
 #, c-format
 msgid "Pick %d of what?"
 msgstr ""
 
-#: ../src/pickup.c:791 ../src/pickup.c:852
+#: ../src/pickup.c:795 ../src/pickup.c:856
 msgid "Pick up what?"
 msgstr ""
 
-#: ../src/pickup.c:843
+#: ../src/pickup.c:847
 #, c-format
 msgid "are %s objects here."
 msgstr ""
 
-#: ../src/pickup.c:873
+#: ../src/pickup.c:849
+msgctxt "query_classes"
+msgid "pick up"
+msgstr ""
+
+#: ../src/pickup.c:877
 msgid "Pick up "
 msgstr ""
 
-#: ../src/pickup.c:1185
+#: ../src/pickup.c:1189
 #, c-format
 msgid "%s Creatures"
 msgstr ""
 
-#: ../src/pickup.c:1186
+#: ../src/pickup.c:1190
 msgid "Swallowed"
 msgstr ""
 
-#: ../src/pickup.c:1186
+#: ../src/pickup.c:1190
 msgid "Engulfed"
 msgstr ""
 
-#: ../src/pickup.c:1216
+#: ../src/pickup.c:1220
 msgid "pick yourself up!"
 msgstr ""
 
-#: ../src/pickup.c:1220 ../src/pickup.c:1878
+#: ../src/pickup.c:1224 ../src/pickup.c:1882
 #, c-format
 msgid "pick %s up."
 msgstr ""
 
-#: ../src/pickup.c:1363 ../src/pickup.c:1495
+#: ../src/pickup.c:1367 ../src/pickup.c:1499
 msgid "Auto-select every item being worn or wielded"
 msgstr ""
 
-#: ../src/pickup.c:1364 ../src/pickup.c:1498
+#: ../src/pickup.c:1368 ../src/pickup.c:1502
 msgid "Auto-select every relevant item"
 msgstr ""
 
-#: ../src/pickup.c:1370
+#: ../src/pickup.c:1374
 msgid "    (ignored unless some other choices are also picked)"
 msgstr ""
 
-#: ../src/pickup.c:1374
+#: ../src/pickup.c:1378
 msgid "    (if no other choices are picked, 'a' is implied)"
 msgstr ""
 
-#: ../src/pickup.c:1385
+#: ../src/pickup.c:1389
 msgid "All worn and wielded types"
 msgstr ""
 
-#: ../src/pickup.c:1385
+#: ../src/pickup.c:1389
 msgid "All types"
 msgstr ""
 
-#: ../src/pickup.c:1415
+#: ../src/pickup.c:1419
 msgid "query_category: too many categories"
 msgstr ""
 
-#: ../src/pickup.c:1433
+#: ../src/pickup.c:1437
 msgid "Unpaid items"
 msgstr ""
 
-#: ../src/pickup.c:1441
+#: ../src/pickup.c:1445
 msgid "Unpaid items already used up"
 msgstr ""
 
-#: ../src/pickup.c:1452
+#: ../src/pickup.c:1456
 msgid "Items known to be Blessed"
 msgstr ""
 
-#: ../src/pickup.c:1459
+#: ../src/pickup.c:1463
 msgid "Items known to be Cursed"
 msgstr ""
 
-#: ../src/pickup.c:1466
+#: ../src/pickup.c:1470
 msgid "Items known to be Uncursed"
 msgstr ""
 
-#: ../src/pickup.c:1473
+#: ../src/pickup.c:1477
 msgid "Items of unknown Bless/Curse status"
 msgstr ""
 
-#: ../src/pickup.c:1480
+#: ../src/pickup.c:1484
 #, c-format
 msgid "Just picked up: %s"
 msgstr ""
 
-#: ../src/pickup.c:1483
+#: ../src/pickup.c:1487
 msgid "Items you just picked up"
 msgstr ""
 
-#: ../src/pickup.c:1519
+#: ../src/pickup.c:1523
 msgid "Really autoselect All?"
 msgstr ""
 
-#: ../src/pickup.c:1555
+#: ../src/pickup.c:1559
 msgid "No relevant items selected."
 msgstr ""
 
-#: ../src/pickup.c:1612
+#: ../src/pickup.c:1616
 msgid "delta_cwt: obj not inside container?"
 msgstr ""
 
-#: ../src/pickup.c:1719 ../src/topten.c:1063
+#: ../src/pickup.c:1723 ../src/topten.c:1063
 #, c-format
 msgid "in %s"
 msgstr ""
 
-#: ../src/pickup.c:1720
+#: ../src/pickup.c:1724
 msgid "carry"
 msgstr ""
 
-#: ../src/pickup.c:1722
+#: ../src/pickup.c:1726
 msgid "lying here"
 msgstr ""
 
-#: ../src/pickup.c:1723
+#: ../src/pickup.c:1727
 msgid "acquire"
 msgstr ""
 
-#: ../src/pickup.c:1723
+#: ../src/pickup.c:1727
 msgid "lift"
 msgstr ""
 
-#: ../src/pickup.c:1733
+#: ../src/pickup.c:1737
 #, c-format
 msgid "can only %s %s of the %s %s."
 msgstr ""
 
-#: ../src/pickup.c:1734 ../src/region.c:469 ../src/uhitm.c:1209
+#: ../src/pickup.c:1738 ../src/region.c:469 ../src/uhitm.c:1209
 #: ../src/uhitm.c:1228
 msgid "some"
 msgstr ""
 
-#: ../src/pickup.c:1742
+#: ../src/pickup.c:1746
 msgid "you cannot "
 msgstr ""
 
-#: ../src/pickup.c:1744
+#: ../src/pickup.c:1748
 msgid " any more"
 msgstr ""
 
-#: ../src/pickup.c:1746
+#: ../src/pickup.c:1750
 msgid "it "
 msgstr ""
 
-#: ../src/pickup.c:1746
+#: ../src/pickup.c:1750
 msgid "even one "
 msgstr ""
 
-#: ../src/pickup.c:1747
+#: ../src/pickup.c:1751
 msgid "is too heavy for you to "
 msgstr ""
 
-#: ../src/pickup.c:1750
+#: ../src/pickup.c:1754
 #, c-format
 msgid "%s %s %s, but %s%s%s%s."
 msgstr ""
 
-#: ../src/pickup.c:1768
+#: ../src/pickup.c:1772
 #, c-format
 msgid "cannot get your %s around this %s."
 msgstr ""
 
-#: ../src/pickup.c:1785
+#: ../src/pickup.c:1789
 #, c-format
 msgid "are carrying too much stuff to pick up %s %s."
 msgstr ""
 
-#: ../src/pickup.c:1803
+#: ../src/pickup.c:1807
 #, c-format
 msgid "knapsack cannot accommodate any more items%s."
 msgstr ""
 
-#: ../src/pickup.c:1806
+#: ../src/pickup.c:1810
 msgid " (except gold)"
 msgstr ""
 
-#: ../src/pickup.c:1827
+#: ../src/pickup.c:1831
 msgid "lifting"
 msgstr ""
 
-#: ../src/pickup.c:1865
+#: ../src/pickup.c:1869
 #, c-format
 msgid "pickup_object: count %ld > quan %ld?"
 msgstr ""
 
-#: ../src/pickup.c:1908
+#: ../src/pickup.c:1912
 #, c-format
 msgid "scroll%s %s to dust as you %s %s up."
 msgstr ""
 
-#: ../src/pickup.c:1909
+#: ../src/pickup.c:1913
 msgid "raise"
 msgstr ""
 
-#: ../src/pickup.c:1909
+#: ../src/pickup.c:1913
 msgid "pick"
 msgstr ""
 
-#: ../src/pickup.c:2039
+#: ../src/pickup.c:2043
 msgid "movements are slowed slightly because of your load."
 msgstr ""
 
-#: ../src/pickup.c:2042
+#: ../src/pickup.c:2046
 msgid "rebalance your load.  Movement is difficult."
 msgstr ""
 
-#: ../src/pickup.c:2045
+#: ../src/pickup.c:2049
 #, c-format
 msgid "%s under your heavy load.  Movement is very hard."
 msgstr ""
 
-#: ../src/pickup.c:2048
+#: ../src/pickup.c:2052
 #, c-format
 msgid "%s move a handspan with this load!"
 msgstr ""
 
-#: ../src/pickup.c:2049
+#: ../src/pickup.c:2053
 msgid "can barely"
 msgstr ""
 
-#: ../src/pickup.c:2049
+#: ../src/pickup.c:2053
 msgid "can't even"
 msgstr ""
 
-#: ../src/pickup.c:2056
+#: ../src/pickup.c:2060
 msgid "movements are now unencumbered."
 msgstr ""
 
-#: ../src/pickup.c:2059
+#: ../src/pickup.c:2063
 msgid "movements are only slowed slightly by your load."
 msgstr ""
 
-#: ../src/pickup.c:2062
+#: ../src/pickup.c:2066
 msgid "rebalance your load.  Movement is still difficult."
 msgstr ""
 
-#: ../src/pickup.c:2065
+#: ../src/pickup.c:2069
 #, c-format
 msgid "%s under your load.  Movement is still very hard."
 msgstr ""
 
-#: ../src/pickup.c:2109
+#: ../src/pickup.c:2113
 #, c-format
 msgid "cannot %s things that are deep in the %s."
 msgstr ""
 
-#: ../src/pickup.c:2113
+#: ../src/pickup.c:2117
 #, c-format
 msgid "Without limbs, you cannot %s anything."
 msgstr ""
 
-#: ../src/pickup.c:2116
+#: ../src/pickup.c:2120
 #, c-format
 msgid "Without a free %s, you cannot loot anything."
 msgstr ""
 
-#: ../src/pickup.c:2154 ../src/pickup.c:3058
+#: ../src/pickup.c:2158 ../src/pickup.c:3062
 #, c-format
 msgid "%s locked."
 msgstr ""
 
-#: ../src/pickup.c:2155
+#: ../src/pickup.c:2159
 msgid "Hmmm, it turns out to be"
 msgstr ""
 
-#: ../src/pickup.c:2159 ../src/pickup.c:4114
+#: ../src/pickup.c:2163 ../src/pickup.c:4124
 #, c-format
 msgid "%s is locked."
 msgstr ""
 
-#: ../src/pickup.c:2161
+#: ../src/pickup.c:2165
 #, c-format
 msgid "Hmmm, %s turns out to be locked."
 msgstr ""
 
-#: ../src/pickup.c:2205
+#: ../src/pickup.c:2209
 #, c-format
 msgid "carefully open %s..."
 msgstr ""
 
-#: ../src/pickup.c:2206
+#: ../src/pickup.c:2210
 msgid "It develops a huge set of teeth and bites you!"
 msgstr ""
 
-#: ../src/pickup.c:2208
+#: ../src/pickup.c:2212
 msgid "carnivorous bag"
 msgstr ""
 
-#: ../src/pickup.c:2238
+#: ../src/pickup.c:2242
 msgid "don't find anything"
 msgstr ""
 
-#: ../src/pickup.c:2259
+#: ../src/pickup.c:2263
 msgid "Being confused, you find nothing to loot."
 msgstr ""
 
-#: ../src/pickup.c:2311
+#: ../src/pickup.c:2315
 msgid "Loot which containers?"
 msgstr ""
 
-#: ../src/pickup.c:2345
+#: ../src/pickup.c:2349
 msgid "need to dig up the grave to effectively loot it..."
 msgstr ""
 
-#: ../src/pickup.c:2354
+#: ../src/pickup.c:2358
 msgid "Loot in what direction?"
 msgstr ""
 
-#: ../src/pickup.c:2355
+#: ../src/pickup.c:2359
 msgid "Invalid loot location"
 msgstr ""
 
-#: ../src/pickup.c:2361
+#: ../src/pickup.c:2365
 #, c-format
 msgid "%s to loot on the %s."
 msgstr ""
 
-#: ../src/pickup.c:2384
+#: ../src/pickup.c:2388
 #, c-format
 msgid "loot anything %sthere with %s in the way."
 msgstr ""
 
-#: ../src/pickup.c:2388
+#: ../src/pickup.c:2392
 msgid "have to be at a container to loot it."
 msgstr ""
 
-#: ../src/pickup.c:2391
+#: ../src/pickup.c:2395
 #, c-format
 msgid "%s %s%shere to loot."
 msgstr ""
 
-#: ../src/pickup.c:2398
+#: ../src/pickup.c:2402
 #, c-format
 msgid "%s %s to loot."
 msgstr ""
 
-#: ../src/pickup.c:2418
+#: ../src/pickup.c:2422
 msgid "You find old loot:"
 msgstr ""
 
-#: ../src/pickup.c:2443
+#: ../src/pickup.c:2447
 msgid "Ok, now there is loot here."
 msgstr ""
 
-#: ../src/pickup.c:2460
+#: ../src/pickup.c:2464
 msgid "Thank you for your contribution to reduce the debt."
 msgstr ""
 
-#: ../src/pickup.c:2473
+#: ../src/pickup.c:2477
 msgid "The exchequer accepts your contribution."
 msgstr ""
 
-#: ../src/pickup.c:2501
+#: ../src/pickup.c:2505
 #, c-format
 msgid "Do you want to remove the saddle from %s?"
 msgstr ""
 
-#: ../src/pickup.c:2506
+#: ../src/pickup.c:2510
 msgid "do that without limbs."
 msgstr ""
 
-#: ../src/pickup.c:2510
+#: ../src/pickup.c:2514
 #, c-format
 msgid "can't.  The saddle seems to be stuck to %s."
 msgstr ""
 
-#: ../src/pickup.c:2518
+#: ../src/pickup.c:2522
 #, c-format
 msgid "take %s off of %s."
 msgstr ""
 
-#: ../src/pickup.c:2621
+#: ../src/pickup.c:2625
 msgid "<in> no gc.current_container?"
 msgstr ""
 
-#: ../src/pickup.c:2624
+#: ../src/pickup.c:2628
 msgid "must be kidding."
 msgstr ""
 
-#: ../src/pickup.c:2627
+#: ../src/pickup.c:2631
 msgid "That would be an interesting topological exercise."
 msgstr ""
 
-#: ../src/pickup.c:2631
+#: ../src/pickup.c:2635
 msgid "refrigerate"
 msgstr ""
 
-#: ../src/pickup.c:2635
+#: ../src/pickup.c:2639
 #, c-format
 msgid "stone%s won't leave your person."
 msgstr ""
 
-#: ../src/pickup.c:2645
+#: ../src/pickup.c:2649
 #, c-format
 msgid "%s cannot be confined in such trappings."
 msgstr ""
 
-#: ../src/pickup.c:2648
+#: ../src/pickup.c:2652
 #, c-format
 msgid "%s attached to your pet."
 msgstr ""
 
-#: ../src/pickup.c:2676
+#: ../src/pickup.c:2680
 #, c-format
 msgid "cannot fit %s into %s."
 msgstr ""
 
-#: ../src/pickup.c:2718
+#: ../src/pickup.c:2722
 #, c-format
 msgid "As you put %s inside, you are blasted by a magical explosion!"
 msgstr ""
 
-#: ../src/pickup.c:2751
+#: ../src/pickup.c:2755
 msgid "in_container:  bag not found."
 msgstr ""
 
-#: ../src/pickup.c:2753 ../src/pickup.c:3904 ../src/trap.c:2323
+#: ../src/pickup.c:2757 ../src/pickup.c:3914 ../src/trap.c:2323
 msgid "magical explosion"
 msgstr ""
 
-#: ../src/pickup.c:2759
+#: ../src/pickup.c:2763
 #, c-format
 msgid "put %s into %s."
 msgstr ""
 
-#: ../src/pickup.c:2796
+#: ../src/pickup.c:2800
 msgid "<out> no gc.current_container?"
 msgstr ""
 
-#: ../src/pickup.c:2871
+#: ../src/pickup.c:2875
 #, c-format
 msgid "%s %s vanished!"
 msgstr ""
 
-#: ../src/pickup.c:2873
+#: ../src/pickup.c:2877
 #, c-format
 msgid "%s %s disappear!"
 msgstr ""
 
-#: ../src/pickup.c:2889
+#: ../src/pickup.c:2893
 msgid "Schroedinger's Cat"
 msgstr ""
 
-#: ../src/pickup.c:2914 ../src/pray.c:2126
+#: ../src/pickup.c:2918 ../src/pray.c:2126
 #, c-format
 msgid "think %s brushed your %s."
 msgstr ""
 
-#: ../src/pickup.c:2917
+#: ../src/pickup.c:2921
 #, c-format
 msgid "%s inside the box is still alive!"
 msgstr ""
 
-#: ../src/pickup.c:2938
+#: ../src/pickup.c:2942
 #, c-format
 msgid "%s inside the box is dead!"
 msgstr ""
 
-#: ../src/pickup.c:2975
+#: ../src/pickup.c:2979
 msgid "Container actions:"
 msgstr ""
 
-#: ../src/pickup.c:2977
+#: ../src/pickup.c:2981
 msgid " : -- Look: examine contents"
 msgstr ""
 
-#: ../src/pickup.c:2978
+#: ../src/pickup.c:2982
 msgid " o -- Out: take things out"
 msgstr ""
 
-#: ../src/pickup.c:2979
+#: ../src/pickup.c:2983
 msgid " i -- In: put things in"
 msgstr ""
 
-#: ../src/pickup.c:2980
+#: ../src/pickup.c:2984
 msgid " b -- Both: first take things out, then put things in"
 msgstr ""
 
-#: ../src/pickup.c:2981
+#: ../src/pickup.c:2985
 msgid " r -- Reversed: put things in, then take things out"
 msgstr ""
 
-#: ../src/pickup.c:2982
+#: ../src/pickup.c:2986
 msgid " s -- Stash: put one item in"
 msgstr ""
 
-#: ../src/pickup.c:2983
+#: ../src/pickup.c:2987
 msgid " n -- Next: loot next selected container"
 msgstr ""
 
-#: ../src/pickup.c:2984
+#: ../src/pickup.c:2988
 msgid " q -- Quit: finished"
 msgstr ""
 
-#: ../src/pickup.c:2985
+#: ../src/pickup.c:2989
 msgid " ? -- Help: display this text."
 msgstr ""
 
-#: ../src/pickup.c:3060
+#: ../src/pickup.c:3064
 msgid "must put it down to unlock."
 msgstr ""
 
-#: ../src/pickup.c:3064
+#: ../src/pickup.c:3068
 #, c-format
 msgid "open %s..."
 msgstr ""
 
-#: ../src/pickup.c:3069
+#: ../src/pickup.c:3073
 msgid "opening a container"
 msgstr ""
 
-#: ../src/pickup.c:3094 ../src/pickup.c:3932
+#: ../src/pickup.c:3098 ../src/pickup.c:3942
 #, c-format
 msgid "owe %ld %s for lost merchandise."
 msgstr ""
 
-#: ../src/pickup.c:3104
+#: ../src/pickup.c:3108
 #, c-format
 msgid "%s is %sempty."
 msgstr ""
 
-#: ../src/pickup.c:3146
+#: ../src/pickup.c:3150
 msgid "Do what with "
 msgstr ""
 
-#: ../src/pickup.c:3223
+#: ../src/pickup.c:3178
+msgid " or ?"
+msgstr ""
+
+#: ../src/pickup.c:3227
 #, c-format
 msgid "don't have anything%s to %s."
 msgstr ""
 
-#: ../src/pickup.c:3223 ../src/read.c:2128
+#: ../src/pickup.c:3227 ../src/read.c:2128
 msgid " else"
 msgstr ""
 
-#: ../src/pickup.c:3224
+#: ../src/pickup.c:3228
 msgid "put in"
 msgstr ""
 
-#: ../src/pickup.c:3353
+#: ../src/pickup.c:3363
 msgid "Put what type of objects into "
 msgstr ""
 
-#: ../src/pickup.c:3354
+#: ../src/pickup.c:3364
 msgid "Take what type of objects out of "
 msgstr ""
 
-#: ../src/pickup.c:3437
+#: ../src/pickup.c:3447
 msgid "Put what into "
 msgstr ""
 
-#: ../src/pickup.c:3437
+#: ../src/pickup.c:3447
 msgid "Take what out of "
 msgstr ""
 
-#: ../src/pickup.c:3499
+#: ../src/pickup.c:3509
 #, c-format
 msgid "Look inside %s"
 msgstr ""
 
-#: ../src/pickup.c:3504
+#: ../src/pickup.c:3514
 #, c-format
 msgid "take %s out"
 msgstr ""
 
-#: ../src/pickup.c:3510
+#: ../src/pickup.c:3520
 #, c-format
 msgid "put %s in"
 msgstr ""
 
-#: ../src/pickup.c:3516
+#: ../src/pickup.c:3526
 #, c-format
 msgid "%stake out, then put in"
 msgstr ""
 
-#: ../src/pickup.c:3516
+#: ../src/pickup.c:3526
 msgid "both; "
 msgstr ""
 
-#: ../src/pickup.c:3522
+#: ../src/pickup.c:3532
 #, c-format
 msgid "%sput in, then take out"
 msgstr ""
 
-#: ../src/pickup.c:3523
+#: ../src/pickup.c:3533
 msgid "both reversed; "
 msgstr ""
 
-#: ../src/pickup.c:3529
+#: ../src/pickup.c:3539
 #, c-format
 msgid "stash one item into %s"
 msgstr ""
 
-#: ../src/pickup.c:3537
+#: ../src/pickup.c:3547
 msgid "loot next container"
 msgstr ""
 
-#: ../src/pickup.c:3541
+#: ../src/pickup.c:3551
 msgid "done"
 msgstr ""
 
-#: ../src/pickup.c:3541
+#: ../src/pickup.c:3551
 msgid "do nothing"
 msgstr ""
 
-#: ../src/pickup.c:3617
+#: ../src/pickup.c:3627
 msgid "tip something being carried"
 msgstr ""
 
-#: ../src/pickup.c:3620
+#: ../src/pickup.c:3630
 msgid "Tip which container?"
 msgstr ""
 
-#: ../src/pickup.c:3676
+#: ../src/pickup.c:3686
 #, c-format
 msgid "You can't tip %s while carrying so much."
 msgstr ""
 
-#: ../src/pickup.c:3677 ../src/trap.c:5953
+#: ../src/pickup.c:3687 ../src/trap.c:5953
 msgid "a container"
 msgstr ""
 
-#: ../src/pickup.c:3702
+#: ../src/pickup.c:3712
 #, c-format
 msgid " here, tip it%s%s?"
 msgstr ""
 
-#: ../src/pickup.c:3703
+#: ../src/pickup.c:3713
 msgid " onto the "
 msgstr ""
 
-#: ../src/pickup.c:3708
+#: ../src/pickup.c:3718
 msgid "container"
 msgstr ""
 
-#: ../src/pickup.c:3753
+#: ../src/pickup.c:3763
 #, c-format
 msgid " and gradually %s"
 msgstr ""
 
-#: ../src/pickup.c:3753
+#: ../src/pickup.c:3763
 msgid "dissipate"
 msgstr ""
 
-#: ../src/pickup.c:3755
+#: ../src/pickup.c:3765
 #, c-format
 msgid " and immediately %s away"
 msgstr ""
 
-#: ../src/pickup.c:3757
+#: ../src/pickup.c:3767
 #, c-format
 msgid "Some %s %s onto the %s%s."
 msgstr ""
 
-#: ../src/pickup.c:3768
+#: ../src/pickup.c:3778
 #, c-format
 msgid "%s %s securely sealed."
 msgstr ""
 
-#: ../src/pickup.c:3772
+#: ../src/pickup.c:3782
 msgid "Nothing interesting happens."
 msgstr ""
 
-#: ../src/pickup.c:3848
+#: ../src/pickup.c:3858
 #, c-format
 msgid "%s into %s."
 msgstr ""
 
-#: ../src/pickup.c:3849
+#: ../src/pickup.c:3859
 msgid "Objects tumble"
 msgstr ""
 
-#: ../src/pickup.c:3849
+#: ../src/pickup.c:3859
 msgid "An object tumbles"
 msgstr ""
 
-#: ../src/pickup.c:3852
+#: ../src/pickup.c:3862
 #, c-format
 msgid "%s out%c"
 msgstr ""
 
-#: ../src/pickup.c:3853
+#: ../src/pickup.c:3863
 msgid "Objects spill"
 msgstr ""
 
-#: ../src/pickup.c:3853
+#: ../src/pickup.c:3863
 msgid "An object spills"
 msgstr ""
 
-#: ../src/pickup.c:3881
+#: ../src/pickup.c:3891
 #, c-format
 msgid "As %s %s inside, you are blasted by a magical explosion!"
 msgstr ""
 
-#: ../src/pickup.c:3882
+#: ../src/pickup.c:3892
 msgid "tumble"
 msgstr ""
 
-#: ../src/pickup.c:3919 ../src/trap.c:5277
+#: ../src/pickup.c:3929 ../src/trap.c:5277
 #, c-format
 msgid "%s%c"
 msgstr ""
 
-#: ../src/pickup.c:3993
+#: ../src/pickup.c:4003
 msgid "Tipping contents to floor only..."
 msgstr ""
 
-#: ../src/pickup.c:4024
+#: ../src/pickup.c:4034
 #, c-format
 msgid "on the %s"
 msgstr ""
 
-#: ../src/pickup.c:4061
+#: ../src/pickup.c:4071
 #, c-format
 msgid "Where to tip the contents of %s"
 msgstr ""
 
-#: ../src/pickup.c:4123
+#: ../src/pickup.c:4133
 msgid "tipping a container"
 msgstr ""
 
-#: ../src/pickup.c:4176
+#: ../src/pickup.c:4186
 #, c-format
 msgid "%sbox is now empty."
 msgstr ""
@@ -38810,43 +38848,43 @@ msgstr ""
 msgid "restgamestate: lost ball & chain"
 msgstr ""
 
-#: ../src/restore.c:1069
+#: ../src/restore.c:1071
 msgid "Strange, this map is not as I remember it."
 msgstr ""
 
-#: ../src/restore.c:1070
+#: ../src/restore.c:1072
 msgid "Somebody is trying some trickery here..."
 msgstr ""
 
-#: ../src/restore.c:1071
+#: ../src/restore.c:1073
 msgid "This game is void."
 msgstr ""
 
-#: ../src/restore.c:1127
+#: ../src/restore.c:1129
 #, c-format
 msgid "PID (%d) doesn't match saved PID (%d)!"
 msgstr ""
 
-#: ../src/restore.c:1130
+#: ../src/restore.c:1132
 #, c-format
 msgid "This is level %d, not %d!"
 msgstr ""
 
-#: ../src/restore.c:1333
+#: ../src/restore.c:1335
 msgid "getlev: need portal but none found"
 msgstr ""
 
-#: ../src/restore.c:1513
+#: ../src/restore.c:1515
 #, c-format
 msgid "restore_gamelog: msg too big (%d)"
 msgstr ""
 
-#: ../src/restore.c:1540
+#: ../src/restore.c:1542
 #, c-format
 msgid "restore_msghistory: msg too big (%d)"
 msgstr ""
 
-#: ../src/restore.c:1675
+#: ../src/restore.c:1677
 msgid "Select one of your saved games"
 msgstr ""
 
@@ -40670,10 +40708,6 @@ msgstr ""
 #: ../src/shk.c:2113
 #, c-format
 msgid "don't have enough gold to buy%s the item%s %s."
-msgstr ""
-
-#: ../src/shk.c:2114
-msgid " any of"
 msgstr ""
 
 #: ../src/shk.c:2115
